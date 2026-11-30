@@ -805,7 +805,8 @@ final class SFLS_Releases {
 
 		$existing = self::get( $version, true, $product );
 		if ( $existing ) {
-			if ( '' !== $existing['sha256'] && hash_equals( $existing['sha256'], $sha256 ) && self::has_package( $existing ) ) {
+			$revive = $args['replace'] && 'yanked' === $existing['status'];
+			if ( ! $revive && '' !== $existing['sha256'] && hash_equals( $existing['sha256'], $sha256 ) && self::has_package( $existing ) ) {
 				if ( $args['publish'] && 'draft' === $existing['status'] ) {
 					$published = self::publish( $existing['id'] );
 					$existing  = is_wp_error( $published ) ? $existing : $published;
@@ -851,6 +852,11 @@ final class SFLS_Releases {
 			$replaced = self::replaced_files( $existing );
 			if ( '' !== $existing['file'] && $existing['file'] !== $file ) {
 				$replaced[] = $existing['file'];
+			}
+			if ( $revive ) {
+				// A replaced yanked release is a fresh draft: unyanked, published only on request.
+				$fields['status']      = 'draft';
+				$fields['yank_reason'] = '';
 			}
 			$fields['file']           = $file;
 			$fields['replaced_files'] = $replaced ? (string) wp_json_encode( array_values( array_unique( $replaced ) ) ) : '';

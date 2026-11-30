@@ -290,7 +290,11 @@ final class SFLS_CLI_Releases {
 			WP_CLI::line( $rel['version'] );
 			return;
 		}
-		WP_CLI::success( sprintf( '%s %s (%s, %s, sha256 %s).', $rel['version'], $result['result'], $rel['channel'], $rel['status'], $rel['sha256'] ) );
+		$line = sprintf( '%s %s (%s, %s, sha256 %s).', $rel['version'], $result['result'], $rel['channel'], $rel['status'], $rel['sha256'] );
+		if ( 'replaced' === $result['result'] ) {
+			$line = sprintf( 'Replaced release %s for %s.', $rel['version'], self::product( $assoc_args ) ) . ( 'published' === $rel['status'] ? ' Published.' : '' );
+		}
+		WP_CLI::success( $line );
 	}
 
 	/**
