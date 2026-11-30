@@ -43,6 +43,9 @@ final class SFLS_CLI_Extensions {
 	 * [--icon=<icon>]
 	 * : Dashicon name, such as database-export.
 	 *
+	 * [--image-id=<attachment id>]
+	 * : Media library attachment ID of the image (PNG, JPG or WebP, square, at least 256 px). 0 removes it.
+	 *
 	 * [--docs-url=<url>]
 	 * : Documentation link.
 	 *
@@ -139,6 +142,9 @@ final class SFLS_CLI_Extensions {
 	 *
 	 * [--icon=<icon>]
 	 * : Dashicon name.
+	 *
+	 * [--image-id=<attachment id>]
+	 * : Media library attachment ID of the image (PNG, JPG or WebP, square, at least 256 px). 0 removes it.
 	 *
 	 * [--docs-url=<url>]
 	 * : Documentation link.

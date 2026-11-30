@@ -30,7 +30,14 @@ final class SFLS_Extensions {
 	/**
 	 * Columns an admin may set.
 	 */
-	const FIELDS = array( 'title', 'description', 'category', 'min_plan', 'plans', 'icon', 'docs_url', 'status', 'sort' );
+	const FIELDS = array( 'title', 'description', 'category', 'min_plan', 'plans', 'icon', 'image_id', 'docs_url', 'status', 'sort' );
+
+	/**
+	 * Image size of the catalog image, and the rules for the picture.
+	 */
+	const IMAGE_SIZE  = 'sfls-extension';
+	const IMAGE_MIMES = array( 'image/png', 'image/jpeg', 'image/webp' );
+	const IMAGE_MIN   = 256;
 
 	/**
 	 * Whether a string is a usable extension slug (not Pro itself).
@@ -80,6 +87,7 @@ final class SFLS_Extensions {
 	private static function normalize( array $row ): array {
 		$row['id']          = (int) $row['id'];
 		$row['sort']        = (int) $row['sort'];
+		$row['image_id']    = isset( $row['image_id'] ) && (int) $row['image_id'] > 0 ? (int) $row['image_id'] : null;
 		$row['description'] = (string) $row['description'];
 		$row['plans']       = array_values( array_filter( explode( ',', (string) ( $row['plans'] ?? '' ) ) ) );
 		return $row;
@@ -151,6 +159,12 @@ final class SFLS_Extensions {
 				case 'icon':
 					$value = substr( (string) preg_replace( '/[^a-z0-9\-]/', '', strtolower( (string) $value ) ), 0, 40 );
 					break;
+				case 'image_id':
+					$value = self::clean_image( $value );
+					if ( is_wp_error( $value ) ) {
+						return $value;
+					}
+					break;
 				case 'docs_url':
 					$value = '' === (string) $value ? '' : substr( esc_url_raw( (string) $value, array( 'https', 'http' ) ), 0, 255 );
 					break;
@@ -170,10 +184,61 @@ final class SFLS_Extensions {
 	}
 
 	/**
+	 * Check an image attachment. Zero or an empty value removes the image.
+	 * The file itself is read, so the attachment record is not trusted: it
+	 * must be a PNG, JPG or WebP (never SVG), at least 256 px, nearly square.
+	 *
+	 * @param mixed $value Attachment ID.
+	 * @return int|null|WP_Error ID, or null to clear.
+	 */
+	private static function clean_image( $value ) {
+		if ( null === $value || '' === $value || 0 === $value || '0' === $value ) {
+			return null;
+		}
+		if ( ! is_int( $value ) && ! ( is_string( $value ) && ctype_digit( $value ) ) ) {
+			return new WP_Error( 'invalid_image', 'The image must be an attachment ID.' );
+		}
+		$id   = (int) $value;
+		$file = 'attachment' === get_post_type( $id ) ? get_attached_file( $id ) : false;
+		$info = $file && is_file( $file ) ? wp_getimagesize( $file ) : false;
+		if ( ! $info || ! in_array( (string) ( $info['mime'] ?? '' ), self::IMAGE_MIMES, true ) || ! in_array( get_post_mime_type( $id ), self::IMAGE_MIMES, true ) ) {
+			return new WP_Error( 'invalid_image', 'The image must be a PNG, JPG or WebP file from the media library. SVG is not allowed.' );
+		}
+		[ $w, $h ] = array( (int) $info[0], (int) $info[1] );
+		if ( $w < self::IMAGE_MIN || $h < self::IMAGE_MIN ) {
+			return new WP_Error( 'image_too_small', sprintf( 'The image is %1$d by %2$d px. It must be at least %3$d by %3$d px.', $w, $h, self::IMAGE_MIN ) );
+		}
+		$ratio = $w / $h;
+		if ( $ratio < 0.9 || $ratio > 1.1 ) {
+			return new WP_Error( 'image_not_square', sprintf( 'The image is %1$d by %2$d px. It must be square or close to it.', $w, $h ) );
+		}
+		$meta = wp_get_attachment_metadata( $id );
+		if ( empty( $meta['sizes'][ self::IMAGE_SIZE ] ) ) {
+			require_once ABSPATH . 'wp-admin/includes/image.php';
+			wp_update_image_subsizes( $id );
+		}
+		return $id;
+	}
+
+	/**
+	 * The https URL of the 512 px version of an extension image, or '' when
+	 * the extension has none (or the file is gone).
+	 *
+	 * @param array $entry Catalog entry.
+	 */
+	public static function image_url( array $entry ): string {
+		if ( empty( $entry['image_id'] ) ) {
+			return '';
+		}
+		$src = wp_get_attachment_image_src( (int) $entry['image_id'], self::IMAGE_SIZE );
+		return $src ? set_url_scheme( (string) $src[0], 'https' ) : '';
+	}
+
+	/**
 	 * Add an extension (a draft unless the values say otherwise).
 	 *
 	 * @param string $slug   Extension slug, such as google-sheets.
-	 * @param array  $values title, description, category, plans (or min_plan), icon, docs_url, sort.
+	 * @param array  $values title, description, category, plans (or min_plan), icon, image_id, docs_url, sort.
 	 * @return array|WP_Error The new entry.
 	 */
 	public static function create( string $slug, array $values ) {
@@ -215,6 +280,9 @@ final class SFLS_Extensions {
 		);
 		self::forget_catalog_cache();
 		SFLS_Audit::record_extension( $slug, 'plans', '', (string) $clean['plans'] );
+		if ( ! empty( $clean['image_id'] ) ) {
+			SFLS_Audit::record_extension( $slug, 'image', '', (string) $clean['image_id'] );
+		}
 		return self::get( $slug ) ?? new WP_Error( 'insert_failed', 'The extension could not be saved.' );
 	}
 
@@ -247,6 +315,9 @@ final class SFLS_Extensions {
 		self::forget_catalog_cache();
 		if ( isset( $clean['plans'] ) && implode( ',', $before['plans'] ) !== $clean['plans'] ) {
 			SFLS_Audit::record_extension( $slug, 'plans', implode( ',', $before['plans'] ), $clean['plans'] );
+		}
+		if ( array_key_exists( 'image_id', $clean ) && (int) $before['image_id'] !== (int) $clean['image_id'] ) {
+			SFLS_Audit::record_extension( $slug, 'image', (string) (int) $before['image_id'], (string) (int) $clean['image_id'] );
 		}
 		if ( isset( $clean['status'] ) && $before['status'] !== $clean['status'] ) {
 			SFLS_Audit::record_extension( $slug, 'status', $before['status'], $clean['status'] );
@@ -323,7 +394,8 @@ final class SFLS_Extensions {
 		$list = array();
 		foreach ( self::all( true ) as $entry ) {
 			$release = SFLS_Releases::latest( 'stable', false, (string) $entry['slug'] );
-			$list[]  = array(
+			$image   = self::image_url( $entry );
+			$item    = array(
 				'slug'          => (string) $entry['slug'],
 				'title'         => (string) $entry['title'],
 				'description'   => (string) $entry['description'],
@@ -339,6 +411,10 @@ final class SFLS_Extensions {
 				'requires_php'  => $release && '' !== (string) $release['requires_php'] ? (string) $release['requires_php'] : null,
 				'tested'        => $release && '' !== (string) $release['tested'] ? (string) $release['tested'] : null,
 			);
+			if ( '' !== $image ) {
+				$item['image'] = $image;
+			}
+			$list[] = $item;
 		}
 		set_transient( self::CACHE_KEY, $list, self::CACHE_TTL );
 		return $list;
