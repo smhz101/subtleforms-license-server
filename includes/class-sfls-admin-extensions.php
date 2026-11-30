@@ -127,6 +127,12 @@ final class SFLS_Admin_Extensions {
 			/* translators: 1: old status, 2: new status */
 			return sprintf( __( 'Status: %1$s to %2$s', 'subtleforms-license-server' ), $row['old_value'], $row['new_value'] );
 		}
+		if ( 'image' === $row['field'] ) {
+			if ( '' === (string) $row['old_value'] || '0' === (string) $row['old_value'] ) {
+				return __( 'Image: set', 'subtleforms-license-server' );
+			}
+			return '' === (string) $row['new_value'] || '0' === (string) $row['new_value'] ? __( 'Image: removed', 'subtleforms-license-server' ) : __( 'Image: replaced', 'subtleforms-license-server' );
+		}
 		/* translators: 1: version, 2: what happened */
 		return sprintf( __( 'Release %1$s: %2$s', 'subtleforms-license-server' ), $row['old_value'], $row['new_value'] );
 	}
@@ -176,7 +182,10 @@ final class SFLS_Admin_Extensions {
 			$latest = SFLS_Releases::latest( 'stable', false, $e['slug'] );
 			$edit   = self::url( array( 'ext' => $e['slug'] ) );
 			echo '<tr><td class="column-title column-primary" data-colname="' . esc_attr( $heads['title'] ) . '">';
-			if ( '' !== $e['icon'] ) {
+			$thumb = SFLS_Extensions::image_url( $e );
+			if ( '' !== $thumb ) {
+				echo '<img class="sfls-ext-thumb" src="' . esc_url( $thumb ) . '" width="40" height="40" alt=""> ';
+			} elseif ( '' !== $e['icon'] ) {
 				echo '<span class="dashicons dashicons-' . esc_attr( $e['icon'] ) . '"></span> ';
 			}
 			echo '<a class="row-title" href="' . esc_url( $edit ) . '">' . esc_html( $e['title'] ) . '</a>';
@@ -256,6 +265,12 @@ final class SFLS_Admin_Extensions {
 		}
 		echo '</select></td></tr>';
 		echo '<tr><th scope="row"><label for="sfls-ext-docs">' . esc_html__( 'Docs URL', 'subtleforms-license-server' ) . '</label></th><td><input id="sfls-ext-docs" type="url" name="docs_url" value="' . esc_attr( $ext['docs_url'] ) . '" class="regular-text"></td></tr>';
+		$image = SFLS_Extensions::image_url( $ext );
+		echo '<tr><th scope="row">' . esc_html__( 'Image', 'subtleforms-license-server' ) . '</th><td><div class="sfls-ext-image" data-sfls-ext-image data-title="' . esc_attr__( 'Choose an extension image', 'subtleforms-license-server' ) . '" data-button="' . esc_attr__( 'Use this image', 'subtleforms-license-server' ) . '">';
+		echo '<input type="hidden" name="image_id" value="' . esc_attr( (string) (int) $ext['image_id'] ) . '">';
+		echo '<img class="sfls-ext-preview" src="' . esc_url( $image ) . '" width="96" height="96" alt=""' . ( '' === $image ? ' hidden' : '' ) . '><p>';
+		echo '<button type="button" class="button" data-choose>' . esc_html__( 'Choose image', 'subtleforms-license-server' ) . '</button> <button type="button" class="button" data-remove' . ( '' === $image ? ' hidden' : '' ) . '>' . esc_html__( 'Remove image', 'subtleforms-license-server' ) . '</button></p>';
+		echo '<p class="description">' . esc_html__( 'PNG, JPG or WebP, square, at least 256 by 256 px. No SVG. Shown in the list and in the catalog at 512 px.', 'subtleforms-license-server' ) . '</p></div></td></tr>';
 		echo '<tr><th scope="row"><label for="sfls-ext-icon">' . esc_html__( 'Icon', 'subtleforms-license-server' ) . '</label></th><td><input id="sfls-ext-icon" name="icon" value="' . esc_attr( $ext['icon'] ) . '" class="regular-text"><p class="description">' . esc_html__( 'A Dashicons name, such as database-export.', 'subtleforms-license-server' ) . '</p></td></tr>';
 		echo '<tr><th scope="row"><label for="sfls-ext-sort">' . esc_html__( 'Sort order', 'subtleforms-license-server' ) . '</label></th><td><input id="sfls-ext-sort" type="number" name="sort" value="' . esc_attr( (string) $ext['sort'] ) . '" class="small-text"></td></tr>';
 		echo '<tr><th scope="row">' . esc_html__( 'Plans', 'subtleforms-license-server' ) . '</th><td><fieldset class="sfls-choice-list"><legend class="screen-reader-text">' . esc_html__( 'Plans', 'subtleforms-license-server' ) . '</legend>';
@@ -392,18 +407,25 @@ final class SFLS_Admin_Extensions {
 		}
 		$posted = isset( $_POST['plans'] ) && is_array( $_POST['plans'] ) ? wp_unslash( $_POST['plans'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Each value is sanitized with sanitize_key() next.
 		$plans  = array_map( 'sanitize_key', array_map( 'strval', $posted ) );
-		$result = SFLS_Extensions::update(
-			$slug,
-			array(
-				'title'       => isset( $_POST['title'] ) ? sanitize_text_field( wp_unslash( $_POST['title'] ) ) : $ext['title'],
-				'description' => isset( $_POST['description'] ) ? sanitize_textarea_field( wp_unslash( $_POST['description'] ) ) : '',
-				'category'    => isset( $_POST['category'] ) ? sanitize_key( wp_unslash( $_POST['category'] ) ) : $ext['category'],
-				'docs_url'    => isset( $_POST['docs_url'] ) ? esc_url_raw( wp_unslash( $_POST['docs_url'] ) ) : '',
-				'icon'        => isset( $_POST['icon'] ) ? sanitize_text_field( wp_unslash( $_POST['icon'] ) ) : '',
-				'sort'        => isset( $_POST['sort'] ) ? (int) $_POST['sort'] : 0,
-				'plans'       => $plans,
-			)
+		$values = array(
+			'title'       => isset( $_POST['title'] ) ? sanitize_text_field( wp_unslash( $_POST['title'] ) ) : $ext['title'],
+			'description' => isset( $_POST['description'] ) ? sanitize_textarea_field( wp_unslash( $_POST['description'] ) ) : '',
+			'category'    => isset( $_POST['category'] ) ? sanitize_key( wp_unslash( $_POST['category'] ) ) : $ext['category'],
+			'docs_url'    => isset( $_POST['docs_url'] ) ? esc_url_raw( wp_unslash( $_POST['docs_url'] ) ) : '',
+			'icon'        => isset( $_POST['icon'] ) ? sanitize_text_field( wp_unslash( $_POST['icon'] ) ) : '',
+			'sort'        => isset( $_POST['sort'] ) ? (int) $_POST['sort'] : 0,
+			'plans'       => $plans,
 		);
+		// Only a changed image is checked, and only by someone who may edit that attachment.
+		$image = isset( $_POST['image_id'] ) ? absint( wp_unslash( $_POST['image_id'] ) ) : (int) $ext['image_id'];
+		if ( $image !== (int) $ext['image_id'] ) {
+			if ( $image > 0 && ! current_user_can( 'edit_post', $image ) ) {
+				$this->admin->flash( __( 'You may not use that image.', 'subtleforms-license-server' ), 'error' );
+				$this->back( self::url( array( 'ext' => $slug ) ) );
+			}
+			$values['image_id'] = $image;
+		}
+		$result = SFLS_Extensions::update( $slug, $values );
 		if ( is_wp_error( $result ) ) {
 			$this->admin->flash( $result->get_error_message(), 'error' );
 		} elseif ( ! $result['plans'] ) {
