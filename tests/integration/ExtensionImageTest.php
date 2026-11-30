@@ -129,7 +129,7 @@ class SFLS_Extension_Image_Test extends SFLS_Test_Case {
 	}
 
 	/**
-	 * Under 256 px, or not square, is refused with the size in the message.
+	 * Under 256 px, over 1024 px or not square is refused with the size in the message.
 	 */
 	public function test_too_small_and_not_square_are_rejected(): void {
 		$slug  = $this->make_extension( 'size' );
@@ -140,6 +140,11 @@ class SFLS_Extension_Image_Test extends SFLS_Test_Case {
 		$this->assertWPError( $err, 'image_too_small' );
 		$this->assertStringContainsString( '256', $err->get_error_message() );
 		$this->assertWPError( SFLS_Extensions::update( $slug, array( 'image_id' => $wide ) ), 'image_not_square' );
+		$err = SFLS_Extensions::update( $slug, array( 'image_id' => $this->make_image( 'png', 1100, 1100 ) ) );
+		$this->assertWPError( $err, 'image_too_large' );
+		$this->assertSame( 'Use an image between 256 and 1024 pixels wide.', $err->get_error_message() );
+		$max = $this->make_image( 'png', 1024, 1024 );
+		$this->assertSame( $max, SFLS_Extensions::update( $slug, array( 'image_id' => $max ) )['image_id'], '1024 is allowed.' );
 		$this->assertSame( $edge, SFLS_Extensions::update( $slug, array( 'image_id' => $edge ) )['image_id'], 'A ratio of 1.1 is allowed.' );
 	}
 

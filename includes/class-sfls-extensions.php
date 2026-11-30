@@ -33,11 +33,11 @@ final class SFLS_Extensions {
 	const FIELDS = array( 'title', 'description', 'category', 'min_plan', 'plans', 'icon', 'image_id', 'docs_url', 'status', 'sort' );
 
 	/**
-	 * Image size of the catalog image, and the rules for the picture.
+	 * The rules for the picture.
 	 */
-	const IMAGE_SIZE  = 'sfls-extension';
 	const IMAGE_MIMES = array( 'image/png', 'image/jpeg', 'image/webp' );
 	const IMAGE_MIN   = 256;
+	const IMAGE_MAX   = 1024;
 
 	/**
 	 * Whether a string is a usable extension slug (not Pro itself).
@@ -208,20 +208,18 @@ final class SFLS_Extensions {
 		if ( $w < self::IMAGE_MIN || $h < self::IMAGE_MIN ) {
 			return new WP_Error( 'image_too_small', sprintf( 'The image is %1$d by %2$d px. It must be at least %3$d by %3$d px.', $w, $h, self::IMAGE_MIN ) );
 		}
+		if ( $w > self::IMAGE_MAX || $h > self::IMAGE_MAX ) {
+			return new WP_Error( 'image_too_large', 'Use an image between 256 and 1024 pixels wide.' );
+		}
 		$ratio = $w / $h;
 		if ( $ratio < 0.9 || $ratio > 1.1 ) {
 			return new WP_Error( 'image_not_square', sprintf( 'The image is %1$d by %2$d px. It must be square or close to it.', $w, $h ) );
-		}
-		$meta = wp_get_attachment_metadata( $id );
-		if ( empty( $meta['sizes'][ self::IMAGE_SIZE ] ) ) {
-			require_once ABSPATH . 'wp-admin/includes/image.php';
-			wp_update_image_subsizes( $id );
 		}
 		return $id;
 	}
 
 	/**
-	 * The https URL of the 512 px version of an extension image, or '' when
+	 * The https URL of the full-size extension image, or '' when
 	 * the extension has none (or the file is gone).
 	 *
 	 * @param array $entry Catalog entry.
@@ -230,8 +228,8 @@ final class SFLS_Extensions {
 		if ( empty( $entry['image_id'] ) ) {
 			return '';
 		}
-		$src = wp_get_attachment_image_src( (int) $entry['image_id'], self::IMAGE_SIZE );
-		return $src ? set_url_scheme( (string) $src[0], 'https' ) : '';
+		$src = wp_get_attachment_url( (int) $entry['image_id'] );
+		return $src ? set_url_scheme( (string) $src, 'https' ) : '';
 	}
 
 	/**
