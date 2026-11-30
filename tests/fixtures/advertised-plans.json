@@ -14,7 +14,8 @@
                 "csv_export",
                 "webhooks",
                 "integrations",
-                "conditional_logic"
+                "conditional_logic",
+                "multilanguage"
             ]
         },
         "agency": {
@@ -25,6 +26,7 @@
                 "webhooks",
                 "integrations",
                 "conditional_logic",
+                "multilanguage",
                 "white_label"
             ]
         }
@@ -34,7 +36,8 @@
         "webhooks": "Webhooks with retries",
         "integrations": "WooCommerce checkout, Mailchimp, Brevo, Kit, HubSpot, Salesforce, Pipedrive, Close, Zapier, Make and n8n",
         "conditional_logic": "Advanced conditional logic",
-        "white_label": "Branding portal for your clients' sites, white label and WPML/Polylang translation"
+        "multilanguage": "WPML and Polylang translation",
+        "white_label": "Branding portal for your clients' sites and white label"
     },
     "common_items": [
         "Stripe checkout with coupons",
