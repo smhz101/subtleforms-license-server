@@ -80,6 +80,16 @@ class SFLS_Advertised_Plans_Test extends SFLS_Test_Case {
 	}
 
 	/**
+	 * Pro and Agency include WPML and Polylang support, Starter does not.
+	 */
+	public function test_multilanguage_is_in_pro_and_agency_only(): void {
+		$this->assertNotContains( 'multilanguage', SFLS_Plans::features( 'starter' ) );
+		$this->assertContains( 'multilanguage', SFLS_Plans::features( 'pro' ) );
+		$this->assertContains( 'multilanguage', SFLS_Plans::features( 'agency' ) );
+		$this->assertContains( 'white_label', SFLS_Plans::features( 'agency' ) );
+	}
+
+	/**
 	 * This copy is the same file as the one in SubtleForms Pro.
 	 */
 	public function test_fixture_is_the_same_as_in_pro_when_pro_is_at_hand(): void {
