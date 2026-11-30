@@ -4,8 +4,9 @@
  * plan includes each one, and what a license may download.
  *
  * An extension is a product of the releases table (see SFLS_Releases). It is
- * entitled by plan: a license may use every published extension whose
- * min_plan is at or below the plan of the license.
+ * entitled by plan: a license may use every published extension whose plans
+ * list holds the plan of the license. min_plan is only kept in step (the
+ * lowest listed plan) for the public catalog and a rollback.
  *
  * @package SFLS
  */
@@ -29,7 +30,7 @@ final class SFLS_Extensions {
 	/**
 	 * Columns an admin may set.
 	 */
-	const FIELDS = array( 'title', 'description', 'category', 'min_plan', 'icon', 'docs_url', 'status', 'sort' );
+	const FIELDS = array( 'title', 'description', 'category', 'min_plan', 'plans', 'icon', 'docs_url', 'status', 'sort' );
 
 	/**
 	 * Whether a string is a usable extension slug (not Pro itself).
@@ -80,7 +81,19 @@ final class SFLS_Extensions {
 		$row['id']          = (int) $row['id'];
 		$row['sort']        = (int) $row['sort'];
 		$row['description'] = (string) $row['description'];
+		$row['plans']       = array_values( array_filter( explode( ',', (string) ( $row['plans'] ?? '' ) ) ) );
 		return $row;
+	}
+
+	/**
+	 * The plans ranked at or above a plan, smallest first (none when it is unknown).
+	 *
+	 * @param string $plan Plan slug.
+	 * @return string[]
+	 */
+	public static function plans_from( string $plan ): array {
+		$rank = SFLS_Plans::rank( $plan );
+		return $rank < 0 ? array() : array_values( array_filter( array_keys( SFLS_Plans::all() ), static fn( $slug ) => SFLS_Plans::rank( $slug ) >= $rank ) );
 	}
 
 	/**
@@ -116,6 +129,24 @@ final class SFLS_Extensions {
 					if ( null === SFLS_Plans::get( $value ) ) {
 						return new WP_Error( 'invalid_min_plan', 'min-plan must be one of: ' . implode( ', ', array_keys( SFLS_Plans::all() ) ) . '.' );
 					}
+					if ( ! array_key_exists( 'plans', $values ) ) {
+						// The old flag: every plan from that one up.
+						$out['plans'] = implode( ',', self::plans_from( $value ) );
+					}
+					break;
+				case 'plans':
+					$items = is_array( $value ) ? $value : explode( ',', (string) $value );
+					$items = array_values( array_unique( array_filter( array_map( 'sanitize_key', array_map( 'strval', $items ) ) ) ) );
+					foreach ( $items as $plan ) {
+						if ( null === SFLS_Plans::get( $plan ) ) {
+							return new WP_Error( 'invalid_plans', 'plans must be a list of: ' . implode( ', ', array_keys( SFLS_Plans::all() ) ) . '.' );
+						}
+					}
+					usort( $items, static fn( $a, $b ) => SFLS_Plans::rank( $a ) <=> SFLS_Plans::rank( $b ) );
+					$value = implode( ',', $items );
+					if ( $items ) {
+						$out['min_plan'] = $items[0];
+					}
 					break;
 				case 'icon':
 					$value = substr( (string) preg_replace( '/[^a-z0-9\-]/', '', strtolower( (string) $value ) ), 0, 40 );
@@ -142,7 +173,7 @@ final class SFLS_Extensions {
 	 * Add an extension (a draft unless the values say otherwise).
 	 *
 	 * @param string $slug   Extension slug, such as google-sheets.
-	 * @param array  $values title, description, category, min_plan, icon, docs_url, sort.
+	 * @param array  $values title, description, category, plans (or min_plan), icon, docs_url, sort.
 	 * @return array|WP_Error The new entry.
 	 */
 	public static function create( string $slug, array $values ) {
@@ -165,6 +196,7 @@ final class SFLS_Extensions {
 		if ( is_wp_error( $clean ) ) {
 			return $clean;
 		}
+		$clean['plans'] = $clean['plans'] ?? '';
 		if ( '' === ( $clean['title'] ?? '' ) ) {
 			return new WP_Error( 'missing_title', 'A title is required.' );
 		}
@@ -182,6 +214,7 @@ final class SFLS_Extensions {
 			)
 		);
 		self::forget_catalog_cache();
+		SFLS_Audit::record_extension( $slug, 'plans', '', (string) $clean['plans'] );
 		return self::get( $slug ) ?? new WP_Error( 'insert_failed', 'The extension could not be saved.' );
 	}
 
@@ -194,7 +227,8 @@ final class SFLS_Extensions {
 	 */
 	public static function update( string $slug, array $values ) {
 		global $wpdb;
-		if ( ! self::get( $slug ) ) {
+		$before = self::get( $slug );
+		if ( ! $before ) {
 			return new WP_Error( 'not_found', sprintf( 'Extension %s not found.', $slug ) );
 		}
 		$clean = self::clean( $values );
@@ -208,25 +242,29 @@ final class SFLS_Extensions {
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 		$wpdb->update( SFLS_DB::extensions(), $clean, array( 'slug' => $slug ) );
 		self::forget_catalog_cache();
+		if ( isset( $clean['plans'] ) && implode( ',', $before['plans'] ) !== $clean['plans'] ) {
+			SFLS_Audit::record_extension( $slug, 'plans', implode( ',', $before['plans'] ), $clean['plans'] );
+		}
+		if ( isset( $clean['status'] ) && $before['status'] !== $clean['status'] ) {
+			SFLS_Audit::record_extension( $slug, 'status', $before['status'], $clean['status'] );
+		}
 		return (array) self::get( $slug );
 	}
 
 	// ── Entitlement ─────────────────────────────────────────────────────
 
 	/**
-	 * The extension slugs a plan includes: published entries whose min_plan
-	 * ranks at or below the plan, sorted alphabetically so the signed body is
+	 * The extension slugs a plan includes: published entries whose plans list
+	 * holds the plan, sorted alphabetically so the signed body is
 	 * stable.
 	 *
 	 * @param string $plan Plan slug.
 	 * @return string[]
 	 */
 	public static function allowed_for_plan( string $plan ): array {
-		$rank = SFLS_Plans::rank( $plan );
-		$out  = array();
+		$out = array();
 		foreach ( self::all( true ) as $entry ) {
-			$needs = SFLS_Plans::rank( (string) $entry['min_plan'] );
-			if ( $rank >= 0 && $needs >= 0 && $needs <= $rank ) {
+			if ( SFLS_Plans::rank( $plan ) >= 0 && in_array( $plan, $entry['plans'], true ) ) {
 				$out[] = (string) $entry['slug'];
 			}
 		}

@@ -12,10 +12,10 @@ defined( 'ABSPATH' ) || exit;
  *
  * ## EXAMPLES
  *
- *     wp sfls extension add google-sheets --title="Google Sheets" --description="Send entries to a sheet." --category=integrations --min-plan=pro
+ *     wp sfls extension add google-sheets --title="Google Sheets" --description="Send entries to a sheet." --category=integrations --plans=pro,agency
  *     wp sfls extension list
  *     wp sfls extension publish google-sheets
- *     wp sfls extension update google-sheets --min-plan=agency
+ *     wp sfls extension update google-sheets --plans=agency
  */
 final class SFLS_CLI_Extensions {
 
@@ -34,8 +34,11 @@ final class SFLS_CLI_Extensions {
 	 * --category=<category>
 	 * : payments, integrations, fields, entries or site.
 	 *
-	 * --min-plan=<plan>
-	 * : Smallest plan that includes it: starter, pro or agency.
+	 * [--plans=<plans>]
+	 * : Comma list of the plans that include it, such as starter,pro,agency. Empty for none.
+	 *
+	 * [--min-plan=<plan>]
+	 * : Same as --plans with every plan from this one up (default pro). Ignored when --plans is given.
 	 *
 	 * [--icon=<icon>]
 	 * : Dashicon name, such as database-export.
@@ -55,7 +58,7 @@ final class SFLS_CLI_Extensions {
 		if ( is_wp_error( $entry ) ) {
 			self::fail( $entry->get_error_message() );
 		}
-		self::done( sprintf( '%s added as a draft (%s, %s and up).', $entry['slug'], $entry['category'], $entry['min_plan'] ) );
+		self::done( sprintf( '%s added as a draft (%s, plans: %s).', $entry['slug'], $entry['category'], $entry['plans'] ? implode( ',', $entry['plans'] ) : 'none' ) );
 	}
 
 	/**
@@ -80,13 +83,13 @@ final class SFLS_CLI_Extensions {
 				'slug'     => $e['slug'],
 				'title'    => $e['title'],
 				'category' => $e['category'],
-				'min_plan' => $e['min_plan'],
+				'plans'    => implode( ',', $e['plans'] ),
 				'status'   => $e['status'],
 				'sort'     => $e['sort'],
 				'version'  => $latest ? $latest['version'] : '',
 			);
 		}
-		self::table( (string) ( $assoc_args['format'] ?? 'table' ), $rows, array( 'slug', 'title', 'category', 'min_plan', 'status', 'sort', 'version' ) );
+		self::table( (string) ( $assoc_args['format'] ?? 'table' ), $rows, array( 'slug', 'title', 'category', 'plans', 'status', 'sort', 'version' ) );
 	}
 
 	/**
@@ -128,8 +131,11 @@ final class SFLS_CLI_Extensions {
 	 * [--category=<category>]
 	 * : payments, integrations, fields, entries or site.
 	 *
+	 * [--plans=<plans>]
+	 * : Comma list of the plans that include it, such as starter,pro,agency. Empty for none.
+	 *
 	 * [--min-plan=<plan>]
-	 * : Smallest plan that includes it: starter, pro or agency.
+	 * : Same as --plans with every plan from this one up. Ignored when --plans is given.
 	 *
 	 * [--icon=<icon>]
 	 * : Dashicon name.
