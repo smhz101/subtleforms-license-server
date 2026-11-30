@@ -162,6 +162,7 @@ final class SFLS_Admin_Extensions {
 		$this->admin->header( __( 'Extensions', 'subtleforms-license-server' ) );
 		echo '<p class="sfls-lead">' . esc_html__( 'Choose which plans include each extension. A licence gets an extension when its plan is ticked and the extension is published. Sites see a change at their next licence check.', 'subtleforms-license-server' ) . '</p>';
 		$heads = array(
+			'image'    => __( 'Image', 'subtleforms-license-server' ),
 			'title'    => __( 'Extension', 'subtleforms-license-server' ),
 			'slug'     => __( 'Slug', 'subtleforms-license-server' ),
 			'category' => __( 'Category', 'subtleforms-license-server' ),
@@ -176,18 +177,19 @@ final class SFLS_Admin_Extensions {
 		echo '</tr></thead><tbody>';
 		$rows = SFLS_Extensions::all();
 		if ( ! $rows ) {
-			echo '<tr class="no-items"><td colspan="6" class="sfls-empty">' . esc_html__( 'No extensions yet. Add one with wp sfls extension add.', 'subtleforms-license-server' ) . '</td></tr>';
+			echo '<tr class="no-items"><td colspan="7" class="sfls-empty">' . esc_html__( 'No extensions yet. Add one with wp sfls extension add.', 'subtleforms-license-server' ) . '</td></tr>';
 		}
 		foreach ( $rows as $e ) {
 			$latest = SFLS_Releases::latest( 'stable', false, $e['slug'] );
 			$edit   = self::url( array( 'ext' => $e['slug'] ) );
-			echo '<tr><td class="column-title column-primary" data-colname="' . esc_attr( $heads['title'] ) . '">';
+			echo '<tr><td class="column-image" data-colname="' . esc_attr( $heads['image'] ) . '">';
 			$thumb = SFLS_Extensions::image_url( $e );
 			if ( '' !== $thumb ) {
-				echo '<img class="sfls-ext-thumb" src="' . esc_url( $thumb ) . '" width="40" height="40" alt=""> ';
+				echo '<img class="sfls-ext-thumb" src="' . esc_url( $thumb ) . '" width="48" height="48" alt="">';
 			} elseif ( '' !== $e['icon'] ) {
-				echo '<span class="dashicons dashicons-' . esc_attr( $e['icon'] ) . '"></span> ';
+				echo '<span class="sfls-ext-icon dashicons dashicons-' . esc_attr( $e['icon'] ) . '" aria-hidden="true"></span>';
 			}
+			echo '</td><td class="column-title column-primary" data-colname="' . esc_attr( $heads['title'] ) . '">';
 			echo '<a class="row-title" href="' . esc_url( $edit ) . '">' . esc_html( $e['title'] ) . '</a>';
 			echo '<div class="row-actions"><a href="' . esc_url( $edit ) . '">' . esc_html__( 'Edit', 'subtleforms-license-server' ) . '</a> | <a href="' . esc_url( add_query_arg( 'tab', 'releases', $edit ) ) . '">' . esc_html__( 'Releases', 'subtleforms-license-server' ) . '</a></div>';
 			echo '<button type="button" class="toggle-row"><span class="screen-reader-text">' . esc_html__( 'Show more details', 'subtleforms-license-server' ) . '</span></button></td>';
