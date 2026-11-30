@@ -75,6 +75,17 @@ class SFLS_Extension_Image_Test extends SFLS_Test_Case {
 	}
 
 	/**
+	 * Assert a WP_Error with a code.
+	 *
+	 * @param mixed  $value Value.
+	 * @param string $code  Code.
+	 */
+	private function assertWPError( $value, string $code ): void {
+		$this->assertInstanceOf( WP_Error::class, $value );
+		$this->assertSame( $code, $value->get_error_code() );
+	}
+
+	/**
 	 * Save, replace and remove, with a history line each time.
 	 */
 	public function test_save_replace_and_remove(): void {
@@ -171,7 +182,8 @@ class SFLS_Extension_Image_Test extends SFLS_Test_Case {
 			'title'    => 'Test hnd',
 			'image_id' => (string) $id,
 		);
-		$nonce         = wp_create_nonce( 'sfls_ext_save_' . $slug );
+		wp_set_current_user( 1 );
+		$nonce = wp_create_nonce( 'sfls_ext_save_' . $slug );
 		$this->assertSame( 'die', $this->call( array( $admin, 'handle_save' ), $post + array( '_wpnonce' => $nonce ), $subscriber ) );
 		$this->assertSame( 'die', $this->call( array( $admin, 'handle_save' ), $post + array( '_wpnonce' => 'bad' ) ) );
 		$this->assertNull( SFLS_Extensions::get( $slug )['image_id'] );
