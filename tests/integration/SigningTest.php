@@ -329,6 +329,35 @@ class SFLS_Signing_Test extends SFLS_Test_Case {
 	}
 
 	/**
+	 * Replacing a yanked release stores the new package, clears the yank and
+	 * leaves it a draft unless publish is asked for. Same zip too.
+	 */
+	public function test_replace_yanked_release(): void {
+		$first = $this->add_release( '9.8.5', array( 'source' => 'api' ) );
+		SFLS_Releases::yank( (int) $first['id'], 'Bad build' );
+		$other = $this->pro_zip( '9.8.5', array( 'subtleforms-pro/changed.txt' => 'x' ) );
+
+		$refused = SFLS_Releases::ingest( $other, array( 'source' => 'cli', 'replace' => true ) );
+		$this->assertSame( 'replace_unconfirmed', $refused->get_error_code() );
+
+		$args = array( 'source' => 'cli', 'replace' => true, 'confirm_replace' => true );
+		$done = SFLS_Releases::ingest( $other, $args );
+		$this->assertSame( 'replaced', $done['result'] );
+		$rel = (array) SFLS_Releases::get( '9.8.5', true );
+		$this->assertSame( 'draft', $rel['status'] );
+		$this->assertSame( '', $rel['yank_reason'] );
+		$this->assertSame( hash_file( 'sha256', $other ), $rel['sha256'] );
+		$this->assertSame( filesize( $other ), (int) $rel['size'] );
+		$this->assertNotSame( '', SFLS_Signing::release_signature( $rel ) );
+
+		SFLS_Releases::yank( (int) $rel['id'] );
+		$pub = SFLS_Releases::ingest( $other, array_merge( $args, array( 'publish' => true ) ) );
+		$this->assertSame( 'replaced', $pub['result'], 'The same zip is replaced too, not reported as existing.' );
+		$this->assertSame( 'published', $pub['release']['status'] );
+		$this->assertSame( '', $pub['release']['yank_reason'] );
+	}
+
+	/**
 	 * The signature lives in releases.package_sig; deleting the release drops it.
 	 */
 	public function test_delete_forgets_signature(): void {
