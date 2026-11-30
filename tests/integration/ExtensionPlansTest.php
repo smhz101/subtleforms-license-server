@@ -166,7 +166,14 @@ class SFLS_Extension_Plans_Test extends SFLS_Test_Case {
 	public function test_handlers_check_capability_and_nonce(): void {
 		$slug       = $this->make_extension( 'adm' );
 		$rel        = $this->add_extension_release( $slug, '1.0.0' );
-		$subscriber = self::factory()->user->create( array( 'role' => 'subscriber' ) );
+		$subscriber = (int) wp_insert_user(
+			array(
+				'user_login' => 'sfls-sub-' . wp_generate_password( 6, false ),
+				'user_email' => 'sub' . wp_generate_password( 6, false ) . '@sfls-audit.example.net',
+				'user_pass'  => wp_generate_password(),
+				'role'       => 'subscriber',
+			)
+		);
 		$admin      = new SFLS_Admin_Extensions( new SFLS_Admin() );
 		$cases      = array(
 			array( 'handle_save', 'sfls_ext_save_' . $slug, array( 'slug' => $slug, 'title' => 'Hacked', 'plans' => array( 'starter' ) ) ),
@@ -223,5 +230,30 @@ class SFLS_Extension_Plans_Test extends SFLS_Test_Case {
 		);
 		$this->assertWPError( $big, 'too_large' );
 		$this->assertWPError( $admin->receive_zip( array( 'name' => 'a.zip', 'tmp_name' => '', 'error' => 1 ) ), 'upload_failed' );
+	}
+
+	/**
+	 * Run WP-CLI against this site.
+	 *
+	 * @param string $args Arguments.
+	 */
+	private function wp( string $args ): array {
+		$phar = getenv( 'SFLS_WP_CLI' ) ? getenv( 'SFLS_WP_CLI' ) : '/tmp/claude-0/wp-cli.phar';
+		$cmd  = 'php ' . escapeshellarg( $phar ) . ' --allow-root --path=' . escapeshellarg( ABSPATH ) . ' ' . $args . ' < /dev/null 2>&1';
+		$out  = array();
+		$code = 0;
+		exec( $cmd, $out, $code );
+		return array( $code, trim( implode( "\n", $out ) ) );
+	}
+
+	/**
+	 * Assert a WP_Error with a code.
+	 *
+	 * @param mixed  $value Value.
+	 * @param string $code  Code.
+	 */
+	private function assertWPError( $value, string $code ): void {
+		$this->assertInstanceOf( WP_Error::class, $value );
+		$this->assertSame( $code, $value->get_error_code() );
 	}
 }
