@@ -28,9 +28,10 @@ Private plugin for subtleforms.com. See README.md for setup.
 
 = 1.15.0 - 2026-11-30 =
 * New: The license server distributes extensions: a catalog of extensions with a plan each, the extensions a license may use in its signed answer, a public signed catalog, downloads and update checks for every product in one request, and releases kept per product.
-* New: Each extension can have an image chosen from the media library, shown in the Extensions list and added to the catalog as `image`.
+* New: Each extension can have an image chosen from the media library, shown in the Extensions list and added to the catalog as `image`, with its own column in the list.
 * New: An Extensions screen under Licenses: choose the plans that include each extension, publish it, manage its releases and see its change history; extensions now list their plans instead of a minimum plan.
 * Fix: Re-adding a yanked release with --replace now stores the new package, clears the yank and publishes it again with --publish.
+* Fix: `wp sfls extension add|update --image-id` is no longer rejected as an unknown parameter.
 
 = 1.14.1 - 2026-11-16 =
 * Fix: Dashboard and report amounts show their real cents (−$2.95, not −$3) even when WooCommerce displays prices without decimals.
