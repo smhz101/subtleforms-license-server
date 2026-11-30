@@ -148,6 +148,7 @@ abstract class SFLS_Test_Case extends \PHPUnit\Framework\TestCase {
 		$wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE '\\_transient\\_sfls\\_rl\\_%' OR option_name LIKE '\\_transient\\_timeout\\_sfls\\_rl\\_%'" );
 		$wpdb->query( "DELETE FROM {$wpdb->prefix}sfls_rate_limits" );
 		$wpdb->query( "DELETE FROM {$wpdb->prefix}sfls_extensions WHERE slug LIKE 'sfltest-%'" );
+		$wpdb->query( "DELETE FROM {$wpdb->prefix}sfls_audit_log WHERE context LIKE 'ext:sfltest-%'" );
 		SFLS_Extensions::forget_catalog_cache();
 		SFLS_Products::flush();
 		wp_set_current_user( 0 );

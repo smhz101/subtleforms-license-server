@@ -80,4 +80,41 @@ final class SFLS_Audit {
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
 		return (array) $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM ' . SFLS_DB::audit_log() . ' WHERE license_id = %d ORDER BY id DESC LIMIT %d', $license_id, $limit ), ARRAY_A );
 	}
+
+	/**
+	 * Context that groups the changes of one extension. Extension changes use
+	 * license_id 0, so no license history ever shows them.
+	 *
+	 * @param string $slug Extension slug.
+	 */
+	private static function extension_context( string $slug ): string {
+		return 'ext:' . ( strlen( $slug ) <= 36 ? $slug : substr( md5( $slug ), 0, 32 ) );
+	}
+
+	/**
+	 * Record one change to an extension or one of its releases, by the current
+	 * user (0 for WP-CLI).
+	 *
+	 * @param string $slug  Extension slug.
+	 * @param string $field plans, status, release.
+	 * @param string $from  Old value.
+	 * @param string $to    New value.
+	 */
+	public static function record_extension( string $slug, string $field, string $from, string $to ): void {
+		self::record( 0, $field, $from, $to, self::extension_context( $slug ) );
+	}
+
+	/**
+	 * Latest changes of an extension, newest first.
+	 *
+	 * @param string $slug  Extension slug.
+	 * @param int    $limit Rows.
+	 * @return array[]
+	 */
+	public static function extension_entries( string $slug, int $limit = 20 ): array {
+		global $wpdb;
+		$table = SFLS_DB::audit_log();
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		return (array) $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$table} WHERE license_id = 0 AND context = %s ORDER BY id DESC LIMIT %d", self::extension_context( $slug ), $limit ), ARRAY_A );
+	}
 }

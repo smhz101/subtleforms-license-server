@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class SFLS_DB {
 
-	const SCHEMA_VERSION = '16';
+	const SCHEMA_VERSION = '17';
 
 	/**
 	 * Licence IDs whose Agency seats were already more than the plan's 25
@@ -416,6 +416,7 @@ final class SFLS_DB {
   description text NULL,
   category varchar(20) NOT NULL DEFAULT 'integrations',
   min_plan varchar(20) NOT NULL DEFAULT 'pro',
+  plans varchar(190) NULL,
   icon varchar(40) NOT NULL DEFAULT '',
   docs_url varchar(255) NOT NULL DEFAULT '',
   status varchar(20) NOT NULL DEFAULT 'draft',
@@ -458,6 +459,10 @@ final class SFLS_DB {
 		// rows take the default, subtleforms-pro) and the (product, version) key; the old
 		// key on version alone would stop two products from sharing a version number.
 		self::drop_old_version_key();
+
+		// Schema 17 (1.15.0): each extension lists the plans that include it. dbDelta added
+		// the column; rows without a list take every plan ranked at or above their min_plan.
+		self::migrate_extension_plans();
 
 		update_option( 'sfls_schema_version', self::SCHEMA_VERSION );
 
@@ -688,6 +693,24 @@ final class SFLS_DB {
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 		$wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE 'sfls\\_issue\\_lock\\_%' OR option_name LIKE 'sfls\\_paddle\\_lock\\_%'" );
 		wp_cache_delete( 'alloptions', 'options' );
+	}
+
+	/**
+	 * Fill `plans` of extensions that have none yet (NULL) from min_plan. Safe to
+	 * run again: a row with a list, even an empty one, is never touched.
+	 */
+	public static function migrate_extension_plans(): void {
+		global $wpdb;
+		$table = self::extensions();
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$rows = (array) $wpdb->get_results( "SELECT id, min_plan FROM {$table} WHERE plans IS NULL", ARRAY_A );
+		foreach ( $rows as $row ) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+			$wpdb->update( $table, array( 'plans' => implode( ',', SFLS_Extensions::plans_from( (string) $row['min_plan'] ) ) ), array( 'id' => (int) $row['id'] ) );
+		}
+		if ( $rows ) {
+			SFLS_Extensions::forget_catalog_cache();
+		}
 	}
 
 	/**

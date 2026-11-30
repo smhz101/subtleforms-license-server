@@ -57,6 +57,7 @@ require_once SFLS_DIR . 'includes/class-sfls-woo-paddle.php';
 require_once SFLS_DIR . 'includes/class-sfls-woo-paddle-orders.php';
 require_once SFLS_DIR . 'includes/class-sfls-admin.php';
 require_once SFLS_DIR . 'includes/class-sfls-admin-releases.php';
+require_once SFLS_DIR . 'includes/class-sfls-admin-extensions.php';
 require_once SFLS_DIR . 'includes/class-sfls-finance.php';
 require_once SFLS_DIR . 'includes/class-sfls-metrics.php';
 require_once SFLS_DIR . 'includes/class-sfls-dashboard.php';

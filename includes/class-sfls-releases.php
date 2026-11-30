@@ -536,6 +536,7 @@ final class SFLS_Releases {
 			)
 		);
 		$release = (array) self::get_by_id( $id );
+		self::log_change( $release, 'published' );
 		do_action( 'sfls_release_published', $release );
 		return $release;
 	}
@@ -547,6 +548,7 @@ final class SFLS_Releases {
 	 */
 	public static function unpublish( int $id ): void {
 		self::update( $id, array( 'status' => 'draft' ) );
+		self::log_change( self::get_by_id( $id ), 'unpublished' );
 		self::drop_pin_if( $id );
 	}
 
@@ -566,7 +568,20 @@ final class SFLS_Releases {
 			)
 		);
 		self::drop_pin_if( $id );
+		self::log_change( self::get_by_id( $id ), 'yanked: ' . substr( sanitize_text_field( $reason ), 0, 255 ) );
 		do_action( 'sfls_release_yanked', self::get_by_id( $id ) );
+	}
+
+	/**
+	 * Log a change to a release of an extension (Pro releases have no extension history).
+	 *
+	 * @param array|null $release Release after the change.
+	 * @param string     $what    What happened.
+	 */
+	private static function log_change( ?array $release, string $what ): void {
+		if ( $release && self::PRO !== $release['product'] ) {
+			SFLS_Audit::record_extension( (string) $release['product'], 'release', (string) $release['version'], $what );
+		}
 	}
 
 	/**
@@ -876,6 +891,7 @@ final class SFLS_Releases {
 				$published = self::publish( $release['id'] );
 				$release   = is_wp_error( $published ) ? $release : $published;
 			}
+			self::log_change( $release, 'package replaced' );
 			do_action( 'sfls_release_stored', $release, 'replaced' );
 			return array(
 				'release' => $release,
@@ -906,6 +922,7 @@ final class SFLS_Releases {
 			$published = self::publish( $release['id'] );
 			$release   = is_wp_error( $published ) ? $release : $published;
 		}
+		self::log_change( $release, 'stored' );
 		do_action( 'sfls_release_stored', $release, 'created' );
 		return array(
 			'release' => $release,
