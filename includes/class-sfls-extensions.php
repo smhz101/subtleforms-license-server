@@ -235,6 +235,9 @@ final class SFLS_Extensions {
 		if ( is_wp_error( $clean ) ) {
 			return $clean;
 		}
+		if ( isset( $clean['title'] ) && '' === $clean['title'] ) {
+			return new WP_Error( 'missing_title', 'A title is required.' );
+		}
 		if ( ! $clean ) {
 			return new WP_Error( 'nothing_to_update', 'Name at least one field: ' . implode( ', ', self::FIELDS ) . '.' );
 		}

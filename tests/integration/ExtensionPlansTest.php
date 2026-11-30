@@ -74,6 +74,7 @@ class SFLS_Extension_Plans_Test extends SFLS_Test_Case {
 		SFLS_Extensions::update( $slug, array( 'plans' => 'pro' ) );
 		$this->assertTrue( SFLS_Extensions::may_download( $lic, $slug ) );
 		$this->assertWPError( SFLS_Extensions::update( $slug, array( 'plans' => 'gold' ) ), 'invalid_plans' );
+		$this->assertWPError( SFLS_Extensions::update( $slug, array( 'title' => '  ' ) ), 'missing_title' );
 	}
 
 	/**
