@@ -1446,6 +1446,8 @@ a.sfls-map-link:focus {
 	.sfls-dtable th:last-child, .sfls-dtable td:last-child { padding-right: 16px; }
 }
 
-.sfls-ext-thumb { width: 40px; height: 40px; border-radius: 8px; object-fit: cover; vertical-align: middle; margin-right: 6px; }
+.sfls-table .column-image { width: 72px; text-align: center; vertical-align: middle; }
+.sfls-ext-thumb { width: 48px; height: 48px; border-radius: 10px; object-fit: cover; display: block; margin: 0 auto; }
+.sfls-ext-icon.dashicons { width: 48px; height: 48px; font-size: 32px; line-height: 48px; color: #646970; }
 .sfls-ext-preview { display: block; width: 96px; height: 96px; border-radius: 12px; object-fit: cover; margin-bottom: 8px; }
 .sfls-ext-preview[hidden] { display: none; }
