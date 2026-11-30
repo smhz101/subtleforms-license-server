@@ -107,6 +107,7 @@ add_action(
 	'plugins_loaded',
 	static function () {
 		SFLS_DB::maybe_upgrade();
+		add_image_size( SFLS_Extensions::IMAGE_SIZE, 512, 512, true );
 		( new SFLS_REST() )->register();
 		( new SFLS_Release_API() )->register();
 		( new SFLS_GitHub() )->register();
