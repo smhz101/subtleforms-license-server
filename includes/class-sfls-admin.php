@@ -126,6 +126,11 @@ final class SFLS_Admin {
 		if ( str_contains( $hook, 'sfls' ) ) {
 			wp_enqueue_style( 'sfls-admin', SFLS_URL . 'assets/css/sfls-admin.css', array(), SFLS_VERSION );
 		}
+		// The media library, on the extension edit screen only.
+		if ( str_contains( $hook, SFLS_Admin_Extensions::PAGE ) && isset( $_GET['ext'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only view switch.
+			wp_enqueue_media();
+			wp_enqueue_script( 'sfls-extension-image', SFLS_URL . 'assets/js/sfls-extension-image.js', array( 'jquery' ), SFLS_VERSION, true );
+		}
 	}
 
 	/**

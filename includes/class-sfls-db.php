@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class SFLS_DB {
 
-	const SCHEMA_VERSION = '17';
+	const SCHEMA_VERSION = '18';
 
 	/**
 	 * Licence IDs whose Agency seats were already more than the plan's 25
@@ -418,6 +418,7 @@ final class SFLS_DB {
   min_plan varchar(20) NOT NULL DEFAULT 'pro',
   plans varchar(190) NULL,
   icon varchar(40) NOT NULL DEFAULT '',
+  image_id bigint(20) unsigned NULL,
   docs_url varchar(255) NOT NULL DEFAULT '',
   status varchar(20) NOT NULL DEFAULT 'draft',
   sort int(11) NOT NULL DEFAULT 0,
@@ -463,6 +464,9 @@ final class SFLS_DB {
 		// Schema 17 (1.15.0): each extension lists the plans that include it. dbDelta added
 		// the column; rows without a list take every plan ranked at or above their min_plan.
 		self::migrate_extension_plans();
+
+		// Schema 18 (1.15.0): extensions get an optional image (an attachment ID). dbDelta added
+		// the nullable column; existing rows stay without an image.
 
 		update_option( 'sfls_schema_version', self::SCHEMA_VERSION );
 

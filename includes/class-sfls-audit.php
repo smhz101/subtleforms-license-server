@@ -96,7 +96,7 @@ final class SFLS_Audit {
 	 * user (0 for WP-CLI).
 	 *
 	 * @param string $slug  Extension slug.
-	 * @param string $field plans, status, release.
+	 * @param string $field plans, status, image, release.
 	 * @param string $from  Old value.
 	 * @param string $to    New value.
 	 */

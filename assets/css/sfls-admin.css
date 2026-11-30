@@ -1445,3 +1445,7 @@ a.sfls-map-link:focus {
 	.sfls-dtable th:first-child, .sfls-dtable td:first-child { padding-left: 16px; }
 	.sfls-dtable th:last-child, .sfls-dtable td:last-child { padding-right: 16px; }
 }
+
+.sfls-ext-thumb { width: 40px; height: 40px; border-radius: 8px; object-fit: cover; vertical-align: middle; margin-right: 6px; }
+.sfls-ext-preview { display: block; width: 96px; height: 96px; border-radius: 12px; object-fit: cover; margin-bottom: 8px; }
+.sfls-ext-preview[hidden] { display: none; }
