@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-30T09:11:13+00:00\n"
+"POT-Creation-Date: 2026-11-30T09:33:11+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: subtleforms-license-server\n"
@@ -620,7 +620,7 @@ msgid "Links the author name. http or https."
 msgstr ""
 
 #: includes/class-sfls-account.php:1078
-#: includes/class-sfls-admin-extensions.php:261
+#: includes/class-sfls-admin-extensions.php:263
 #: includes/class-sfls-branding.php:572
 #: includes/class-sfls-gateway-paddle.php:80
 msgid "Description"
@@ -798,7 +798,7 @@ msgid "You do not have a license yet."
 msgstr ""
 
 #: includes/class-sfls-admin-extensions.php:76
-#: includes/class-sfls-admin-extensions.php:235
+#: includes/class-sfls-admin-extensions.php:237
 msgid "No plan includes this extension"
 msgstr ""
 
@@ -869,28 +869,33 @@ msgid "Choose which plans include each extension. A licence gets an extension wh
 msgstr ""
 
 #: includes/class-sfls-admin-extensions.php:165
-#: includes/class-sfls-admin-extensions.php:212
-msgid "Extension"
+#: includes/class-sfls-admin-extensions.php:271
+msgid "Image"
 msgstr ""
 
 #: includes/class-sfls-admin-extensions.php:166
-msgid "Slug"
+#: includes/class-sfls-admin-extensions.php:214
+msgid "Extension"
 msgstr ""
 
 #: includes/class-sfls-admin-extensions.php:167
-#: includes/class-sfls-admin-extensions.php:262
-msgid "Category"
+msgid "Slug"
 msgstr ""
 
 #: includes/class-sfls-admin-extensions.php:168
-#: includes/class-sfls-admin-extensions.php:276
+#: includes/class-sfls-admin-extensions.php:264
+msgid "Category"
+msgstr ""
+
+#: includes/class-sfls-admin-extensions.php:169
+#: includes/class-sfls-admin-extensions.php:278
 #: includes/class-sfls-admin.php:1351
 #: assets/js/sfls-blocks-editor.js:49
 msgid "Plans"
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:169
-#: includes/class-sfls-admin-extensions.php:328
+#: includes/class-sfls-admin-extensions.php:170
+#: includes/class-sfls-admin-extensions.php:330
 #: includes/class-sfls-admin-releases.php:289
 #: includes/class-sfls-admin-releases.php:474
 #: includes/class-sfls-admin-releases.php:717
@@ -903,15 +908,15 @@ msgstr ""
 msgid "Status"
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:170
+#: includes/class-sfls-admin-extensions.php:171
 msgid "Latest version"
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:179
+#: includes/class-sfls-admin-extensions.php:180
 msgid "No extensions yet. Add one with wp sfls extension add."
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:192
+#: includes/class-sfls-admin-extensions.php:194
 #: includes/class-sfls-admin-releases.php:334
 #: includes/class-sfls-admin.php:425
 #: includes/class-sfls-reports-admin.php:418
@@ -919,119 +924,115 @@ msgstr ""
 msgid "Edit"
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:192
-#: includes/class-sfls-admin-extensions.php:222
+#: includes/class-sfls-admin-extensions.php:194
+#: includes/class-sfls-admin-extensions.php:224
 #: includes/class-sfls-admin.php:1229
 #: assets/js/sfls-blocks-editor.js:121
 msgid "Releases"
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:193
+#: includes/class-sfls-admin-extensions.php:195
 #: includes/class-sfls-admin-releases.php:349
 #: includes/class-sfls-admin.php:438
 msgid "Show more details"
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:210
+#: includes/class-sfls-admin-extensions.php:212
 msgid "All extensions"
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:213
+#: includes/class-sfls-admin-extensions.php:215
 msgid "Extension not found."
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:221
-#: includes/class-sfls-admin-extensions.php:259
+#: includes/class-sfls-admin-extensions.php:223
+#: includes/class-sfls-admin-extensions.php:261
 #: includes/class-sfls-admin-releases.php:440
 #: includes/class-sfls-admin.php:564
 msgid "Details"
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:260
+#: includes/class-sfls-admin-extensions.php:262
 #: includes/class-sfls-gateway-paddle.php:73
 msgid "Title"
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:267
+#: includes/class-sfls-admin-extensions.php:269
 msgid "Docs URL"
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:269
-msgid "Image"
-msgstr ""
-
-#: includes/class-sfls-admin-extensions.php:269
+#: includes/class-sfls-admin-extensions.php:271
 msgid "Choose an extension image"
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:269
+#: includes/class-sfls-admin-extensions.php:271
 msgid "Use this image"
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:272
+#: includes/class-sfls-admin-extensions.php:274
 msgid "Choose image"
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:272
+#: includes/class-sfls-admin-extensions.php:274
 msgid "Remove image"
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:273
+#: includes/class-sfls-admin-extensions.php:275
 msgid "Square PNG, JPG or WebP, 512 pixels recommended."
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:274
+#: includes/class-sfls-admin-extensions.php:276
 msgid "Icon"
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:274
+#: includes/class-sfls-admin-extensions.php:276
 msgid "A Dashicons name, such as database-export."
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:275
+#: includes/class-sfls-admin-extensions.php:277
 msgid "Sort order"
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:281
+#: includes/class-sfls-admin-extensions.php:283
 msgid "A licence on a ticked plan gets this extension once it is published."
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:283
+#: includes/class-sfls-admin-extensions.php:285
 msgid "Save extension"
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:288
+#: includes/class-sfls-admin-extensions.php:290
 #: includes/class-sfls-admin-releases.php:750
 #: includes/class-sfls-admin-releases.php:781
 msgid "Publishing"
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:298
-#: includes/class-sfls-admin-extensions.php:345
+#: includes/class-sfls-admin-extensions.php:300
+#: includes/class-sfls-admin-extensions.php:347
 #: includes/class-sfls-admin-releases.php:336
 #: includes/class-sfls-admin-releases.php:498
 msgid "Publish"
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:298
+#: includes/class-sfls-admin-extensions.php:300
 msgid "Unpublish"
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:302
+#: includes/class-sfls-admin-extensions.php:304
 #: includes/class-sfls-admin.php:629
 msgid "History"
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:305
+#: includes/class-sfls-admin-extensions.php:307
 #: includes/class-sfls-dashboard.php:759
 msgid "No changes logged yet."
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:310
+#: includes/class-sfls-admin-extensions.php:312
 msgid "WP-CLI or system"
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:328
+#: includes/class-sfls-admin-extensions.php:330
 #: includes/class-sfls-admin-releases.php:287
 #: includes/class-sfls-admin.php:728
 #: includes/class-sfls-admin.php:734
@@ -1039,181 +1040,181 @@ msgstr ""
 msgid "Version"
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:328
+#: includes/class-sfls-admin-extensions.php:330
 #: includes/class-sfls-admin-releases.php:290
 #: includes/class-sfls-admin-releases.php:475
 msgid "Released"
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:328
+#: includes/class-sfls-admin-extensions.php:330
 #: includes/class-sfls-admin-releases.php:291
 #: includes/class-sfls-admin-releases.php:476
 msgid "Size"
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:328
+#: includes/class-sfls-admin-extensions.php:330
 #: includes/class-sfls-admin-releases.php:717
 #: includes/class-sfls-admin-releases.php:827
 #: includes/class-sfls-reports-admin.php:408
 msgid "Actions"
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:334
+#: includes/class-sfls-admin-extensions.php:336
 msgid "No releases yet. Upload the extension zip below."
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:342
+#: includes/class-sfls-admin-extensions.php:344
 #: includes/class-sfls-admin-releases.php:357
 #: includes/class-sfls-admin-releases.php:475
 msgid "Not yet"
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:345
+#: includes/class-sfls-admin-extensions.php:347
 #: includes/class-sfls-admin-releases.php:336
 #: includes/class-sfls-admin-releases.php:498
 msgid "Publish again"
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:348
+#: includes/class-sfls-admin-extensions.php:350
 #: includes/class-sfls-admin-releases.php:339
 #: includes/class-sfls-admin-releases.php:504
 msgid "Unpublish to draft"
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:352
+#: includes/class-sfls-admin-extensions.php:354
 #: includes/class-sfls-admin-releases.php:466
 msgid "Reason (only shown to admins)"
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:352
+#: includes/class-sfls-admin-extensions.php:354
 msgid "Reason to yank"
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:353
+#: includes/class-sfls-admin-extensions.php:355
 #: includes/class-sfls-admin-releases.php:340
 msgid "Yank"
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:360
+#: includes/class-sfls-admin-extensions.php:362
 msgid "Replace the package of this version? Sites that already have it keep the old copy, and the new zip is what everyone downloads from now on."
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:362
+#: includes/class-sfls-admin-extensions.php:364
 #: includes/class-sfls-admin-releases.php:377
 msgid "Upload a release"
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:363
+#: includes/class-sfls-admin-extensions.php:365
 #: includes/class-sfls-admin-releases.php:378
 msgid "Plugin zip"
 msgstr ""
 
 #. translators: 1: path inside the zip, 2: size limit
-#: includes/class-sfls-admin-extensions.php:366
+#: includes/class-sfls-admin-extensions.php:368
 #, php-format
 msgid "The zip must contain %1$s, up to %2$s. The version is read from its plugin header."
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:371
+#: includes/class-sfls-admin-extensions.php:373
 #: includes/class-sfls-admin-releases.php:387
 #: includes/class-sfls-dashboard.php:749
 msgid "When"
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:371
+#: includes/class-sfls-admin-extensions.php:373
 #: includes/class-sfls-admin-releases.php:388
 msgid "Publish now"
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:371
+#: includes/class-sfls-admin-extensions.php:373
 #: includes/class-sfls-admin-releases.php:388
 msgid "Save as draft"
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:372
+#: includes/class-sfls-admin-extensions.php:374
 #: includes/class-sfls-admin-releases.php:390
 #: includes/class-sfls-admin-releases.php:453
 msgid "Changelog"
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:373
+#: includes/class-sfls-admin-extensions.php:375
 #: includes/class-sfls-admin-releases.php:391
 msgid "Existing version"
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:373
+#: includes/class-sfls-admin-extensions.php:375
 #: includes/class-sfls-admin-releases.php:391
 msgid "Replace the package if this version was uploaded before"
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:375
+#: includes/class-sfls-admin-extensions.php:377
 #: includes/class-sfls-admin-releases.php:227
 #: includes/class-sfls-admin-releases.php:303
 #: includes/class-sfls-admin-releases.php:393
 msgid "Upload release"
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:423
+#: includes/class-sfls-admin-extensions.php:425
 msgid "You may not use that image."
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:432
+#: includes/class-sfls-admin-extensions.php:434
 msgid "Saved. No plan includes this extension."
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:434
+#: includes/class-sfls-admin-extensions.php:436
 msgid "Extension saved."
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:451
+#: includes/class-sfls-admin-extensions.php:453
 msgid "Extension published."
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:451
+#: includes/class-sfls-admin-extensions.php:453
 msgid "Extension unpublished."
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:465
+#: includes/class-sfls-admin-extensions.php:467
 #: includes/class-sfls-admin-releases.php:529
 msgid "The upload failed. Choose the zip again; check upload_max_filesize if it is large."
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:468
+#: includes/class-sfls-admin-extensions.php:470
 msgid "That is not a zip file. Upload the extension plugin zip."
 msgstr ""
 
 #. translators: %s: size limit
-#: includes/class-sfls-admin-extensions.php:472
+#: includes/class-sfls-admin-extensions.php:474
 #, php-format
 msgid "That file is larger than the %s limit."
 msgstr ""
 
 #. translators: 1: version, 2: created, replaced or existing, 3: draft or published
-#: includes/class-sfls-admin-extensions.php:542
+#: includes/class-sfls-admin-extensions.php:544
 #, php-format
 msgid "Version %1$s %2$s (%3$s)."
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:567
+#: includes/class-sfls-admin-extensions.php:569
 #: includes/class-sfls-admin-releases.php:598
 #: includes/class-sfls-release-api.php:280
 #: includes/class-sfls-releases.php:513
 msgid "That release was not found."
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:573
+#: includes/class-sfls-admin-extensions.php:575
 msgid "Release published."
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:576
+#: includes/class-sfls-admin-extensions.php:578
 msgid "Release is a draft again."
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:580
+#: includes/class-sfls-admin-extensions.php:582
 msgid "Give a reason to yank a release."
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:583
+#: includes/class-sfls-admin-extensions.php:585
 msgid "Release yanked."
 msgstr ""
 
