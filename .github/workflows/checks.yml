@@ -1,4 +1,3 @@
-          echo "ACTIVATE: $out"; wp core version --path="$WP_DIR"; php -v | head -1; cat "$WP_DIR/wp-content/debug.log" 2>/dev/null | tail -30
 name: Checks
 
 # The suites that run locally before a pull request, now run on every pull
@@ -155,6 +154,7 @@ jobs:
           out=$(wp plugin install woocommerce --version="$WC_VERSION" --activate --path="$WP_DIR" 2>&1) || fail "$out"
           ln -s "$GITHUB_WORKSPACE/plugin" "$WP_DIR/wp-content/plugins/subtleforms-license-server"
           out=$(wp plugin activate subtleforms-license-server --path="$WP_DIR" 2>&1) || fail "$out"
+          echo "ACTIVATE: $out"; wp core version --path="$WP_DIR"; php -v | head -1; tail -30 "$WP_DIR/wp-content/debug.log" 2>/dev/null
           wp plugin list --path="$WP_DIR"
 
           # Site state the tests expect: pretty permalinks, the check payment
