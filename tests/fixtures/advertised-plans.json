@@ -15,7 +15,8 @@
                 "webhooks",
                 "integrations",
                 "conditional_logic",
-                "multilanguage"
+                "multilanguage",
+                "partials"
             ]
         },
         "agency": {
@@ -27,6 +28,7 @@
                 "integrations",
                 "conditional_logic",
                 "multilanguage",
+                "partials",
                 "white_label"
             ]
         }
@@ -37,6 +39,7 @@
         "integrations": "WooCommerce checkout, Mailchimp, Brevo, Kit, HubSpot, Salesforce, Pipedrive, Close, Zapier, Make and n8n",
         "conditional_logic": "Advanced conditional logic",
         "multilanguage": "WPML and Polylang translation",
+        "partials": "Unfinished entries from abandoned forms",
         "white_label": "Branding portal for your clients' sites and white label"
     },
     "common_items": [

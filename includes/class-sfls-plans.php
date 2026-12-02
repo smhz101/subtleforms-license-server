@@ -29,12 +29,12 @@ final class SFLS_Plans {
 			'pro'     => array(
 				'label'    => __( 'Pro', 'subtleforms-license-server' ),
 				'sites'    => 5,
-				'features' => array( 'csv_export', 'webhooks', 'integrations', 'conditional_logic', 'multilanguage' ),
+				'features' => array( 'csv_export', 'webhooks', 'integrations', 'conditional_logic', 'multilanguage', 'partials' ),
 			),
 			'agency'  => array(
 				'label'    => __( 'Agency', 'subtleforms-license-server' ),
 				'sites'    => 25,
-				'features' => array( 'csv_export', 'webhooks', 'integrations', 'conditional_logic', 'multilanguage', 'white_label' ),
+				'features' => array( 'csv_export', 'webhooks', 'integrations', 'conditional_logic', 'multilanguage', 'partials', 'white_label' ),
 			),
 		);
 
@@ -127,6 +127,7 @@ final class SFLS_Plans {
 				'integrations'      => __( 'WooCommerce checkout, Mailchimp, Brevo, Kit, HubSpot, Salesforce, Pipedrive, Close, Zapier, Make and n8n', 'subtleforms-license-server' ),
 				'conditional_logic' => __( 'Advanced conditional logic', 'subtleforms-license-server' ),
 				'multilanguage'     => __( 'WPML and Polylang translation', 'subtleforms-license-server' ),
+				'partials'          => __( 'Unfinished entries from abandoned forms', 'subtleforms-license-server' ),
 				'white_label'       => __( "Branding portal for your clients' sites and white label", 'subtleforms-license-server' ),
 			)
 		);
