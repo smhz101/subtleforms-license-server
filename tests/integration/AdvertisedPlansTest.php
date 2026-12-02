@@ -90,6 +90,15 @@ class SFLS_Advertised_Plans_Test extends SFLS_Test_Case {
 	}
 
 	/**
+	 * Unfinished entries are in Pro and Agency, Starter does not have them.
+	 */
+	public function test_partials_is_in_pro_and_agency_only(): void {
+		$this->assertNotContains( 'partials', SFLS_Plans::features( 'starter' ) );
+		$this->assertContains( 'partials', SFLS_Plans::features( 'pro' ) );
+		$this->assertContains( 'partials', SFLS_Plans::features( 'agency' ) );
+	}
+
+	/**
 	 * This copy is the same file as the one in SubtleForms Pro.
 	 */
 	public function test_fixture_is_the_same_as_in_pro_when_pro_is_at_hand(): void {
