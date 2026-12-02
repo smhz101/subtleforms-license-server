@@ -109,7 +109,7 @@ jobs:
           php-version: '8.2'
           coverage: none
           extensions: mysqli, mbstring, zip, gd, curl, intl, xml
-          tools: phpunit:9, wp-cli
+          tools: phpunit:9, wp-cli:2.12.0
 
       # A disposable WordPress with WooCommerce, the plugin linked in and
       # activated. The tests create their own users, products and orders.
@@ -119,7 +119,7 @@ jobs:
       - name: Make sure WP-CLI is installed
         run: |
           if ! command -v wp >/dev/null 2>&1; then
-            curl -sSL https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar -o wp-cli.phar
+            curl -sSL https://github.com/wp-cli/wp-cli/releases/download/v2.12.0/wp-cli-2.12.0.phar -o wp-cli.phar
             chmod +x wp-cli.phar
             sudo mv wp-cli.phar /usr/local/bin/wp
           fi
@@ -247,7 +247,7 @@ jobs:
 
       - name: Install WP-CLI
         run: |
-          curl -sSL https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar -o wp-cli.phar
+          curl -sSL https://github.com/wp-cli/wp-cli/releases/download/v2.12.0/wp-cli-2.12.0.phar -o wp-cli.phar
           php wp-cli.phar --info
           chmod +x wp-cli.phar
           sudo mv wp-cli.phar /usr/local/bin/wp
