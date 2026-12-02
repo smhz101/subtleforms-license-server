@@ -1,3 +1,4 @@
+          echo "ACTIVATE: $out"; wp core version --path="$WP_DIR"; php -v | head -1; cat "$WP_DIR/wp-content/debug.log" 2>/dev/null | tail -30
 name: Checks
 
 # The suites that run locally before a pull request, now run on every pull
