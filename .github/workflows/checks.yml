@@ -147,7 +147,7 @@ jobs:
 
       - name: Install WooCommerce and activate the plugin
         run: |
-          fail() { echo "$1" | tail -15 | while IFS= read -r l; do echo "::error::$l"; done; exit 1; }
+          fail() { echo "$1" | tail -60 | while IFS= read -r l; do echo "::error::$l"; done; exit 1; }
           # Pinned to the WooCommerce version the suite is verified against.
           # Raise it on purpose (see docs/dev/BRANCH_PROTECTION.md), do not
           # follow latest.
