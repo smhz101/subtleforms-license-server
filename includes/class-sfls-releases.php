@@ -1241,6 +1241,19 @@ final class SFLS_Releases {
 	}
 
 	/**
+	 * Path of a release package that can be read, '' when there is none.
+	 * Sends nothing and never exits (unlike stream()).
+	 *
+	 * @since 1.16.1
+	 *
+	 * @param array $release Release.
+	 */
+	public static function package_file( array $release ): string {
+		$path = self::package_path( $release );
+		return '' !== $path && is_readable( $path ) ? $path : '';
+	}
+
+	/**
 	 * Whether a release has a readable package.
 	 *
 	 * @param array|null $release Release, defaults to current.
@@ -1323,8 +1336,8 @@ final class SFLS_Releases {
 	 * @param array $release Release.
 	 */
 	public static function stream( array $release ): void {
-		$path = self::package_path( $release );
-		if ( '' === $path || ! is_readable( $path ) ) {
+		$path = self::package_file( $release );
+		if ( '' === $path ) {
 			wp_die( esc_html__( 'This package is not available.', 'subtleforms-license-server' ), '', array( 'response' => 404 ) );
 		}
 		$name = ( self::PRO === $release['product'] ? self::PRO : 'subtleforms-' . sanitize_file_name( $release['product'] ) ) . '-' . sanitize_file_name( $release['version'] ) . '.zip';
