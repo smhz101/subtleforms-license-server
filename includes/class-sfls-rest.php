@@ -708,8 +708,29 @@ final class SFLS_REST {
 	 * @return WP_REST_Response
 	 */
 	public function download( WP_REST_Request $req ) {
-		$id      = absint( $req->get_param( 'lid' ) );
-		$by_id   = $id ? SFLS_Licenses::find( $id ) : null;
+		$release = $this->resolve_download( $req );
+		if ( $release instanceof WP_REST_Response ) {
+			return $release;
+		}
+		SFLS_Releases::stream( $release );
+		exit;
+	}
+
+	/**
+	 * Every check of the download endpoint, without sending the file: the
+	 * signed link must be unexpired and unused, and the license must be
+	 * allowed to download that version. The link is used up and the download
+	 * counted here, so a caller that reads the file itself (a site that
+	 * hosts this server) follows the same rules as the HTTP route.
+	 *
+	 * @since 1.16.1
+	 *
+	 * @param WP_REST_Request $req Request carrying the signed link arguments.
+	 * @return array|WP_REST_Response The release to serve, or the refusal.
+	 */
+	public function resolve_download( WP_REST_Request $req ) {
+		$id    = absint( $req->get_param( 'lid' ) );
+		$by_id = $id ? SFLS_Licenses::find( $id ) : null;
 		// Links name the license by ID since 1.7.0; older links carry the key.
 		$key     = $id ? ( $by_id ? strtoupper( (string) $by_id['license_key'] ) : '' ) : strtoupper( sanitize_text_field( (string) $req->get_param( 'license_key' ) ) );
 		$domain  = SFLS_Licenses::normalize_domain( (string) $req->get_param( 'site' ) );
@@ -758,8 +779,7 @@ final class SFLS_REST {
 		 * @param string $domain  Site domain, or "account" for the members area.
 		 */
 		do_action( 'sfls_release_downloaded', $release, $lic, $domain );
-		SFLS_Releases::stream( $release );
-		exit;
+		return $release;
 	}
 
 	/**
