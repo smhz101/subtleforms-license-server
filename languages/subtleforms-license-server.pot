@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: SubtleForms License Server 1.16.1\n"
+"Project-Id-Version: SubtleForms License Server 1.17.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/subtleforms-license-server\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-03T15:37:08+00:00\n"
+"POT-Creation-Date: 2026-12-11T10:43:25+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: subtleforms-license-server\n"
@@ -38,11 +38,11 @@ msgstr ""
 #: includes/class-sfls-account.php:79
 #: includes/class-sfls-account.php:89
 #: includes/class-sfls-account.php:105
-#: includes/class-sfls-admin.php:109
-#: includes/class-sfls-admin.php:319
-#: includes/class-sfls-admin.php:862
-#: includes/class-sfls-admin.php:878
-#: includes/class-sfls-admin.php:884
+#: includes/class-sfls-admin.php:120
+#: includes/class-sfls-admin.php:331
+#: includes/class-sfls-admin.php:874
+#: includes/class-sfls-admin.php:890
+#: includes/class-sfls-admin.php:896
 #: includes/class-sfls-dashboard.php:704
 #: includes/class-sfls-report-query.php:146
 #: includes/class-sfls-standard-reports.php:54
@@ -62,8 +62,8 @@ msgstr ""
 #: includes/class-sfls-account.php:92
 #: includes/class-sfls-account.php:119
 #: includes/class-sfls-account.php:1048
-#: includes/class-sfls-admin.php:636
-#: includes/class-sfls-admin.php:717
+#: includes/class-sfls-admin.php:648
+#: includes/class-sfls-admin.php:729
 msgid "Branding"
 msgstr ""
 
@@ -110,7 +110,7 @@ msgstr ""
 
 #: includes/class-sfls-account.php:321
 #: includes/class-sfls-account.php:414
-#: includes/class-sfls-admin.php:479
+#: includes/class-sfls-admin.php:491
 #: includes/class-sfls-licenses.php:995
 #: includes/class-sfls-reminders.php:285
 msgid "Expired"
@@ -190,14 +190,14 @@ msgid "Copy"
 msgstr ""
 
 #: includes/class-sfls-account.php:416
-#: includes/class-sfls-admin-releases.php:294
-#: includes/class-sfls-admin.php:394
-#: includes/class-sfls-admin.php:880
-#: includes/class-sfls-admin.php:886
-#: includes/class-sfls-admin.php:928
-#: includes/class-sfls-admin.php:967
+#: includes/class-sfls-admin-releases.php:295
+#: includes/class-sfls-admin.php:406
+#: includes/class-sfls-admin.php:892
+#: includes/class-sfls-admin.php:898
+#: includes/class-sfls-admin.php:940
 #: includes/class-sfls-admin.php:979
-#: includes/class-sfls-admin.php:1008
+#: includes/class-sfls-admin.php:991
+#: includes/class-sfls-admin.php:1020
 #: includes/class-sfls-reminders.php:286
 #: includes/class-sfls-woo.php:344
 #: templates/emails/renewal_notice.php:38
@@ -247,7 +247,7 @@ msgstr ""
 
 #. translators: %s: domain
 #: includes/class-sfls-account.php:463
-#: includes/class-sfls-admin.php:609
+#: includes/class-sfls-admin.php:621
 msgid "Deactivate"
 msgstr ""
 
@@ -260,7 +260,7 @@ msgid "Ends"
 msgstr ""
 
 #: includes/class-sfls-account.php:520
-#: includes/class-sfls-admin.php:685
+#: includes/class-sfls-admin.php:697
 #: templates/emails/welcome.php:34
 msgid "Renews"
 msgstr ""
@@ -287,8 +287,8 @@ msgid "Update payment method"
 msgstr ""
 
 #: includes/class-sfls-account.php:592
-#: includes/class-sfls-admin.php:432
-#: includes/class-sfls-admin.php:825
+#: includes/class-sfls-admin.php:444
+#: includes/class-sfls-admin.php:837
 #: templates/emails/canceled.php:30
 msgid "Resume"
 msgstr ""
@@ -364,7 +364,7 @@ msgstr ""
 #. translators: %s: version
 #. translators: %s: plan name
 #: includes/class-sfls-account.php:773
-#: includes/class-sfls-admin.php:1561
+#: includes/class-sfls-admin.php:1573
 #: includes/class-sfls-products.php:428
 #: includes/class-sfls-woo-paddle.php:512
 #, php-format
@@ -384,8 +384,8 @@ msgid "PHP %s+"
 msgstr ""
 
 #: includes/class-sfls-account.php:788
-#: includes/class-sfls-admin-releases.php:332
-#: includes/class-sfls-admin-releases.php:496
+#: includes/class-sfls-admin-releases.php:333
+#: includes/class-sfls-admin-releases.php:497
 msgid "Download zip"
 msgstr ""
 
@@ -398,8 +398,8 @@ msgid "Install it in WordPress from Plugins › Add New › Upload Plugin. Conne
 msgstr ""
 
 #: includes/class-sfls-account.php:800
-#: includes/class-sfls-admin-releases.php:292
-#: includes/class-sfls-admin-releases.php:492
+#: includes/class-sfls-admin-releases.php:293
+#: includes/class-sfls-admin-releases.php:493
 msgid "SHA-256"
 msgstr ""
 
@@ -413,7 +413,7 @@ msgstr ""
 
 #: includes/class-sfls-account.php:812
 #: includes/class-sfls-admin-releases.php:161
-#: includes/class-sfls-admin-releases.php:386
+#: includes/class-sfls-admin-releases.php:387
 #: includes/class-sfls-shortcodes.php:242
 msgid "Beta"
 msgstr ""
@@ -489,7 +489,7 @@ msgid "Choose a license"
 msgstr ""
 
 #: includes/class-sfls-account.php:965
-#: includes/class-sfls-admin.php:1398
+#: includes/class-sfls-admin.php:1410
 #: includes/class-sfls-connect.php:539
 #: includes/class-sfls-dashboard.php:749
 #: includes/class-sfls-reminders.php:284
@@ -537,8 +537,8 @@ msgid "Plugins screen"
 msgstr ""
 
 #: includes/class-sfls-account.php:1021
-#: includes/class-sfls-admin.php:746
-#: includes/class-sfls-admin.php:779
+#: includes/class-sfls-admin.php:758
+#: includes/class-sfls-admin.php:791
 msgid "By"
 msgstr ""
 
@@ -673,18 +673,18 @@ msgid "Update pending"
 msgstr ""
 
 #: includes/class-sfls-account.php:1147
-#: includes/class-sfls-admin.php:742
+#: includes/class-sfls-admin.php:754
 msgid "Saved"
 msgstr ""
 
 #: includes/class-sfls-account.php:1148
-#: includes/class-sfls-admin.php:743
+#: includes/class-sfls-admin.php:755
 msgid "Restored"
 msgstr ""
 
 #: includes/class-sfls-account.php:1149
-#: includes/class-sfls-admin.php:727
-#: includes/class-sfls-admin.php:744
+#: includes/class-sfls-admin.php:739
+#: includes/class-sfls-admin.php:756
 msgid "Removed"
 msgstr ""
 
@@ -705,7 +705,7 @@ msgstr ""
 #. translators: %d: version
 #. translators: %d: branding version
 #: includes/class-sfls-account.php:1160
-#: includes/class-sfls-admin.php:636
+#: includes/class-sfls-admin.php:648
 #, php-format
 msgid "Version %d"
 msgstr ""
@@ -753,7 +753,8 @@ msgstr ""
 
 #: includes/class-sfls-account.php:1307
 #: includes/class-sfls-account.php:1308
-#: includes/class-sfls-admin.php:1561
+#: includes/class-sfls-admin-release-history.php:50
+#: includes/class-sfls-admin.php:1573
 #: includes/class-sfls-products.php:425
 msgid "SubtleForms Pro"
 msgstr ""
@@ -765,15 +766,15 @@ msgid "Manage licenses"
 msgstr ""
 
 #: includes/class-sfls-account.php:1311
-#: includes/class-sfls-admin.php:324
-#: includes/class-sfls-admin.php:879
+#: includes/class-sfls-admin.php:336
+#: includes/class-sfls-admin.php:891
 #: includes/class-sfls-dashboard.php:584
 #: includes/class-sfls-dashboard.php:661
 msgid "Active licenses"
 msgstr ""
 
 #: includes/class-sfls-account.php:1316
-#: includes/class-sfls-admin.php:1005
+#: includes/class-sfls-admin.php:1017
 #: includes/class-sfls-licenses.php:1017
 #: includes/class-sfls-shortcodes.php:112
 msgid "Lifetime"
@@ -803,18 +804,20 @@ msgid "No plan includes this extension"
 msgstr ""
 
 #: includes/class-sfls-admin-extensions.php:92
+#: includes/class-sfls-admin-release-history.php:77
 #: includes/class-sfls-admin-releases.php:147
-#: includes/class-sfls-admin.php:1071
+#: includes/class-sfls-admin.php:1083
 msgid "Published"
 msgstr ""
 
 #: includes/class-sfls-admin-extensions.php:93
 #: includes/class-sfls-admin-releases.php:148
-#: includes/class-sfls-admin.php:1072
+#: includes/class-sfls-admin.php:1084
 msgid "Draft"
 msgstr ""
 
 #: includes/class-sfls-admin-extensions.php:94
+#: includes/class-sfls-admin-release-history.php:78
 #: includes/class-sfls-admin-releases.php:149
 msgid "Yanked"
 msgstr ""
@@ -860,7 +863,7 @@ msgid "Release %1$s: %2$s"
 msgstr ""
 
 #: includes/class-sfls-admin-extensions.php:162
-#: includes/class-sfls-admin.php:114
+#: includes/class-sfls-admin.php:125
 msgid "Extensions"
 msgstr ""
 
@@ -889,21 +892,21 @@ msgstr ""
 
 #: includes/class-sfls-admin-extensions.php:169
 #: includes/class-sfls-admin-extensions.php:278
-#: includes/class-sfls-admin.php:1351
+#: includes/class-sfls-admin.php:1363
 #: assets/js/sfls-blocks-editor.js:49
 msgid "Plans"
 msgstr ""
 
 #: includes/class-sfls-admin-extensions.php:170
 #: includes/class-sfls-admin-extensions.php:330
-#: includes/class-sfls-admin-releases.php:289
-#: includes/class-sfls-admin-releases.php:474
-#: includes/class-sfls-admin-releases.php:717
-#: includes/class-sfls-admin.php:393
-#: includes/class-sfls-admin.php:580
-#: includes/class-sfls-admin.php:684
-#: includes/class-sfls-admin.php:886
-#: includes/class-sfls-admin.php:1008
+#: includes/class-sfls-admin-releases.php:290
+#: includes/class-sfls-admin-releases.php:475
+#: includes/class-sfls-admin-releases.php:756
+#: includes/class-sfls-admin.php:405
+#: includes/class-sfls-admin.php:592
+#: includes/class-sfls-admin.php:696
+#: includes/class-sfls-admin.php:898
+#: includes/class-sfls-admin.php:1020
 #: includes/class-sfls-report-query.php:81
 msgid "Status"
 msgstr ""
@@ -917,8 +920,9 @@ msgid "No extensions yet. Add one with wp sfls extension add."
 msgstr ""
 
 #: includes/class-sfls-admin-extensions.php:194
-#: includes/class-sfls-admin-releases.php:334
-#: includes/class-sfls-admin.php:425
+#: includes/class-sfls-admin-release-history.php:98
+#: includes/class-sfls-admin-releases.php:335
+#: includes/class-sfls-admin.php:437
 #: includes/class-sfls-reports-admin.php:418
 #: includes/class-sfls-reports-admin.php:568
 msgid "Edit"
@@ -926,14 +930,15 @@ msgstr ""
 
 #: includes/class-sfls-admin-extensions.php:194
 #: includes/class-sfls-admin-extensions.php:224
-#: includes/class-sfls-admin.php:1229
+#: includes/class-sfls-admin.php:1241
 #: assets/js/sfls-blocks-editor.js:121
 msgid "Releases"
 msgstr ""
 
 #: includes/class-sfls-admin-extensions.php:195
-#: includes/class-sfls-admin-releases.php:349
-#: includes/class-sfls-admin.php:438
+#: includes/class-sfls-admin-release-history.php:173
+#: includes/class-sfls-admin-releases.php:350
+#: includes/class-sfls-admin.php:450
 msgid "Show more details"
 msgstr ""
 
@@ -947,8 +952,9 @@ msgstr ""
 
 #: includes/class-sfls-admin-extensions.php:223
 #: includes/class-sfls-admin-extensions.php:261
-#: includes/class-sfls-admin-releases.php:440
-#: includes/class-sfls-admin.php:564
+#: includes/class-sfls-admin-release-history.php:158
+#: includes/class-sfls-admin-releases.php:441
+#: includes/class-sfls-admin.php:576
 msgid "Details"
 msgstr ""
 
@@ -1002,24 +1008,26 @@ msgid "Save extension"
 msgstr ""
 
 #: includes/class-sfls-admin-extensions.php:290
-#: includes/class-sfls-admin-releases.php:750
-#: includes/class-sfls-admin-releases.php:781
+#: includes/class-sfls-admin-releases.php:789
+#: includes/class-sfls-admin-releases.php:820
 msgid "Publishing"
 msgstr ""
 
 #: includes/class-sfls-admin-extensions.php:300
 #: includes/class-sfls-admin-extensions.php:347
-#: includes/class-sfls-admin-releases.php:336
-#: includes/class-sfls-admin-releases.php:498
+#: includes/class-sfls-admin-release-history.php:93
+#: includes/class-sfls-admin-releases.php:337
+#: includes/class-sfls-admin-releases.php:499
 msgid "Publish"
 msgstr ""
 
 #: includes/class-sfls-admin-extensions.php:300
+#: includes/class-sfls-admin-release-history.php:95
 msgid "Unpublish"
 msgstr ""
 
 #: includes/class-sfls-admin-extensions.php:304
-#: includes/class-sfls-admin.php:629
+#: includes/class-sfls-admin.php:641
 msgid "History"
 msgstr ""
 
@@ -1033,28 +1041,29 @@ msgid "WP-CLI or system"
 msgstr ""
 
 #: includes/class-sfls-admin-extensions.php:330
-#: includes/class-sfls-admin-releases.php:287
-#: includes/class-sfls-admin.php:728
-#: includes/class-sfls-admin.php:734
+#: includes/class-sfls-admin-release-history.php:153
+#: includes/class-sfls-admin-releases.php:288
+#: includes/class-sfls-admin.php:740
 #: includes/class-sfls-admin.php:746
+#: includes/class-sfls-admin.php:758
 msgid "Version"
-msgstr ""
-
-#: includes/class-sfls-admin-extensions.php:330
-#: includes/class-sfls-admin-releases.php:290
-#: includes/class-sfls-admin-releases.php:475
-msgid "Released"
 msgstr ""
 
 #: includes/class-sfls-admin-extensions.php:330
 #: includes/class-sfls-admin-releases.php:291
 #: includes/class-sfls-admin-releases.php:476
+msgid "Released"
+msgstr ""
+
+#: includes/class-sfls-admin-extensions.php:330
+#: includes/class-sfls-admin-releases.php:292
+#: includes/class-sfls-admin-releases.php:477
 msgid "Size"
 msgstr ""
 
 #: includes/class-sfls-admin-extensions.php:330
-#: includes/class-sfls-admin-releases.php:717
-#: includes/class-sfls-admin-releases.php:827
+#: includes/class-sfls-admin-releases.php:756
+#: includes/class-sfls-admin-releases.php:866
 #: includes/class-sfls-reports-admin.php:408
 msgid "Actions"
 msgstr ""
@@ -1064,25 +1073,26 @@ msgid "No releases yet. Upload the extension zip below."
 msgstr ""
 
 #: includes/class-sfls-admin-extensions.php:344
-#: includes/class-sfls-admin-releases.php:357
-#: includes/class-sfls-admin-releases.php:475
+#: includes/class-sfls-admin-releases.php:358
+#: includes/class-sfls-admin-releases.php:476
 msgid "Not yet"
 msgstr ""
 
 #: includes/class-sfls-admin-extensions.php:347
-#: includes/class-sfls-admin-releases.php:336
-#: includes/class-sfls-admin-releases.php:498
+#: includes/class-sfls-admin-release-history.php:94
+#: includes/class-sfls-admin-releases.php:337
+#: includes/class-sfls-admin-releases.php:499
 msgid "Publish again"
 msgstr ""
 
 #: includes/class-sfls-admin-extensions.php:350
-#: includes/class-sfls-admin-releases.php:339
-#: includes/class-sfls-admin-releases.php:504
+#: includes/class-sfls-admin-releases.php:340
+#: includes/class-sfls-admin-releases.php:505
 msgid "Unpublish to draft"
 msgstr ""
 
 #: includes/class-sfls-admin-extensions.php:354
-#: includes/class-sfls-admin-releases.php:466
+#: includes/class-sfls-admin-releases.php:467
 msgid "Reason (only shown to admins)"
 msgstr ""
 
@@ -1091,7 +1101,8 @@ msgid "Reason to yank"
 msgstr ""
 
 #: includes/class-sfls-admin-extensions.php:355
-#: includes/class-sfls-admin-releases.php:340
+#: includes/class-sfls-admin-release-history.php:96
+#: includes/class-sfls-admin-releases.php:341
 msgid "Yank"
 msgstr ""
 
@@ -1100,12 +1111,12 @@ msgid "Replace the package of this version? Sites that already have it keep the 
 msgstr ""
 
 #: includes/class-sfls-admin-extensions.php:364
-#: includes/class-sfls-admin-releases.php:377
+#: includes/class-sfls-admin-releases.php:378
 msgid "Upload a release"
 msgstr ""
 
 #: includes/class-sfls-admin-extensions.php:365
-#: includes/class-sfls-admin-releases.php:378
+#: includes/class-sfls-admin-releases.php:379
 msgid "Plugin zip"
 msgstr ""
 
@@ -1116,132 +1127,268 @@ msgid "The zip must contain %1$s, up to %2$s. The version is read from its plugi
 msgstr ""
 
 #: includes/class-sfls-admin-extensions.php:373
-#: includes/class-sfls-admin-releases.php:387
+#: includes/class-sfls-admin-release-history.php:151
+#: includes/class-sfls-admin-releases.php:388
 #: includes/class-sfls-dashboard.php:749
 msgid "When"
 msgstr ""
 
 #: includes/class-sfls-admin-extensions.php:373
-#: includes/class-sfls-admin-releases.php:388
+#: includes/class-sfls-admin-releases.php:389
 msgid "Publish now"
 msgstr ""
 
 #: includes/class-sfls-admin-extensions.php:373
-#: includes/class-sfls-admin-releases.php:388
+#: includes/class-sfls-admin-releases.php:389
 msgid "Save as draft"
 msgstr ""
 
 #: includes/class-sfls-admin-extensions.php:374
-#: includes/class-sfls-admin-releases.php:390
-#: includes/class-sfls-admin-releases.php:453
+#: includes/class-sfls-admin-releases.php:391
+#: includes/class-sfls-admin-releases.php:454
 msgid "Changelog"
 msgstr ""
 
 #: includes/class-sfls-admin-extensions.php:375
-#: includes/class-sfls-admin-releases.php:391
+#: includes/class-sfls-admin-releases.php:392
 msgid "Existing version"
 msgstr ""
 
 #: includes/class-sfls-admin-extensions.php:375
-#: includes/class-sfls-admin-releases.php:391
+#: includes/class-sfls-admin-releases.php:392
 msgid "Replace the package if this version was uploaded before"
 msgstr ""
 
 #: includes/class-sfls-admin-extensions.php:377
 #: includes/class-sfls-admin-releases.php:227
-#: includes/class-sfls-admin-releases.php:303
-#: includes/class-sfls-admin-releases.php:393
+#: includes/class-sfls-admin-releases.php:304
+#: includes/class-sfls-admin-releases.php:394
 msgid "Upload release"
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:425
+#: includes/class-sfls-admin-extensions.php:426
 msgid "You may not use that image."
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:434
+#: includes/class-sfls-admin-extensions.php:435
 msgid "Saved. No plan includes this extension."
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:436
+#: includes/class-sfls-admin-extensions.php:437
 msgid "Extension saved."
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:453
+#: includes/class-sfls-admin-extensions.php:454
 msgid "Extension published."
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:453
+#: includes/class-sfls-admin-extensions.php:454
 msgid "Extension unpublished."
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:467
-#: includes/class-sfls-admin-releases.php:529
+#: includes/class-sfls-admin-extensions.php:468
+#: includes/class-sfls-admin-releases.php:530
 msgid "The upload failed. Choose the zip again; check upload_max_filesize if it is large."
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:470
+#: includes/class-sfls-admin-extensions.php:471
 msgid "That is not a zip file. Upload the extension plugin zip."
 msgstr ""
 
 #. translators: %s: size limit
-#: includes/class-sfls-admin-extensions.php:474
+#: includes/class-sfls-admin-extensions.php:475
 #, php-format
 msgid "That file is larger than the %s limit."
 msgstr ""
 
 #. translators: 1: version, 2: created, replaced or existing, 3: draft or published
-#: includes/class-sfls-admin-extensions.php:544
+#: includes/class-sfls-admin-extensions.php:553
 #, php-format
 msgid "Version %1$s %2$s (%3$s)."
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:569
-#: includes/class-sfls-admin-releases.php:598
-#: includes/class-sfls-release-api.php:280
-#: includes/class-sfls-releases.php:513
+#: includes/class-sfls-admin-extensions.php:578
+#: includes/class-sfls-admin-releases.php:628
+#: includes/class-sfls-release-api.php:308
+#: includes/class-sfls-releases.php:538
 msgid "That release was not found."
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:575
+#: includes/class-sfls-admin-extensions.php:584
 msgid "Release published."
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:578
+#: includes/class-sfls-admin-extensions.php:587
 msgid "Release is a draft again."
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:582
+#: includes/class-sfls-admin-extensions.php:591
 msgid "Give a reason to yank a release."
 msgstr ""
 
-#: includes/class-sfls-admin-extensions.php:585
+#: includes/class-sfls-admin-extensions.php:594
 msgid "Release yanked."
 msgstr ""
+
+#: includes/class-sfls-admin-release-history.php:73
+#: includes/class-sfls-admin-releases.php:756
+#: includes/class-sfls-admin.php:643
+msgid "Created"
+msgstr ""
+
+#: includes/class-sfls-admin-release-history.php:74
+msgid "Unchanged"
+msgstr ""
+
+#: includes/class-sfls-admin-release-history.php:75
+msgid "Refused"
+msgstr ""
+
+#: includes/class-sfls-admin-release-history.php:76
+msgid "Failed"
+msgstr ""
+
+#: includes/class-sfls-admin-release-history.php:79
+msgid "Deleted"
+msgstr ""
+
+#: includes/class-sfls-admin-release-history.php:80
+msgid "Edited"
+msgstr ""
+
+#: includes/class-sfls-admin-release-history.php:92
+#: includes/class-sfls-admin-releases.php:171
+msgid "Upload"
+msgstr ""
+
+#. translators: %s: version
+#: includes/class-sfls-admin-release-history.php:97
+#: includes/class-sfls-admin-releases.php:348
+#: includes/class-sfls-admin-releases.php:514
+#: includes/class-sfls-admin.php:448
+#: includes/class-sfls-admin.php:655
+#: includes/class-sfls-reports-admin.php:425
+msgid "Delete"
+msgstr ""
+
+#: includes/class-sfls-admin-release-history.php:110
+#: includes/class-sfls-admin.php:782
+msgid "Admin"
+msgstr ""
+
+#: includes/class-sfls-admin-release-history.php:111
+#: includes/class-sfls-admin-releases.php:172
+msgid "CI API"
+msgstr ""
+
+#: includes/class-sfls-admin-release-history.php:112
+#: includes/class-sfls-admin-releases.php:173
+msgid "GitHub"
+msgstr ""
+
+#: includes/class-sfls-admin-release-history.php:113
+#: includes/class-sfls-admin-releases.php:174
+#: includes/class-sfls-admin.php:783
+msgid "WP-CLI"
+msgstr ""
+
+#: includes/class-sfls-admin-release-history.php:152
+#: includes/class-sfls-admin.php:1020
+#: includes/class-sfls-report-query.php:85
+msgid "Product"
+msgstr ""
+
+#: includes/class-sfls-admin-release-history.php:154
+msgid "Action"
+msgstr ""
+
+#: includes/class-sfls-admin-release-history.php:155
+#: includes/class-sfls-admin-releases.php:866
+#: includes/class-sfls-admin.php:1410
+msgid "Result"
+msgstr ""
+
+#: includes/class-sfls-admin-release-history.php:156
+#: includes/class-sfls-admin-releases.php:296
+#: includes/class-sfls-admin-releases.php:479
+#: includes/class-sfls-admin.php:693
+msgid "Source"
+msgstr ""
+
+#: includes/class-sfls-admin-release-history.php:157
+msgid "Actor"
+msgstr ""
+
+#: includes/class-sfls-admin-release-history.php:169
+msgid "No release events yet. Uploads and release actions show up here."
+msgstr ""
+
+#: includes/class-sfls-admin-release-history.php:183
+msgid "Unknown"
+msgstr ""
+
+#: includes/class-sfls-admin-release-history.php:213
+msgid "Recent release events"
+msgstr ""
+
+#: includes/class-sfls-admin-release-history.php:215
+msgid "View all"
+msgstr ""
+
+#: includes/class-sfls-admin-release-history.php:237
+msgid "GitHub delivery log"
+msgstr ""
+
+#: includes/class-sfls-admin-release-history.php:238
+#: includes/class-sfls-admin.php:126
+msgid "Release history"
+msgstr ""
+
+#: includes/class-sfls-admin-release-history.php:239
+msgid "Every release upload and action for SubtleForms Pro and the add-ons, newest first, whether it worked or not. The newest 2000 events are kept."
+msgstr ""
+
+#: includes/class-sfls-admin-release-history.php:242
+msgid "Filter by product"
+msgstr ""
+
+#: includes/class-sfls-admin-release-history.php:242
+msgid "All products"
+msgstr ""
+
+#: includes/class-sfls-admin-release-history.php:253
+msgid "Filter by result"
+msgstr ""
+
+#: includes/class-sfls-admin-release-history.php:253
+msgid "All results"
+msgstr ""
+
+#: includes/class-sfls-admin-release-history.php:257
+#: includes/class-sfls-admin.php:381
+msgid "Filter"
+msgstr ""
+
+#: includes/class-sfls-admin-release-history.php:259
+#: includes/class-sfls-admin.php:383
+msgid "Clear filters"
+msgstr ""
+
+#. translators: %s: count
+#: includes/class-sfls-admin-release-history.php:265
+#, php-format
+msgid "%s event"
+msgid_plural "%s events"
+msgstr[0] ""
+msgstr[1] ""
 
 #: includes/class-sfls-admin-releases.php:137
 msgid "Copy it now. It is stored hashed or masked and will not be shown again."
 msgstr ""
 
 #: includes/class-sfls-admin-releases.php:161
-#: includes/class-sfls-admin-releases.php:386
+#: includes/class-sfls-admin-releases.php:387
 msgid "Stable"
-msgstr ""
-
-#: includes/class-sfls-admin-releases.php:171
-msgid "Upload"
-msgstr ""
-
-#: includes/class-sfls-admin-releases.php:172
-msgid "CI API"
-msgstr ""
-
-#: includes/class-sfls-admin-releases.php:173
-msgid "GitHub"
-msgstr ""
-
-#: includes/class-sfls-admin-releases.php:174
-#: includes/class-sfls-admin.php:771
-msgid "WP-CLI"
 msgstr ""
 
 #: includes/class-sfls-admin-releases.php:227
@@ -1249,7 +1396,7 @@ msgid "Git and CI settings"
 msgstr ""
 
 #: includes/class-sfls-admin-releases.php:228
-#: includes/class-sfls-admin.php:113
+#: includes/class-sfls-admin.php:124
 msgid "Pro releases"
 msgstr ""
 
@@ -1262,18 +1409,18 @@ msgid "Latest stable"
 msgstr ""
 
 #: includes/class-sfls-admin-releases.php:234
-#: includes/class-sfls-admin-releases.php:321
+#: includes/class-sfls-admin-releases.php:322
 msgid "Pinned"
 msgstr ""
 
 #: includes/class-sfls-admin-releases.php:235
-#: includes/class-sfls-admin-releases.php:318
+#: includes/class-sfls-admin-releases.php:319
 msgid "Latest beta"
 msgstr ""
 
 #: includes/class-sfls-admin-releases.php:236
-#: includes/class-sfls-admin-releases.php:293
-#: includes/class-sfls-admin-releases.php:477
+#: includes/class-sfls-admin-releases.php:294
+#: includes/class-sfls-admin-releases.php:478
 msgid "Downloads"
 msgstr ""
 
@@ -1288,584 +1435,573 @@ msgid "%s is pinned as the latest release. Newer stable versions are not offered
 msgstr ""
 
 #: includes/class-sfls-admin-releases.php:261
-#: includes/class-sfls-admin-releases.php:343
-#: includes/class-sfls-admin-releases.php:507
+#: includes/class-sfls-admin-releases.php:344
+#: includes/class-sfls-admin-releases.php:508
 msgid "Unpin"
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:288
-#: includes/class-sfls-admin-releases.php:386
-#: includes/class-sfls-admin-releases.php:441
+#: includes/class-sfls-admin-releases.php:289
+#: includes/class-sfls-admin-releases.php:387
+#: includes/class-sfls-admin-releases.php:442
 msgid "Channel"
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:295
-#: includes/class-sfls-admin-releases.php:478
-#: includes/class-sfls-admin.php:681
-msgid "Source"
-msgstr ""
-
-#: includes/class-sfls-admin-releases.php:303
+#: includes/class-sfls-admin-releases.php:304
 msgid "No releases yet. Upload the SubtleForms Pro zip below, or connect GitHub or CI in Git and CI settings."
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:315
+#: includes/class-sfls-admin-releases.php:316
 #: includes/class-sfls-shortcodes.php:239
 msgid "Latest"
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:324
+#: includes/class-sfls-admin-releases.php:325
 msgid "Package missing"
 msgstr ""
 
 #. translators: %s: version
-#: includes/class-sfls-admin-releases.php:345
+#: includes/class-sfls-admin-releases.php:346
 #, php-format
 msgid "Make %s the latest release? Sites are offered this version, and newer stable versions are held back until you unpin it."
 msgstr ""
 
 #. translators: %s: version
-#: includes/class-sfls-admin-releases.php:345
-#: includes/class-sfls-admin-releases.php:509
+#: includes/class-sfls-admin-releases.php:346
+#: includes/class-sfls-admin-releases.php:510
 msgid "Make this the latest"
 msgstr ""
 
 #. translators: %s: version
-#: includes/class-sfls-admin-releases.php:347
-#: includes/class-sfls-admin-releases.php:514
+#: includes/class-sfls-admin-releases.php:348
+#: includes/class-sfls-admin-releases.php:515
 #, php-format
 msgid "Delete %s and its zip file permanently? Customers can no longer download it. This cannot be undone."
 msgstr ""
 
-#. translators: %s: version
-#: includes/class-sfls-admin-releases.php:347
-#: includes/class-sfls-admin-releases.php:513
-#: includes/class-sfls-admin.php:436
-#: includes/class-sfls-admin.php:643
-#: includes/class-sfls-reports-admin.php:425
-msgid "Delete"
-msgstr ""
-
 #. translators: 1: path inside the zip, 2: size limit
-#: includes/class-sfls-admin-releases.php:381
+#: includes/class-sfls-admin-releases.php:382
 #, php-format
 msgid "The zip must contain %1$s, up to %2$s. Version, Requires at least, Tested up to and Requires PHP are read from its plugin header."
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:386
+#: includes/class-sfls-admin-releases.php:387
 msgid "Automatic (beta when the version has a hyphen)"
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:386
+#: includes/class-sfls-admin-releases.php:387
 msgid "Beta versions are offered only to sites that ask for the beta channel, and are listed for customers as older versions."
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:389
+#: includes/class-sfls-admin-releases.php:390
 msgid "Licensed sites see a published version within 12 hours. A draft is only visible here until you publish it."
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:390
+#: includes/class-sfls-admin-releases.php:391
 msgid "* New: …"
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:390
+#: includes/class-sfls-admin-releases.php:391
 msgid "One change per line, starting with \"* \", shows as a list."
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:391
+#: includes/class-sfls-admin-releases.php:392
 msgid "Without this, uploading a version that already exists with a different zip is refused. The old zip is kept on disk until the release is deleted."
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:404
+#: includes/class-sfls-admin-releases.php:405
 msgid "Versions on sites"
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:406
+#: includes/class-sfls-admin-releases.php:407
 msgid "No site with an active license has reported its Pro version yet. Sites report it when they check for updates."
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:409
+#: includes/class-sfls-admin-releases.php:410
 msgid "The Pro version each site with an active license had when it last checked for updates."
 msgstr ""
 
 #. translators: %s: number of sites
-#: includes/class-sfls-admin-releases.php:414
+#: includes/class-sfls-admin-releases.php:415
 #, php-format
 msgid "%s site"
 msgid_plural "%s sites"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-sfls-admin-releases.php:427
+#: includes/class-sfls-admin-releases.php:428
 msgid "All releases"
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:429
+#: includes/class-sfls-admin-releases.php:430
 msgid "Edit release"
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:430
+#: includes/class-sfls-admin-releases.php:431
 msgid "Release not found."
 msgstr ""
 
 #. translators: %s: version
-#: includes/class-sfls-admin-releases.php:434
+#: includes/class-sfls-admin-releases.php:435
 #, php-format
 msgid "Edit release %s"
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:447
+#: includes/class-sfls-admin-releases.php:448
 msgid "Requires WordPress"
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:448
+#: includes/class-sfls-admin-releases.php:449
 msgid "Tested up to"
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:449
+#: includes/class-sfls-admin-releases.php:450
 msgid "Requires PHP"
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:453
+#: includes/class-sfls-admin-releases.php:454
 msgid "One change per line, starting with \"* \", shows as a list. Customers see it in My Account › Pro downloads."
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:454
+#: includes/class-sfls-admin-releases.php:455
 msgid "Private notes"
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:454
+#: includes/class-sfls-admin-releases.php:455
 msgid "Only shown here."
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:456
+#: includes/class-sfls-admin-releases.php:457
 msgid "Save release"
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:464
+#: includes/class-sfls-admin-releases.php:465
 msgid "Yank this version"
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:465
+#: includes/class-sfls-admin-releases.php:466
 msgid "Sites stop being offered this version, and customers can no longer download it. The previous published version becomes the latest again. The zip is kept, and you can publish it again later."
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:466
+#: includes/class-sfls-admin-releases.php:467
 msgid "For example: breaks the payment field on PHP 8.1"
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:467
+#: includes/class-sfls-admin-releases.php:468
 msgid "Yank version"
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:472
+#: includes/class-sfls-admin-releases.php:473
 msgid "Package"
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:482
+#: includes/class-sfls-admin-releases.php:483
 msgid "Git"
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:485
+#: includes/class-sfls-admin-releases.php:486
 msgid "Yanked because"
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:501
+#: includes/class-sfls-admin-releases.php:502
 msgid "The zip file is missing. Upload this version again with \"Replace the package\" ticked."
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:513
+#: includes/class-sfls-admin-releases.php:514
 msgid "Removes this release and its zip files. Customers can no longer download it. This cannot be undone."
 msgstr ""
 
 #. translators: %s: version
-#: includes/class-sfls-admin-releases.php:514
+#: includes/class-sfls-admin-releases.php:515
 msgid "Delete release"
 msgstr ""
 
+#: includes/class-sfls-admin-releases.php:536
+msgid "The upload failed."
+msgstr ""
+
+#: includes/class-sfls-admin-releases.php:562
+msgid "The version exists with a different zip and Replace was not ticked."
+msgstr ""
+
 #. translators: %s: version
-#: includes/class-sfls-admin-releases.php:543
+#: includes/class-sfls-admin-releases.php:573
 #, php-format
 msgid "Version %s already exists with a different zip. Tick \"Replace the package\" to replace it."
 msgstr ""
 
 #. translators: %s: version
-#: includes/class-sfls-admin-releases.php:568
+#: includes/class-sfls-admin-releases.php:598
 #, php-format
 msgid "SubtleForms Pro %s is already stored with exactly this zip. Nothing changed."
 msgstr ""
 
 #. translators: %s: version
-#: includes/class-sfls-admin-releases.php:572
+#: includes/class-sfls-admin-releases.php:602
 #, php-format
 msgid "The package of SubtleForms Pro %s was replaced."
 msgstr ""
 
 #. translators: %s: version
-#: includes/class-sfls-admin-releases.php:572
+#: includes/class-sfls-admin-releases.php:602
 #, php-format
 msgid "SubtleForms Pro %s is published. Licensed sites see it within 12 hours."
 msgstr ""
 
 #. translators: %s: version
-#: includes/class-sfls-admin-releases.php:578
+#: includes/class-sfls-admin-releases.php:608
 #, php-format
 msgid "The latest release is still %s, so it is listed as an older version."
 msgstr ""
 
 #. translators: %s: version
-#: includes/class-sfls-admin-releases.php:582
+#: includes/class-sfls-admin-releases.php:612
 #, php-format
 msgid "SubtleForms Pro %s is saved as a draft. Publish it when it is ready."
 msgstr ""
 
 #. translators: %s: version
-#: includes/class-sfls-admin-releases.php:608
+#: includes/class-sfls-admin-releases.php:638
 #, php-format
 msgid "%s is published."
 msgstr ""
 
 #. translators: %s: version
-#: includes/class-sfls-admin-releases.php:613
+#: includes/class-sfls-admin-releases.php:643
 #, php-format
 msgid "%s is a draft again. Sites are no longer offered it."
 msgstr ""
 
 #. translators: %s: version
-#: includes/class-sfls-admin-releases.php:618
+#: includes/class-sfls-admin-releases.php:648
 #, php-format
 msgid "%s is now the latest release."
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:622
-#: includes/class-sfls-admin-releases.php:692
+#: includes/class-sfls-admin-releases.php:652
+#: includes/class-sfls-admin-releases.php:731
 msgid "Unpinned. The highest published stable version is the latest again."
-msgstr ""
-
-#. translators: %s: version
-#: includes/class-sfls-admin-releases.php:627
-#, php-format
-msgid "%s and its zip were deleted."
 msgstr ""
 
 #. translators: %s: version
 #: includes/class-sfls-admin-releases.php:657
 #, php-format
+msgid "%s and its zip were deleted."
+msgstr ""
+
+#. translators: %s: changed fields, such as channel, changelog
+#: includes/class-sfls-admin-releases.php:690
+#, php-format
+msgid "Changed: %s."
+msgstr ""
+
+#. translators: %s: version
+#: includes/class-sfls-admin-releases.php:696
+#, php-format
 msgid "%s saved."
 msgstr ""
 
 #. translators: 1: yanked version, 2: latest version
-#: includes/class-sfls-admin-releases.php:677
+#: includes/class-sfls-admin-releases.php:716
 #, php-format
 msgid "%1$s was yanked. Sites are offered %2$s again."
 msgstr ""
 
 #. translators: %s: version
-#: includes/class-sfls-admin-releases.php:679
+#: includes/class-sfls-admin-releases.php:718
 #, php-format
 msgid "%s was yanked. No published stable version is left."
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:714
+#: includes/class-sfls-admin-releases.php:753
 msgid "Deploy tokens"
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:715
+#: includes/class-sfls-admin-releases.php:754
 msgid "A deploy token lets CI (for example GitHub Actions) upload and publish releases through the release API. It can only manage releases (scope releases:write). It is shown once and stored as a hash."
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:717
-#: includes/class-sfls-admin-releases.php:735
-#: includes/class-sfls-admin.php:746
+#: includes/class-sfls-admin-releases.php:756
+#: includes/class-sfls-admin-releases.php:774
+#: includes/class-sfls-admin.php:758
 #: includes/class-sfls-reports-admin.php:408
 #: includes/class-sfls-reports-admin.php:461
 msgid "Name"
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:717
+#: includes/class-sfls-admin-releases.php:756
 msgid "Token"
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:717
-#: includes/class-sfls-admin.php:631
-msgid "Created"
-msgstr ""
-
-#: includes/class-sfls-admin-releases.php:717
+#: includes/class-sfls-admin-releases.php:756
 msgid "Last used"
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:721
+#: includes/class-sfls-admin-releases.php:760
 msgid "Never"
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:722
+#: includes/class-sfls-admin-releases.php:761
 msgid "Revoked"
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:722
-#: includes/class-sfls-admin.php:477
-#: includes/class-sfls-admin.php:581
-#: includes/class-sfls-admin.php:658
+#: includes/class-sfls-admin-releases.php:761
+#: includes/class-sfls-admin.php:489
+#: includes/class-sfls-admin.php:593
+#: includes/class-sfls-admin.php:670
 #: includes/class-sfls-licenses.php:993
 msgid "Active"
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:727
+#: includes/class-sfls-admin-releases.php:766
 msgid "Revoke this token? CI jobs that use it stop working."
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:727
+#: includes/class-sfls-admin-releases.php:766
 msgid "Revoke"
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:735
+#: includes/class-sfls-admin-releases.php:774
 msgid "GitHub Actions"
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:736
+#: includes/class-sfls-admin-releases.php:775
 msgid "Create token"
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:746
+#: includes/class-sfls-admin-releases.php:785
 msgid "Release API for CI"
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:749
+#: includes/class-sfls-admin-releases.php:788
 msgid "Endpoint"
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:749
+#: includes/class-sfls-admin-releases.php:788
 msgid "POST the zip as a multipart field named \"package\" with Authorization: Bearer and a deploy token. Optional fields: changelog, channel (stable or beta), publish, git_ref, git_commit, sha256, replace."
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:750
+#: includes/class-sfls-admin-releases.php:789
 msgid "Auto publish CI releases"
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:750
+#: includes/class-sfls-admin-releases.php:789
 msgid "When off, a release sent without publish=true is saved as a draft for you to check and publish here."
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:751
+#: includes/class-sfls-admin-releases.php:790
 msgid "Example"
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:751
+#: includes/class-sfls-admin-releases.php:790
 msgid "The SubtleForms Pro repository has a GitHub Actions workflow that does this on every v* tag. See docs/CI.md in the license server plugin."
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:753
+#: includes/class-sfls-admin-releases.php:792
 msgid "Save"
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:762
+#: includes/class-sfls-admin-releases.php:801
 msgid "GitHub connection"
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:763
+#: includes/class-sfls-admin-releases.php:802
 msgid "Publish a release on GitHub with the Pro zip attached, and GitHub tells this site through a webhook. The zip is downloaded, checked and stored as a release. Pre-releases go to the beta channel."
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:767
+#: includes/class-sfls-admin-releases.php:806
 msgid "Repository"
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:767
+#: includes/class-sfls-admin-releases.php:806
 msgid "owner/repo. Only events from this repository are used, and tags and commits link to it."
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:768
+#: includes/class-sfls-admin-releases.php:807
 msgid "GitHub token"
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:770
+#: includes/class-sfls-admin-releases.php:809
 msgid "Remove"
 msgstr ""
 
 #. translators: %s: last four characters
-#: includes/class-sfls-admin-releases.php:772
-#: includes/class-sfls-admin.php:1246
+#: includes/class-sfls-admin-releases.php:811
+#: includes/class-sfls-admin.php:1258
 #, php-format
 msgid "Saved, ends in %s. Leave empty to keep it."
 msgstr ""
 
 #. translators: %s: last four characters
-#: includes/class-sfls-admin-releases.php:772
+#: includes/class-sfls-admin-releases.php:811
 msgid "Needed for a private repository: a fine-grained token with read access to Contents of that repository only. Public repositories work without one."
 msgstr ""
 
 #. translators: %s: last four characters
-#: includes/class-sfls-admin-releases.php:773
-#: includes/class-sfls-admin.php:1329
+#: includes/class-sfls-admin-releases.php:812
+#: includes/class-sfls-admin.php:1341
 msgid "Webhook secret"
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:775
+#: includes/class-sfls-admin-releases.php:814
 msgid "Saved. Generate a new one to see it again; then update it in GitHub too."
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:777
+#: includes/class-sfls-admin-releases.php:816
 msgid "Not set. Generate a secret and paste it into the GitHub webhook."
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:780
+#: includes/class-sfls-admin-releases.php:819
 msgid "Asset name pattern"
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:780
+#: includes/class-sfls-admin-releases.php:819
 msgid "The release asset to import. * matches anything."
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:781
+#: includes/class-sfls-admin-releases.php:820
 msgid "Auto publish GitHub releases"
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:781
+#: includes/class-sfls-admin-releases.php:820
 msgid "When off, imported releases are saved as drafts."
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:782
-#: includes/class-sfls-admin.php:1330
+#: includes/class-sfls-admin-releases.php:821
+#: includes/class-sfls-admin.php:1342
 msgid "Webhook URL"
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:782
+#: includes/class-sfls-admin-releases.php:821
 msgid "In the repository, open Settings › Webhooks › Add webhook. Payload URL: this address. Content type: application/json. Secret: the webhook secret. Events: choose \"Let me select individual events\" and tick Releases only."
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:784
+#: includes/class-sfls-admin-releases.php:823
 msgid "Save GitHub settings"
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:789
+#: includes/class-sfls-admin-releases.php:828
 msgid "Generate new webhook secret"
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:789
+#: includes/class-sfls-admin-releases.php:828
 msgid "Generate webhook secret"
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:789
+#: includes/class-sfls-admin-releases.php:828
 msgid "Replace the webhook secret? Deliveries fail until you paste the new secret into GitHub."
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:790
-#: includes/class-sfls-admin.php:1337
+#: includes/class-sfls-admin-releases.php:829
+#: includes/class-sfls-admin.php:1349
 msgid "Test connection"
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:804
-#: includes/class-sfls-admin-releases.php:827
+#: includes/class-sfls-admin-releases.php:843
+#: includes/class-sfls-admin-releases.php:866
 msgid "Tag"
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:805
+#: includes/class-sfls-admin-releases.php:844
 msgid "Import a release by tag"
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:814
+#: includes/class-sfls-admin-releases.php:853
 msgid "Recent GitHub deliveries"
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:816
+#: includes/class-sfls-admin-releases.php:855
 msgid "None yet. When the webhook is added, GitHub sends a ping that shows up here."
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:827
-#: includes/class-sfls-admin.php:1398
+#: includes/class-sfls-admin-releases.php:866
+#: includes/class-sfls-admin.php:1410
 msgid "Received"
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:827
-#: includes/class-sfls-admin.php:746
-#: includes/class-sfls-admin.php:779
-#: includes/class-sfls-admin.php:1398
+#: includes/class-sfls-admin-releases.php:866
+#: includes/class-sfls-admin.php:758
+#: includes/class-sfls-admin.php:791
+#: includes/class-sfls-admin.php:1410
 msgid "Event"
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:827
-#: includes/class-sfls-admin.php:1398
-msgid "Result"
-msgstr ""
-
-#: includes/class-sfls-admin-releases.php:827
+#: includes/class-sfls-admin-releases.php:866
 msgid "Message"
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:835
+#: includes/class-sfls-admin-releases.php:874
 msgid "Retry"
 msgstr ""
 
 #. translators: %s: token name
-#: includes/class-sfls-admin-releases.php:852
+#: includes/class-sfls-admin-releases.php:891
 #, php-format
 msgid "Deploy token \"%s\" created"
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:864
+#: includes/class-sfls-admin-releases.php:903
 msgid "Token revoked. Requests that use it are refused from now on."
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:875
+#: includes/class-sfls-admin-releases.php:914
 msgid "Release API settings saved."
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:899
+#: includes/class-sfls-admin-releases.php:938
 msgid "Saved, but the repository was not understood. Enter it as owner/repo."
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:901
+#: includes/class-sfls-admin-releases.php:940
 msgid "GitHub settings saved."
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:912
+#: includes/class-sfls-admin-releases.php:951
 msgid "Webhook secret generated. Paste it into the Secret field of the GitHub webhook"
 msgstr ""
 
 #. translators: 1: repository, 2: private or public, 3: default branch
-#: includes/class-sfls-admin-releases.php:929
+#: includes/class-sfls-admin-releases.php:968
 #, php-format
 msgid "Connected to %1$s (%2$s, default branch %3$s)."
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:931
+#: includes/class-sfls-admin-releases.php:970
 msgid "private"
 msgstr ""
 
-#: includes/class-sfls-admin-releases.php:931
+#: includes/class-sfls-admin-releases.php:970
 msgid "public"
 msgstr ""
 
-#: includes/class-sfls-admin.php:110
-#: includes/class-sfls-admin.php:559
-#: includes/class-sfls-admin.php:860
+#: includes/class-sfls-admin.php:121
+#: includes/class-sfls-admin.php:571
+#: includes/class-sfls-admin.php:872
 msgid "All licenses"
 msgstr ""
 
-#: includes/class-sfls-admin.php:111
-#: includes/class-sfls-admin.php:319
-#: includes/class-sfls-admin.php:406
-#: includes/class-sfls-admin.php:862
-#: includes/class-sfls-admin.php:917
-#: includes/class-sfls-admin.php:934
+#: includes/class-sfls-admin.php:122
+#: includes/class-sfls-admin.php:331
+#: includes/class-sfls-admin.php:418
+#: includes/class-sfls-admin.php:874
+#: includes/class-sfls-admin.php:929
+#: includes/class-sfls-admin.php:946
 msgid "Issue license"
 msgstr ""
 
-#: includes/class-sfls-admin.php:112
-#: includes/class-sfls-admin.php:945
+#: includes/class-sfls-admin.php:123
+#: includes/class-sfls-admin.php:957
 msgid "Products"
 msgstr ""
 
-#: includes/class-sfls-admin.php:115
+#: includes/class-sfls-admin.php:127
 msgid "Settings"
 msgstr ""
 
-#: includes/class-sfls-admin.php:117
-#: includes/class-sfls-admin.php:391
-#: includes/class-sfls-admin.php:688
-#: includes/class-sfls-admin.php:691
-#: includes/class-sfls-admin.php:860
+#: includes/class-sfls-admin.php:129
+#: includes/class-sfls-admin.php:403
+#: includes/class-sfls-admin.php:700
+#: includes/class-sfls-admin.php:703
+#: includes/class-sfls-admin.php:872
 #: includes/class-sfls-dashboard.php:727
 #: includes/class-sfls-dashboard.php:743
 #: includes/class-sfls-report-query.php:161
@@ -1873,141 +2009,133 @@ msgstr ""
 msgid "Customer"
 msgstr ""
 
-#: includes/class-sfls-admin.php:143
+#: includes/class-sfls-admin.php:155
 msgid "Set up products"
 msgstr ""
 
-#: includes/class-sfls-admin.php:154
+#: includes/class-sfls-admin.php:166
 msgid "Sorry, you are not allowed to manage licenses."
 msgstr ""
 
-#: includes/class-sfls-admin.php:246
-#: includes/class-sfls-admin.php:659
+#: includes/class-sfls-admin.php:258
+#: includes/class-sfls-admin.php:671
 #: includes/class-sfls-dashboard.php:738
 msgid "Past due"
 msgstr ""
 
-#: includes/class-sfls-admin.php:248
-#: includes/class-sfls-admin.php:686
+#: includes/class-sfls-admin.php:260
+#: includes/class-sfls-admin.php:698
 msgid "Cancels"
 msgstr ""
 
-#: includes/class-sfls-admin.php:250
-#: includes/class-sfls-admin.php:661
+#: includes/class-sfls-admin.php:262
+#: includes/class-sfls-admin.php:673
 msgid "Canceled"
 msgstr ""
 
-#: includes/class-sfls-admin.php:252
-#: includes/class-sfls-admin.php:1228
+#: includes/class-sfls-admin.php:264
+#: includes/class-sfls-admin.php:1240
 #: includes/class-sfls-gateway-paddle.php:34
 msgid "Paddle"
 msgstr ""
 
-#: includes/class-sfls-admin.php:283
+#: includes/class-sfls-admin.php:295
 msgid "Customers cannot download Pro yet."
 msgstr ""
 
 #. translators: %s: link to the Pro releases screen
-#: includes/class-sfls-admin.php:286
+#: includes/class-sfls-admin.php:298
 #, php-format
 msgid "Upload a release in %s."
 msgstr ""
 
-#: includes/class-sfls-admin.php:287
+#: includes/class-sfls-admin.php:299
 msgid "Licenses › Pro releases"
 msgstr ""
 
-#: includes/class-sfls-admin.php:325
+#: includes/class-sfls-admin.php:337
 msgid "Total activations"
 msgstr ""
 
-#: includes/class-sfls-admin.php:326
-#: includes/class-sfls-admin.php:478
+#: includes/class-sfls-admin.php:338
+#: includes/class-sfls-admin.php:490
 msgid "Expiring in 30 days"
 msgstr ""
 
-#: includes/class-sfls-admin.php:331
+#: includes/class-sfls-admin.php:343
 #: includes/class-sfls-reports-admin.php:412
 #: includes/class-sfls-reports-admin.php:431
 msgid "View"
 msgstr ""
 
-#: includes/class-sfls-admin.php:338
+#: includes/class-sfls-admin.php:350
 msgid "WooCommerce is not active, so licenses cannot be sold yet. You can still issue keys by hand."
 msgstr ""
 
-#: includes/class-sfls-admin.php:340
+#: includes/class-sfls-admin.php:352
 msgid "No license products yet."
 msgstr ""
 
-#: includes/class-sfls-admin.php:340
+#: includes/class-sfls-admin.php:352
 msgid "Set up pricing in a minute"
 msgstr ""
 
-#: includes/class-sfls-admin.php:364
+#: includes/class-sfls-admin.php:376
 msgid "Search licenses"
 msgstr ""
 
-#: includes/class-sfls-admin.php:364
+#: includes/class-sfls-admin.php:376
 msgid "Key, email or domain"
 msgstr ""
 
-#: includes/class-sfls-admin.php:364
+#: includes/class-sfls-admin.php:376
 msgid "Search"
 msgstr ""
 
-#: includes/class-sfls-admin.php:365
+#: includes/class-sfls-admin.php:377
 msgid "Filter by plan"
 msgstr ""
 
-#: includes/class-sfls-admin.php:365
+#: includes/class-sfls-admin.php:377
 #: includes/class-sfls-dashboard.php:415
 msgid "All plans"
 msgstr ""
 
-#: includes/class-sfls-admin.php:369
-msgid "Filter"
-msgstr ""
-
-#: includes/class-sfls-admin.php:371
-msgid "Clear filters"
-msgstr ""
-
 #. translators: %s: number of licenses
-#: includes/class-sfls-admin.php:376
+#: includes/class-sfls-admin.php:388
 #, php-format
 msgid "Export %s license as CSV"
 msgid_plural "Export %s licenses as CSV"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-sfls-admin.php:383
+#: includes/class-sfls-admin.php:395
 msgid "Bulk action"
 msgstr ""
 
-#: includes/class-sfls-admin.php:383
+#: includes/class-sfls-admin.php:395
 msgid "Bulk actions"
 msgstr ""
 
-#: includes/class-sfls-admin.php:387
+#: includes/class-sfls-admin.php:399
 #: includes/class-sfls-dashboard.php:420
 #: includes/class-sfls-reports-admin.php:595
 msgid "Apply"
 msgstr ""
 
-#: includes/class-sfls-admin.php:390
-#: includes/class-sfls-admin.php:886
+#: includes/class-sfls-admin.php:402
+#: includes/class-sfls-admin.php:898
 msgid "Key"
 msgstr ""
 
-#: includes/class-sfls-admin.php:392
-#: includes/class-sfls-admin.php:570
-#: includes/class-sfls-admin.php:886
-#: includes/class-sfls-admin.php:923
-#: includes/class-sfls-admin.php:966
-#: includes/class-sfls-admin.php:1008
-#: includes/class-sfls-admin.php:1043
-#: includes/class-sfls-admin.php:1359
+#: includes/class-sfls-admin.php:404
+#: includes/class-sfls-admin.php:582
+#: includes/class-sfls-admin.php:898
+#: includes/class-sfls-admin.php:935
+#: includes/class-sfls-admin.php:978
+#: includes/class-sfls-admin.php:1020
+#: includes/class-sfls-admin.php:1055
+#: includes/class-sfls-admin.php:1371
 #: includes/class-sfls-dashboard.php:415
 #: includes/class-sfls-dashboard.php:727
 #: includes/class-sfls-reminders.php:283
@@ -2021,122 +2149,122 @@ msgstr ""
 msgid "Plan"
 msgstr ""
 
-#: includes/class-sfls-admin.php:395
-#: includes/class-sfls-admin.php:578
+#: includes/class-sfls-admin.php:407
+#: includes/class-sfls-admin.php:590
 #: includes/class-sfls-reminders.php:285
 #: includes/class-sfls-standard-reports.php:443
 msgid "Expires"
 msgstr ""
 
-#: includes/class-sfls-admin.php:396
-#: includes/class-sfls-admin.php:639
-#: includes/class-sfls-admin.php:886
+#: includes/class-sfls-admin.php:408
+#: includes/class-sfls-admin.php:651
+#: includes/class-sfls-admin.php:898
 #: includes/class-sfls-dashboard.php:743
 msgid "Order"
 msgstr ""
 
-#: includes/class-sfls-admin.php:404
+#: includes/class-sfls-admin.php:416
 msgid "No licenses match."
 msgstr ""
 
-#: includes/class-sfls-admin.php:404
+#: includes/class-sfls-admin.php:416
 msgid "No licenses yet. Issue one, or sell a product marked as a SubtleForms license."
 msgstr ""
 
-#: includes/class-sfls-admin.php:428
+#: includes/class-sfls-admin.php:440
 msgid "+1 year"
 msgstr ""
 
-#: includes/class-sfls-admin.php:431
-#: includes/class-sfls-admin.php:824
+#: includes/class-sfls-admin.php:443
+#: includes/class-sfls-admin.php:836
 msgid "Suspend"
 msgstr ""
 
-#: includes/class-sfls-admin.php:434
+#: includes/class-sfls-admin.php:446
 msgid "Resend email"
 msgstr ""
 
-#: includes/class-sfls-admin.php:436
-#: includes/class-sfls-admin.php:644
+#: includes/class-sfls-admin.php:448
+#: includes/class-sfls-admin.php:656
 msgid "Delete this license permanently?"
 msgstr ""
 
 #. translators: %s: count
-#: includes/class-sfls-admin.php:450
+#: includes/class-sfls-admin.php:462
 #, php-format
 msgid "%s item"
 msgid_plural "%s items"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-sfls-admin.php:476
+#: includes/class-sfls-admin.php:488
 msgid "All"
 msgstr ""
 
-#: includes/class-sfls-admin.php:480
-#: includes/class-sfls-admin.php:582
+#: includes/class-sfls-admin.php:492
+#: includes/class-sfls-admin.php:594
 #: includes/class-sfls-licenses.php:996
 msgid "Suspended"
 msgstr ""
 
-#: includes/class-sfls-admin.php:550
-#: includes/class-sfls-admin.php:559
+#: includes/class-sfls-admin.php:562
+#: includes/class-sfls-admin.php:571
 msgid "Edit license"
 msgstr ""
 
-#: includes/class-sfls-admin.php:551
-#: includes/class-sfls-admin.php:1680
-#: includes/class-sfls-admin.php:1799
+#: includes/class-sfls-admin.php:563
+#: includes/class-sfls-admin.php:1692
+#: includes/class-sfls-admin.php:1811
 msgid "License not found."
 msgstr ""
 
-#: includes/class-sfls-admin.php:551
+#: includes/class-sfls-admin.php:563
 msgid "Back to licenses"
 msgstr ""
 
-#: includes/class-sfls-admin.php:576
+#: includes/class-sfls-admin.php:588
 #: includes/class-sfls-report-query.php:88
 msgid "Sites allowed"
 msgstr ""
 
-#: includes/class-sfls-admin.php:576
+#: includes/class-sfls-admin.php:588
 msgid "Enter 0 for unlimited. Local and staging sites are always free."
 msgstr ""
 
-#: includes/class-sfls-admin.php:578
+#: includes/class-sfls-admin.php:590
 msgid "Leave empty for a lifetime license."
 msgstr ""
 
-#: includes/class-sfls-admin.php:583
+#: includes/class-sfls-admin.php:595
 msgid "Refunded"
 msgstr ""
 
-#: includes/class-sfls-admin.php:586
-#: includes/class-sfls-admin.php:922
+#: includes/class-sfls-admin.php:598
+#: includes/class-sfls-admin.php:934
 msgid "Customer email"
 msgstr ""
 
 #. translators: %s: user display name
-#: includes/class-sfls-admin.php:589
+#: includes/class-sfls-admin.php:601
 #, php-format
 msgid "Linked account: %s"
 msgstr ""
 
 #. translators: %s: user display name
-#: includes/class-sfls-admin.php:589
+#: includes/class-sfls-admin.php:601
 msgid "View user"
 msgstr ""
 
-#: includes/class-sfls-admin.php:593
-#: includes/class-sfls-admin.php:931
+#: includes/class-sfls-admin.php:605
+#: includes/class-sfls-admin.php:943
 msgid "Notes"
 msgstr ""
 
-#: includes/class-sfls-admin.php:595
+#: includes/class-sfls-admin.php:607
 msgid "Save license"
 msgstr ""
 
-#: includes/class-sfls-admin.php:598
+#: includes/class-sfls-admin.php:610
 #: includes/class-sfls-report-query.php:194
 #: includes/class-sfls-standard-reports.php:106
 #: includes/class-sfls-standard-reports.php:118
@@ -2144,896 +2272,887 @@ msgstr ""
 msgid "Activations"
 msgstr ""
 
-#: includes/class-sfls-admin.php:600
+#: includes/class-sfls-admin.php:612
 msgid "Not active on any site yet."
 msgstr ""
 
-#: includes/class-sfls-admin.php:602
-#: includes/class-sfls-admin.php:734
-#: includes/class-sfls-admin.php:779
+#: includes/class-sfls-admin.php:614
+#: includes/class-sfls-admin.php:746
+#: includes/class-sfls-admin.php:791
 msgid "Site"
 msgstr ""
 
-#: includes/class-sfls-admin.php:602
+#: includes/class-sfls-admin.php:614
 #: includes/class-sfls-report-query.php:202
 msgid "Pro version"
 msgstr ""
 
-#: includes/class-sfls-admin.php:602
-#: includes/class-sfls-admin.php:762
+#: includes/class-sfls-admin.php:614
+#: includes/class-sfls-admin.php:774
 msgid "Activated"
 msgstr ""
 
-#: includes/class-sfls-admin.php:602
+#: includes/class-sfls-admin.php:614
 msgid "Last seen"
 msgstr ""
 
-#: includes/class-sfls-admin.php:605
+#: includes/class-sfls-admin.php:617
 msgid "staging"
 msgstr ""
 
-#: includes/class-sfls-admin.php:612
+#: includes/class-sfls-admin.php:624
 msgid "Remove every activation from this license?"
 msgstr ""
 
-#: includes/class-sfls-admin.php:612
+#: includes/class-sfls-admin.php:624
 msgid "Deactivate all sites"
 msgstr ""
 
-#: includes/class-sfls-admin.php:622
+#: includes/class-sfls-admin.php:634
 msgid "License key"
 msgstr ""
 
-#: includes/class-sfls-admin.php:623
+#: includes/class-sfls-admin.php:635
 msgid "Replace this key with a new one? Sites using the old key stop validating until the new key is entered."
 msgstr ""
 
-#: includes/class-sfls-admin.php:623
+#: includes/class-sfls-admin.php:635
 msgid "Regenerate key"
 msgstr ""
 
-#: includes/class-sfls-admin.php:625
+#: includes/class-sfls-admin.php:637
 msgid "Resend license email"
 msgstr ""
 
-#: includes/class-sfls-admin.php:632
+#: includes/class-sfls-admin.php:644
 msgid "Updated"
 msgstr ""
 
-#: includes/class-sfls-admin.php:643
+#: includes/class-sfls-admin.php:655
 msgid "Removes the key and all its activations. This cannot be undone."
 msgstr ""
 
-#: includes/class-sfls-admin.php:644
+#: includes/class-sfls-admin.php:656
 msgid "Delete license"
 msgstr ""
 
-#: includes/class-sfls-admin.php:657
+#: includes/class-sfls-admin.php:669
 msgid "Trialing"
 msgstr ""
 
-#: includes/class-sfls-admin.php:660
+#: includes/class-sfls-admin.php:672
 msgid "Paused"
 msgstr ""
 
-#: includes/class-sfls-admin.php:674
-#: includes/class-sfls-admin.php:886
+#: includes/class-sfls-admin.php:686
+#: includes/class-sfls-admin.php:898
 msgid "Paddle subscription"
 msgstr ""
 
-#: includes/class-sfls-admin.php:675
+#: includes/class-sfls-admin.php:687
 msgid "WooCommerce order"
 msgstr ""
 
-#: includes/class-sfls-admin.php:676
+#: includes/class-sfls-admin.php:688
 msgid "Issued by hand"
 msgstr ""
 
-#: includes/class-sfls-admin.php:680
+#: includes/class-sfls-admin.php:692
 msgid "Billing"
 msgstr ""
 
-#: includes/class-sfls-admin.php:687
+#: includes/class-sfls-admin.php:699
 #: includes/class-sfls-dashboard.php:727
 #: includes/class-sfls-dashboard.php:743
 msgid "Amount"
 msgstr ""
 
-#: includes/class-sfls-admin.php:695
+#: includes/class-sfls-admin.php:707
 msgid "Subscription"
 msgstr ""
 
-#: includes/class-sfls-admin.php:719
+#: includes/class-sfls-admin.php:731
 msgid "The plan of this license has no branding, so sites get the default SubtleForms branding. The saved branding is kept and applies again on an Agency plan."
 msgstr ""
 
-#: includes/class-sfls-admin.php:722
+#: includes/class-sfls-admin.php:734
 msgid "The customer has not saved any branding yet."
 msgstr ""
 
-#: includes/class-sfls-admin.php:727
+#: includes/class-sfls-admin.php:739
 msgid "State"
 msgstr ""
 
-#: includes/class-sfls-admin.php:727
-#: includes/class-sfls-admin.php:1326
+#: includes/class-sfls-admin.php:739
+#: includes/class-sfls-admin.php:1338
 msgid "Live"
 msgstr ""
 
-#: includes/class-sfls-admin.php:729
+#: includes/class-sfls-admin.php:741
 msgid "Changed"
 msgstr ""
 
-#: includes/class-sfls-admin.php:734
+#: includes/class-sfls-admin.php:746
 msgid "Sites that fetched it"
 msgstr ""
 
-#: includes/class-sfls-admin.php:734
+#: includes/class-sfls-admin.php:746
 msgid "Fetched"
 msgstr ""
 
-#: includes/class-sfls-admin.php:746
+#: includes/class-sfls-admin.php:758
 msgid "Revisions"
 msgstr ""
 
-#: includes/class-sfls-admin.php:746
-#: includes/class-sfls-admin.php:779
-#: includes/class-sfls-admin.php:804
+#: includes/class-sfls-admin.php:758
+#: includes/class-sfls-admin.php:791
+#: includes/class-sfls-admin.php:816
 msgid "Time"
 msgstr ""
 
-#: includes/class-sfls-admin.php:763
+#: includes/class-sfls-admin.php:775
 msgid "Deactivated"
 msgstr ""
 
-#: includes/class-sfls-admin.php:764
+#: includes/class-sfls-admin.php:776
 msgid "Site address updated"
 msgstr ""
 
-#: includes/class-sfls-admin.php:767
+#: includes/class-sfls-admin.php:779
 msgid "Plugin (API)"
 msgstr ""
 
-#: includes/class-sfls-admin.php:768
+#: includes/class-sfls-admin.php:780
 msgid "Connect account"
 msgstr ""
 
-#: includes/class-sfls-admin.php:769
+#: includes/class-sfls-admin.php:781
 msgid "Customer, My Account"
 msgstr ""
 
-#: includes/class-sfls-admin.php:770
-msgid "Admin"
-msgstr ""
-
-#: includes/class-sfls-admin.php:773
+#: includes/class-sfls-admin.php:785
 msgid "Activity"
 msgstr ""
 
-#: includes/class-sfls-admin.php:775
+#: includes/class-sfls-admin.php:787
 msgid "No activations or deactivations recorded yet. Logging started with version 1.3.0."
 msgstr ""
 
-#: includes/class-sfls-admin.php:779
+#: includes/class-sfls-admin.php:791
 msgid "IP address"
 msgstr ""
 
-#: includes/class-sfls-admin.php:798
+#: includes/class-sfls-admin.php:810
 msgid "Audit log"
 msgstr ""
 
-#: includes/class-sfls-admin.php:800
+#: includes/class-sfls-admin.php:812
 msgid "No admin changes recorded yet."
 msgstr ""
 
-#: includes/class-sfls-admin.php:804
+#: includes/class-sfls-admin.php:816
 msgid "User"
 msgstr ""
 
-#: includes/class-sfls-admin.php:804
+#: includes/class-sfls-admin.php:816
 msgid "Field"
 msgstr ""
 
-#: includes/class-sfls-admin.php:804
+#: includes/class-sfls-admin.php:816
 msgid "Old"
 msgstr ""
 
-#: includes/class-sfls-admin.php:804
+#: includes/class-sfls-admin.php:816
 #: includes/class-sfls-dashboard.php:710
 #: includes/class-sfls-standard-reports.php:386
 msgid "New"
 msgstr ""
 
-#: includes/class-sfls-admin.php:804
+#: includes/class-sfls-admin.php:816
 msgid "Context"
 msgstr ""
 
-#: includes/class-sfls-admin.php:826
+#: includes/class-sfls-admin.php:838
 msgid "Extend 12 months"
 msgstr ""
 
-#: includes/class-sfls-admin.php:827
+#: includes/class-sfls-admin.php:839
 msgid "Export selected"
 msgstr ""
 
-#: includes/class-sfls-admin.php:862
+#: includes/class-sfls-admin.php:874
 msgid "No licenses for this email."
 msgstr ""
 
-#: includes/class-sfls-admin.php:886
+#: includes/class-sfls-admin.php:898
 #: includes/class-sfls-report-query.php:83
 msgid "Billing status"
 msgstr ""
 
-#: includes/class-sfls-admin.php:918
+#: includes/class-sfls-admin.php:930
 msgid "For complimentary, partner, support or test keys. Paid keys are issued automatically when a WooCommerce order completes."
 msgstr ""
 
-#: includes/class-sfls-admin.php:922
+#: includes/class-sfls-admin.php:934
 msgid "If an account uses this email, the key appears in its My Account › Licenses."
 msgstr ""
 
-#: includes/class-sfls-admin.php:928
+#: includes/class-sfls-admin.php:940
 msgid "plan"
 msgstr ""
 
-#: includes/class-sfls-admin.php:928
+#: includes/class-sfls-admin.php:940
 #: includes/class-sfls-woo.php:345
 msgid "Leave empty for the plan default. Enter 0 for unlimited."
 msgstr ""
 
-#: includes/class-sfls-admin.php:929
+#: includes/class-sfls-admin.php:941
 #: includes/class-sfls-woo.php:353
 msgid "Duration (months)"
 msgstr ""
 
-#: includes/class-sfls-admin.php:929
+#: includes/class-sfls-admin.php:941
 msgid "0 for lifetime."
 msgstr ""
 
-#: includes/class-sfls-admin.php:930
+#: includes/class-sfls-admin.php:942
 msgid "How many"
 msgstr ""
 
-#: includes/class-sfls-admin.php:932
+#: includes/class-sfls-admin.php:944
 msgid "Email"
 msgstr ""
 
-#: includes/class-sfls-admin.php:932
+#: includes/class-sfls-admin.php:944
 msgid "Email the key to the customer"
 msgstr ""
 
-#: includes/class-sfls-admin.php:932
+#: includes/class-sfls-admin.php:944
 msgid "Sends the key and a link to the license page and Pro download (valid for 30 days, no account needed). Leave it off for test keys."
 msgstr ""
 
-#: includes/class-sfls-admin.php:948
+#: includes/class-sfls-admin.php:960
 msgid "WooCommerce is required to sell licenses."
 msgstr ""
 
-#: includes/class-sfls-admin.php:948
+#: includes/class-sfls-admin.php:960
 msgid "Install and activate WooCommerce, then come back here to create the products in one step."
 msgstr ""
 
-#: includes/class-sfls-admin.php:950
+#: includes/class-sfls-admin.php:962
 msgid "Install WooCommerce"
 msgstr ""
 
-#: includes/class-sfls-admin.php:960
+#: includes/class-sfls-admin.php:972
 msgid "Set your prices and save. The license products are created for you: virtual, sold one at a time, and wired to issue keys. Saving again updates the same products."
 msgstr ""
 
 #. translators: %s: currency code
-#: includes/class-sfls-admin.php:969
+#: includes/class-sfls-admin.php:981
 #, php-format
 msgid "Yearly price (%s)"
 msgstr ""
 
 #. translators: %s: currency code
-#: includes/class-sfls-admin.php:971
+#: includes/class-sfls-admin.php:983
 #, php-format
 msgid "Renewal price (%s)"
 msgstr ""
 
 #. translators: %s: currency code
-#: includes/class-sfls-admin.php:973
+#: includes/class-sfls-admin.php:985
 #, php-format
 msgid "Lifetime price (%s)"
 msgstr ""
 
 #. translators: %s: currency code
-#: includes/class-sfls-admin.php:973
+#: includes/class-sfls-admin.php:985
 msgid "optional"
 msgstr ""
 
-#: includes/class-sfls-admin.php:979
+#: includes/class-sfls-admin.php:991
 msgid "sites"
 msgstr ""
 
 #. translators: %d: default site limit of the plan
-#: includes/class-sfls-admin.php:979
+#: includes/class-sfls-admin.php:991
 #, php-format
 msgid "Default %d. Enter 0 for unlimited."
 msgstr ""
 
-#: includes/class-sfls-admin.php:981
-#: includes/class-sfls-admin.php:1043
-#: includes/class-sfls-admin.php:1359
-#: includes/class-sfls-admin.php:1368
+#: includes/class-sfls-admin.php:993
+#: includes/class-sfls-admin.php:1055
+#: includes/class-sfls-admin.php:1371
+#: includes/class-sfls-admin.php:1380
 msgid "Yearly price"
 msgstr ""
 
-#: includes/class-sfls-admin.php:982
+#: includes/class-sfls-admin.php:994
 msgid "Renewal price"
 msgstr ""
 
-#: includes/class-sfls-admin.php:983
+#: includes/class-sfls-admin.php:995
 msgid "Lifetime price"
 msgstr ""
 
-#: includes/class-sfls-admin.php:985
+#: includes/class-sfls-admin.php:997
 msgid "not sold"
 msgstr ""
 
-#: includes/class-sfls-admin.php:992
+#: includes/class-sfls-admin.php:1004
 msgid "Renewal products are hidden from the shop; customers reach them from the Renew button in their account. Clearing a price moves that product to draft so it is no longer sold. Under each price you see the WooCommerce product it maps to. Saving again updates those products and never creates a second one; a product marked Missing was deleted and is created again."
 msgstr ""
 
-#: includes/class-sfls-admin.php:993
+#: includes/class-sfls-admin.php:1005
 msgid "Save products"
 msgstr ""
 
-#: includes/class-sfls-admin.php:999
+#: includes/class-sfls-admin.php:1011
 msgid "License products"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1001
+#: includes/class-sfls-admin.php:1013
 msgid "None yet. Fill in the prices above and save."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1004
+#: includes/class-sfls-admin.php:1016
 #: includes/class-sfls-shortcodes.php:111
 msgid "Yearly"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1006
+#: includes/class-sfls-admin.php:1018
 #: includes/class-sfls-woo.php:363
 msgid "Renewal"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1008
-#: includes/class-sfls-report-query.php:85
-msgid "Product"
-msgstr ""
-
-#: includes/class-sfls-admin.php:1008
+#: includes/class-sfls-admin.php:1020
 msgid "Type"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1008
+#: includes/class-sfls-admin.php:1020
 msgid "Price"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1019
+#: includes/class-sfls-admin.php:1031
 msgid "Show prices on your site"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1020
+#: includes/class-sfls-admin.php:1032
 msgid "Pricing cards with Buy buttons that go straight to checkout. Add period=\"lifetime\" to open on lifetime prices."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1021
+#: includes/class-sfls-admin.php:1033
 msgid "Every Pro release with its changes."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1022
+#: includes/class-sfls-admin.php:1034
 msgid "The current Pro version number."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1023
+#: includes/class-sfls-admin.php:1035
 msgid "In the block editor, search for SubtleForms to add the same pricing, changelog and version as blocks, plus the Account link block for your header."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1034
+#: includes/class-sfls-admin.php:1046
 msgid "Paddle products and prices"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1036
+#: includes/class-sfls-admin.php:1048
 msgid "To sell with Paddle, add your API key in Licenses › Settings › Paddle. This panel can then create a Paddle product per plan with a yearly price and a yearly price."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1039
+#: includes/class-sfls-admin.php:1051
 msgid "Creates one Paddle product per plan with a yearly price at the yearly price above. Plans that are already mapped are left alone. Saving the WooCommerce products never changes Paddle."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1043
+#: includes/class-sfls-admin.php:1055
 msgid "In Paddle"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1047
+#: includes/class-sfls-admin.php:1059
 msgid "No yearly price"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1050
+#: includes/class-sfls-admin.php:1062
 msgid "Mapped"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1052
-#: includes/class-sfls-admin.php:1076
+#: includes/class-sfls-admin.php:1064
+#: includes/class-sfls-admin.php:1088
 msgid "Not created"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1058
+#: includes/class-sfls-admin.php:1070
 #: includes/class-sfls-report-query.php:162
 #: includes/class-sfls-report-query.php:178
 #: includes/class-sfls-standard-reports.php:445
 msgid "Currency"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1058
+#: includes/class-sfls-admin.php:1070
 msgid "Paddle converts to local currencies at checkout."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1059
+#: includes/class-sfls-admin.php:1071
 msgid "Create in Paddle"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1073
+#: includes/class-sfls-admin.php:1085
 #: includes/class-sfls-reports-admin.php:433
 msgid "Private"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1074
+#: includes/class-sfls-admin.php:1086
 msgid "Pending"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1075
+#: includes/class-sfls-admin.php:1087
 msgid "Missing"
 msgstr ""
 
 #. translators: %s: product name
-#: includes/class-sfls-admin.php:1085
+#: includes/class-sfls-admin.php:1097
 #, php-format
 msgid "Edit %s"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1110
+#: includes/class-sfls-admin.php:1122
 msgid "License settings"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1129
+#: includes/class-sfls-admin.php:1141
 msgid "Pricing and renewals"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1129
+#: includes/class-sfls-admin.php:1141
 msgid "Where plans link, reminder timing, failed payments and refunds."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1131
+#: includes/class-sfls-admin.php:1143
 msgid "Pricing page URL"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1131
+#: includes/class-sfls-admin.php:1143
 msgid "Where \"See plans\" links point. Leave empty for /pricing/."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1133
-#: includes/class-sfls-admin.php:1203
+#: includes/class-sfls-admin.php:1145
+#: includes/class-sfls-admin.php:1215
 msgid "Renewal reminders"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1133
+#: includes/class-sfls-admin.php:1145
 msgid "Days before expiry to email the customer, separated by commas. Leave empty to turn reminders off."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1135
+#: includes/class-sfls-admin.php:1147
 msgid "Failed payment grace"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1135
-#: includes/class-sfls-admin.php:1174
+#: includes/class-sfls-admin.php:1147
+#: includes/class-sfls-admin.php:1186
 msgid "days"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1135
+#: includes/class-sfls-admin.php:1147
 msgid "How long Pro keeps working while Paddle retries a failed renewal payment."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1136
+#: includes/class-sfls-admin.php:1148
 msgid "Suspend at refund"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1136
+#: includes/class-sfls-admin.php:1148
 msgid "Licenses are suspended once this share of an order is refunded. 100 means only a full refund."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1138
-#: includes/class-sfls-admin.php:1203
+#: includes/class-sfls-admin.php:1150
+#: includes/class-sfls-admin.php:1215
 msgid "After expiry"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1138
+#: includes/class-sfls-admin.php:1150
 msgid "Send one more reminder the day after a license expires"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1140
+#: includes/class-sfls-admin.php:1152
 msgid "Support"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1140
+#: includes/class-sfls-admin.php:1152
 msgid "The address customers see and reply to."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1142
+#: includes/class-sfls-admin.php:1154
 msgid "Support email"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1142
+#: includes/class-sfls-admin.php:1154
 msgid "Shown to customers and used as Reply-To on every license email (order emails with keys and reminders). When it is on this site's domain it is also the From address."
 msgstr ""
 
 #. translators: %s: email address
-#: includes/class-sfls-admin.php:1147
+#: includes/class-sfls-admin.php:1159
 #, php-format
 msgid "Not set, so customers see the site admin address %s. Enter an address on your own domain."
 msgstr ""
 
 #. translators: %s: email address
-#: includes/class-sfls-admin.php:1156
+#: includes/class-sfls-admin.php:1168
 #, php-format
 msgid "%s is a free mail address. Customers see it on receipts, reminders and the connect page, and mail this site sends from it is often marked as spam. Use an address on your own domain instead."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1163
+#: includes/class-sfls-admin.php:1175
 msgid "Sites and network"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1163
+#: includes/class-sfls-admin.php:1175
 msgid "Free staging hosts and visitor address detection."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1164
+#: includes/class-sfls-admin.php:1176
 msgid "Staging hosts"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1164
+#: includes/class-sfls-admin.php:1176
 msgid "Sites on these hosts do not use a seat. One per line. *.example.com matches every subdomain of example.com, staging.* matches a staging subdomain of any site, and a * inside a name matches any letters, as in *stg.wpengine.com. Production hosts such as *.wpengine.com and *.kinsta.cloud should not be listed. localhost, *.local, *.test, *.example and *.invalid are always free."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1166
+#: includes/class-sfls-admin.php:1178
 msgid "Proxy or CDN"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1166
+#: includes/class-sfls-admin.php:1178
 msgid "This site is behind Cloudflare or another proxy: read the visitor address from CF-Connecting-IP or X-Forwarded-For"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1166
+#: includes/class-sfls-admin.php:1178
 msgid "Rate limits and the activity log use this address. Turn it on only when all traffic comes through the proxy, because the headers can be forged otherwise."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1168
+#: includes/class-sfls-admin.php:1180
 msgid "Storefront"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1168
+#: includes/class-sfls-admin.php:1180
 msgid "How My Account and checkout look for license-only stores."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1169
+#: includes/class-sfls-admin.php:1181
 msgid "My Account"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1169
+#: includes/class-sfls-admin.php:1181
 msgid "Simplify My Account for license-only stores"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1169
+#: includes/class-sfls-admin.php:1181
 msgid "Hides the Addresses and Downloads tabs for customers whose orders only contain license products. Orders, Licenses, Pro downloads, Payment methods and Account details stay."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1171
+#: includes/class-sfls-admin.php:1183
 msgid "Checkout"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1171
+#: includes/class-sfls-admin.php:1183
 msgid "Ask only for name, email and country when the cart holds only licenses"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1171
+#: includes/class-sfls-admin.php:1183
 msgid "Street, city, postcode, state, company and phone are hidden. Country stays because tax depends on it."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1173
+#: includes/class-sfls-admin.php:1185
 msgid "Data"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1173
+#: includes/class-sfls-admin.php:1185
 msgid "Retention and uninstall behaviour."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1174
+#: includes/class-sfls-admin.php:1186
 msgid "Keep activity for"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1174
+#: includes/class-sfls-admin.php:1186
 msgid "The activation log (with IP addresses) and handled Paddle webhook events older than this are deleted every day. 0 keeps them forever."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1176
+#: includes/class-sfls-admin.php:1188
 msgid "Uninstall"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1176
+#: includes/class-sfls-admin.php:1188
 msgid "Delete all licenses, activations and release files when the plugin is deleted"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1179
+#: includes/class-sfls-admin.php:1191
 msgid "Save settings"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1183
+#: includes/class-sfls-admin.php:1195
 msgid "Reminder schedule"
 msgstr ""
 
 #. translators: %s: date and time
-#: includes/class-sfls-admin.php:1187
+#: includes/class-sfls-admin.php:1199
 #, php-format
 msgid "Reminders are checked daily. Next check: %s."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1188
+#: includes/class-sfls-admin.php:1200
 msgid "The daily check is not scheduled. Deactivate and activate the plugin to schedule it."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1193
+#: includes/class-sfls-admin.php:1205
 msgid "Send due reminders now"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1197
+#: includes/class-sfls-admin.php:1209
 msgid "Test reminder"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1197
+#: includes/class-sfls-admin.php:1209
 msgid "Sends an example renewal reminder or Paddle billing email so you can check how it looks. No license is changed and no customer is emailed."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1201
+#: includes/class-sfls-admin.php:1213
 msgid "Send to"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1202
+#: includes/class-sfls-admin.php:1214
 msgid "Reminder"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1203
+#: includes/class-sfls-admin.php:1215
 msgid "Before expiry"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1204
+#: includes/class-sfls-admin.php:1216
 msgid "Paddle billing emails"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1209
+#: includes/class-sfls-admin.php:1221
 msgid "Send test reminder"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1210
+#: includes/class-sfls-admin.php:1222
 msgid "Preview with sample data:"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1227
+#: includes/class-sfls-admin.php:1239
 msgid "General"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1231
+#: includes/class-sfls-admin.php:1243
 msgid "Settings sections"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1260
-#: includes/class-sfls-admin.php:1327
+#: includes/class-sfls-admin.php:1272
+#: includes/class-sfls-admin.php:1339
 msgid "API key"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1263
+#: includes/class-sfls-admin.php:1275
 msgid "client-side token"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1266
+#: includes/class-sfls-admin.php:1278
 msgid "webhook secret"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1269
+#: includes/class-sfls-admin.php:1281
 msgid "a price for at least one plan"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1274
+#: includes/class-sfls-admin.php:1286
 msgid "Pay with Paddle gateway settings"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1276
+#: includes/class-sfls-admin.php:1288
 msgid "Paddle is selected but not ready, so licenses are still sold through WooCommerce with your other payment methods."
 msgstr ""
 
 #. translators: %s: list of missing settings
-#: includes/class-sfls-admin.php:1279
+#: includes/class-sfls-admin.php:1291
 #, php-format
 msgid "Missing: %s."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1284
+#: includes/class-sfls-admin.php:1296
 msgid "The Pay with Paddle payment method is turned off in WooCommerce, so license carts cannot be paid with Paddle."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1288
+#: includes/class-sfls-admin.php:1300
 msgid "Selling through the WooCommerce checkout with Paddle payments (live). Pricing buttons go to the cart, and license-only carts are paid with Paddle."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1289
+#: includes/class-sfls-admin.php:1301
 msgid "Selling through the WooCommerce checkout with Paddle payments in the sandbox. No real money is taken. Switch the environment to Live when your tests pass."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1294
+#: includes/class-sfls-admin.php:1306
 msgid "Selling with the legacy Paddle overlay (live). Purchases do not create WooCommerce orders."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1295
+#: includes/class-sfls-admin.php:1307
 msgid "Selling with the legacy Paddle overlay in the sandbox. No real money is taken."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1302
+#: includes/class-sfls-admin.php:1314
 msgid "Selling"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1303
+#: includes/class-sfls-admin.php:1315
 msgid "Sell licenses with"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1306
+#: includes/class-sfls-admin.php:1318
 msgid "WooCommerce checkout with Paddle payments (recommended)"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1307
+#: includes/class-sfls-admin.php:1319
 msgid "Customers use the WooCommerce cart and checkout, and pay with Pay with Paddle: card, PayPal, Apple Pay or Google Pay. Every purchase, renewal and refund is a WooCommerce order. Paddle is the merchant of record, adds sales tax or VAT, and renews yearly subscriptions automatically."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1310
+#: includes/class-sfls-admin.php:1322
 msgid "WooCommerce with other gateways"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1311
+#: includes/class-sfls-admin.php:1323
 msgid "The license products from Licenses › Products, paid with your other WooCommerce payment methods once per year, with manual renewals and WooCommerce tax."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1314
+#: includes/class-sfls-admin.php:1326
 msgid "Paddle overlay (legacy)"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1315
+#: includes/class-sfls-admin.php:1327
 msgid "The 1.4 flow: pricing buttons open the Paddle overlay directly and the license is issued without a WooCommerce order. Kept for existing setups."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1322
+#: includes/class-sfls-admin.php:1334
 msgid "Renewal emails"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1322
+#: includes/class-sfls-admin.php:1334
 msgid "Days before each yearly renewal, separated by commas."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1325
+#: includes/class-sfls-admin.php:1337
 msgid "Connection"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1326
+#: includes/class-sfls-admin.php:1338
 msgid "Environment"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1326
+#: includes/class-sfls-admin.php:1338
 msgid "Sandbox (test payments)"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1326
+#: includes/class-sfls-admin.php:1338
 msgid "Sandbox and live accounts have different keys, tokens, prices and webhook secrets."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1327
+#: includes/class-sfls-admin.php:1339
 msgid "Paddle › Developer tools › Authentication › API keys. Permissions: subscription read and write, customer read and write, address write, customer portal session write, transaction read and write, adjustment write, product and price read and write."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1328
+#: includes/class-sfls-admin.php:1340
 msgid "Client-side token"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1328
+#: includes/class-sfls-admin.php:1340
 msgid "Paddle › Developer tools › Authentication › Client-side tokens. Used by the checkout in the browser."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1329
+#: includes/class-sfls-admin.php:1341
 msgid "The secret key of the notification destination below."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1330
+#: includes/class-sfls-admin.php:1342
 msgid "In Paddle › Developer tools › Notifications, add a destination with this URL, type Webhook, and subscribe to: subscription.created, subscription.activated, subscription.updated, subscription.past_due, subscription.paused, subscription.resumed, subscription.canceled, transaction.completed, transaction.payment_failed, adjustment.created, adjustment.updated."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1332
+#: includes/class-sfls-admin.php:1344
 msgid "Save Paddle settings"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1335
+#: includes/class-sfls-admin.php:1347
 msgid "Check and sync"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1335
+#: includes/class-sfls-admin.php:1347
 msgid "Test connection checks the API key against the selected environment. Sync products lists your Paddle products and prices so you can map them to plans below."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1338
+#: includes/class-sfls-admin.php:1350
 msgid "Sync products"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1352
+#: includes/class-sfls-admin.php:1364
 msgid "Each plan needs a yearly price (for Buy now and upgrades). Prices without a product in the list can be pasted as pri_ IDs."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1354
+#: includes/class-sfls-admin.php:1366
 msgid "With the WooCommerce checkout, keep each yearly license product in Licenses › Products at the same price as its Paddle price. Paddle charges the Paddle price, and Place order is refused when the two differ."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1357
+#: includes/class-sfls-admin.php:1369
 msgid "Click Sync products to pick prices from a list."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1363
+#: includes/class-sfls-admin.php:1375
 #: includes/class-sfls-checkout-paddle.php:221
 #: includes/class-sfls-shortcodes.php:147
 msgid "/year"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1370
+#: includes/class-sfls-admin.php:1382
 msgid "Not sold"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1386
+#: includes/class-sfls-admin.php:1398
 msgid "Licenses › Products can also create these products and prices in Paddle for you."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1387
+#: includes/class-sfls-admin.php:1399
 msgid "Save plans"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1392
+#: includes/class-sfls-admin.php:1404
 msgid "Recent webhook events"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1394
+#: includes/class-sfls-admin.php:1406
 msgid "None yet. After a sandbox checkout, the events Paddle sends show up here."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1398
+#: includes/class-sfls-admin.php:1410
 msgid "Note"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1417
+#: includes/class-sfls-admin.php:1429
 #: includes/class-sfls-shortcodes.php:145
 msgid "one-time"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1448
+#: includes/class-sfls-admin.php:1460
 msgid "Paddle settings saved."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1465
+#: includes/class-sfls-admin.php:1477
 msgid "Connected to Paddle (live)."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1466
+#: includes/class-sfls-admin.php:1478
 msgid "Connected to the Paddle sandbox."
 msgstr ""
 
 #. translators: %d: number of prices
-#: includes/class-sfls-admin.php:1487
+#: includes/class-sfls-admin.php:1499
 #, php-format
 msgid "Found %d active price in Paddle. Pick the prices for each plan below."
 msgid_plural "Found %d active prices in Paddle. Pick the prices for each plan below."
@@ -3041,17 +3160,17 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: plan name
-#: includes/class-sfls-admin.php:1532
+#: includes/class-sfls-admin.php:1544
 #, php-format
 msgid "The %s price does not renew yearly."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1538
+#: includes/class-sfls-admin.php:1550
 msgid "Plans saved."
 msgstr ""
 
 #. translators: %d: number of prices
-#: includes/class-sfls-admin.php:1593
+#: includes/class-sfls-admin.php:1605
 #, php-format
 msgid "%d price created in Paddle and mapped to its plan."
 msgid_plural "%d prices created in Paddle and mapped to their plans."
@@ -3059,132 +3178,132 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: keys
-#: includes/class-sfls-admin.php:1613
+#: includes/class-sfls-admin.php:1625
 #, php-format
 msgid "Issued: %s"
 msgstr ""
 
 #. translators: %s: email address
-#: includes/class-sfls-admin.php:1617
+#: includes/class-sfls-admin.php:1629
 #, php-format
 msgid "Emailed to %s."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1620
+#: includes/class-sfls-admin.php:1632
 msgid "The email could not be sent; copy the key to the customer by hand."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1621
+#: includes/class-sfls-admin.php:1633
 msgid "No email was sent: enter a customer email to send the key."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1677
+#: includes/class-sfls-admin.php:1689
 msgid "License updated."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1690
+#: includes/class-sfls-admin.php:1702
 msgid "The email could not be sent. Check the customer email on the license."
 msgstr ""
 
 #. translators: %s: email address
-#: includes/class-sfls-admin.php:1696
+#: includes/class-sfls-admin.php:1708
 #, php-format
 msgid "License email sent to %s."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1700
+#: includes/class-sfls-admin.php:1712
 msgid "License extended by one year."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1704
+#: includes/class-sfls-admin.php:1716
 msgid "License suspended."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1708
+#: includes/class-sfls-admin.php:1720
 msgid "License resumed."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1710
+#: includes/class-sfls-admin.php:1722
 msgid "Only a suspended license can be resumed here. Set the status of a refunded license in the license editor."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1717
+#: includes/class-sfls-admin.php:1729
 msgid "All sites deactivated."
 msgstr ""
 
 #. translators: %s: domain
-#: includes/class-sfls-admin.php:1723
+#: includes/class-sfls-admin.php:1735
 #, php-format
 msgid "%s deactivated."
 msgstr ""
 
 #. translators: %s: key
-#: includes/class-sfls-admin.php:1728
+#: includes/class-sfls-admin.php:1740
 #, php-format
 msgid "New key: %s"
 msgstr ""
 
-#: includes/class-sfls-admin.php:1733
+#: includes/class-sfls-admin.php:1745
 msgid "License deleted."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1758
+#: includes/class-sfls-admin.php:1770
 msgid "Choose licenses and an action."
 msgstr ""
 
 #. translators: %d: number of licenses
-#: includes/class-sfls-admin.php:1785
+#: includes/class-sfls-admin.php:1797
 #, php-format
 msgid "%d license updated."
 msgid_plural "%d licenses updated."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-sfls-admin.php:1816
+#: includes/class-sfls-admin.php:1828
 msgid "Enter the number of sites allowed. Use 0 only for an unlimited license. Nothing was saved."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1837
+#: includes/class-sfls-admin.php:1849
 msgid "The expiry date was not understood, so it was left unchanged."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1848
+#: includes/class-sfls-admin.php:1860
 msgid "License saved."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1869
+#: includes/class-sfls-admin.php:1881
 msgid "WooCommerce is required."
 msgstr ""
 
 #. translators: 1: created count, 2: updated count
-#: includes/class-sfls-admin.php:1884
+#: includes/class-sfls-admin.php:1896
 #, php-format
 msgid "Products saved: %1$d created, %2$d updated."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1927
+#: includes/class-sfls-admin.php:1939
 msgid "Settings saved."
 msgstr ""
 
 #. translators: %d: number of emails
-#: includes/class-sfls-admin.php:1940
+#: includes/class-sfls-admin.php:1952
 #, php-format
 msgid "%d reminder sent."
 msgid_plural "%d reminders sent."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-sfls-admin.php:1960
+#: includes/class-sfls-admin.php:1972
 msgid "Enter a valid email address for the test."
 msgstr ""
 
 #. translators: %s: email address
-#: includes/class-sfls-admin.php:1963
+#: includes/class-sfls-admin.php:1975
 #, php-format
 msgid "Test reminder sent to %s."
 msgstr ""
 
-#: includes/class-sfls-admin.php:1965
+#: includes/class-sfls-admin.php:1977
 msgid "The test reminder could not be sent. Check that this site can send email."
 msgstr ""
 
@@ -4419,45 +4538,53 @@ msgstr ""
 msgid "The event is from %1$s, not %2$s."
 msgstr ""
 
+#: includes/class-sfls-github.php:398
+msgid "Channel changed from beta to stable."
+msgstr ""
+
 #. translators: %s: version
-#: includes/class-sfls-github.php:399
+#: includes/class-sfls-github.php:400
 #, php-format
 msgid "%s is no longer a pre-release and moved to the stable channel."
 msgstr ""
 
-#. translators: %s: version
 #: includes/class-sfls-github.php:402
+msgid "Already imported from this tag."
+msgstr ""
+
+#. translators: %s: version
+#: includes/class-sfls-github.php:404
 #, php-format
 msgid "%s was already imported from this tag."
 msgstr ""
 
 #. translators: 1: pattern, 2: tag
-#: includes/class-sfls-github.php:416
+#: includes/class-sfls-github.php:425
 #, php-format
 msgid "No asset matching %1$s was attached to %2$s. Attach the zip to the GitHub release and retry."
 msgstr ""
 
 #. translators: %s: version
-#: includes/class-sfls-github.php:443
+#: includes/class-sfls-github.php:471
 #, php-format
 msgid "%s is already stored with the same package."
 msgstr ""
 
 #. translators: 1: version, 2: channel, 3: status
-#: includes/class-sfls-github.php:449
+#: includes/class-sfls-github.php:477
 #, php-format
 msgid "Stored %1$s (%2$s, %3$s)."
 msgstr ""
 
-#: includes/class-sfls-github.php:528
+#: includes/class-sfls-github.php:556
 msgid "That delivery cannot be retried."
 msgstr ""
 
-#: includes/class-sfls-github.php:531
+#: includes/class-sfls-github.php:559
 msgid "The stored payload is damaged."
 msgstr ""
 
-#: includes/class-sfls-github.php:537
+#: includes/class-sfls-github.php:565
 msgid "(retried)"
 msgstr ""
 
@@ -4707,151 +4834,171 @@ msgstr ""
 msgid "one year of updates and support"
 msgstr ""
 
-#: includes/class-sfls-release-api.php:165
+#: includes/class-sfls-release-api.php:166
 msgid "The release API only works over https."
 msgstr ""
 
-#: includes/class-sfls-release-api.php:176
+#: includes/class-sfls-release-api.php:177
 msgid "Too many failed token attempts. Try again later."
 msgstr ""
 
-#: includes/class-sfls-release-api.php:186
+#: includes/class-sfls-release-api.php:187
 msgid "Send a deploy token in the Authorization header: Bearer <token>."
 msgstr ""
 
-#: includes/class-sfls-release-api.php:187
+#: includes/class-sfls-release-api.php:188
 msgid "That deploy token is not valid or was revoked."
 msgstr ""
 
 #. translators: %s: PHP upload limit
-#: includes/class-sfls-release-api.php:350
+#: includes/class-sfls-release-api.php:375
 #, php-format
 msgid "The package is larger than this server accepts (upload_max_filesize is %s). Raise upload_max_filesize and post_max_size, or send a package_url instead."
 msgstr ""
 
-#: includes/class-sfls-release-api.php:353
-#: includes/class-sfls-release-api.php:359
+#: includes/class-sfls-release-api.php:378
+#: includes/class-sfls-release-api.php:384
 msgid "The package upload failed."
 msgstr ""
 
-#: includes/class-sfls-release-api.php:368
+#: includes/class-sfls-release-api.php:393
 msgid "Send the zip as a multipart field named \"package\", or a package_url. If you did send a file, it may be larger than post_max_size on this server."
 msgstr ""
 
-#: includes/class-sfls-releases.php:516
+#: includes/class-sfls-releases.php:541
 msgid "This release has no package, so it cannot be published. Upload its zip first."
 msgstr ""
 
-#: includes/class-sfls-releases.php:520
+#: includes/class-sfls-releases.php:545
 msgid "This release cannot be published: the signing key is missing or invalid, so Pro would reject the package. Check SFLS_SIGNING_SECRET_KEY in wp-config.php."
 msgstr ""
 
-#: includes/class-sfls-releases.php:527
+#: includes/class-sfls-releases.php:552
 msgid "This release has no package signature, so it cannot be published."
 msgstr ""
 
-#: includes/class-sfls-releases.php:608
+#: includes/class-sfls-releases.php:577
+msgid "Moved back to draft."
+msgstr ""
+
+#: includes/class-sfls-releases.php:635
 msgid "Only a published stable release can be made the latest."
 msgstr ""
 
-#: includes/class-sfls-releases.php:750
+#: includes/class-sfls-releases.php:786
+msgid "The same package was already stored."
+msgstr ""
+
+#. translators: %s: draft, published or yanked
+#: includes/class-sfls-releases.php:789
+#, php-format
+msgid "The package was replaced (%s)."
+msgstr ""
+
+#. translators: %s: draft or published
+#: includes/class-sfls-releases.php:792
+#, php-format
+msgid "Stored as %s."
+msgstr ""
+
+#: includes/class-sfls-releases.php:829
 msgid "That product is not in the extension catalog. Add it with wp sfls extension add first."
 msgstr ""
 
-#: includes/class-sfls-releases.php:753
+#: includes/class-sfls-releases.php:832
 msgid "The releases table is not ready yet. Reload the page and try again."
 msgstr ""
 
-#: includes/class-sfls-releases.php:756
+#: includes/class-sfls-releases.php:835
 msgid "The package file could not be read."
 msgstr ""
 
-#: includes/class-sfls-releases.php:760
+#: includes/class-sfls-releases.php:839
 msgid "The package file is empty."
 msgstr ""
 
 #. translators: 1: file size, 2: limit
-#: includes/class-sfls-releases.php:767
+#: includes/class-sfls-releases.php:846
 #, php-format
 msgid "The package is %1$s, more than the %2$s limit."
 msgstr ""
 
-#: includes/class-sfls-releases.php:777
+#: includes/class-sfls-releases.php:856
 msgid "The package does not match the sha256 that was sent with it."
 msgstr ""
 
 #. translators: 1: tag or expected version, 2: version in the zip
-#: includes/class-sfls-releases.php:791
+#: includes/class-sfls-releases.php:870
 #, php-format
 msgid "The tag %1$s does not match the plugin Version header %2$s in the zip."
 msgstr ""
 
 #. translators: %s: version
-#: includes/class-sfls-releases.php:842
+#: includes/class-sfls-releases.php:924
 #, php-format
 msgid "Version %s already exists with a different package. Send replace=true to replace it."
 msgstr ""
 
 #. translators: %s: version
-#: includes/class-sfls-releases.php:854
+#: includes/class-sfls-releases.php:939
 #, php-format
 msgid "Version %s is already released to customers. To replace its package, send confirm_replace=true together with replace=true."
 msgstr ""
 
-#: includes/class-sfls-releases.php:970
+#: includes/class-sfls-releases.php:1058
 msgid "The package could not be saved in the private releases folder. Check that wp-content/uploads is writable."
 msgstr ""
 
-#: includes/class-sfls-releases.php:1089
+#: includes/class-sfls-releases.php:1177
 msgid "Packages can only be downloaded over https from GitHub. Use the sfls_release_download_hosts filter to allow another host."
 msgstr ""
 
 #. translators: %d: HTTP status
-#: includes/class-sfls-releases.php:1125
+#: includes/class-sfls-releases.php:1213
 #, php-format
 msgid "The package download failed with HTTP %d."
 msgstr ""
 
-#: includes/class-sfls-releases.php:1139
+#: includes/class-sfls-releases.php:1227
 msgid "The package is larger than the size limit."
 msgstr ""
 
-#: includes/class-sfls-releases.php:1143
+#: includes/class-sfls-releases.php:1231
 msgid "The package download was redirected too often."
 msgstr ""
 
-#: includes/class-sfls-releases.php:1341
+#: includes/class-sfls-releases.php:1429
 msgid "This package is not available."
 msgstr ""
 
-#: includes/class-sfls-releases.php:1522
+#: includes/class-sfls-releases.php:1610
 msgid "The PHP zip extension is missing on this server, so the release cannot be checked."
 msgstr ""
 
-#: includes/class-sfls-releases.php:1526
+#: includes/class-sfls-releases.php:1614
 msgid "That file is not a valid zip archive."
 msgstr ""
 
 #. translators: 1: expected path, 2: folders found in the zip
-#: includes/class-sfls-releases.php:1542
+#: includes/class-sfls-releases.php:1630
 #, php-format
 msgid "This zip does not contain %1$s. Upload the SubtleForms Pro plugin zip (it must have a subtleforms-pro folder at the top). Found: %2$s."
 msgstr ""
 
-#: includes/class-sfls-releases.php:1580
+#: includes/class-sfls-releases.php:1668
 msgid "The plugin file in this zip has no valid Version header."
 msgstr ""
 
-#: includes/class-sfls-releases.php:1584
+#: includes/class-sfls-releases.php:1672
 msgid "The SubtleForms Requires and SubtleForms Pro Requires headers must be version numbers such as 1.4.0."
 msgstr ""
 
-#: includes/class-sfls-releases.php:1621
+#: includes/class-sfls-releases.php:1709
 msgid "Enter a version number, or upload a zip so it can be read from the plugin."
 msgstr ""
 
 #. translators: 1: version being published, 2: current version
-#: includes/class-sfls-releases.php:1626
+#: includes/class-sfls-releases.php:1714
 #, php-format
 msgid "Version %1$s is lower than the current release %2$s. Publish a higher version, or re-upload %2$s to replace its package."
 msgstr ""
