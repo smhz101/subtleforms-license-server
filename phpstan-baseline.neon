@@ -91,11 +91,6 @@ parameters:
 			path: includes/class-sfls-plans.php
 
 		-
-			message: "#^Static property SFLS_Release_API\\:\\:\\$token is never read, only written\\.$#"
-			count: 1
-			path: includes/class-sfls-release-api.php
-
-		-
 			message: "#^Action callback returns int but should not return anything\\.$#"
 			count: 2
 			path: includes/class-sfls-reminders.php

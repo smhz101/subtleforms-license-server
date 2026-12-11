@@ -57,7 +57,7 @@ final class SFLS_Admin {
 	private static function current_page(): string {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
-		return in_array( $page, array( 'sfls', 'sfls-dashboard', 'sfls-new', 'sfls-products', 'sfls-release', 'sfls-extensions', 'sfls-settings', 'sfls-reports', 'sfls-customer' ), true ) ? $page : '';
+		return in_array( $page, array( 'sfls', 'sfls-dashboard', 'sfls-new', 'sfls-products', 'sfls-release', 'sfls-extensions', 'sfls-release-history', 'sfls-settings', 'sfls-reports', 'sfls-customer' ), true ) ? $page : '';
 	}
 
 	/**
@@ -103,6 +103,17 @@ final class SFLS_Admin {
 	}
 
 	/**
+	 * Release history screen (1.17.0).
+	 */
+	public function release_history(): SFLS_Admin_Release_History {
+		static $history = null;
+		if ( null === $history ) {
+			$history = new SFLS_Admin_Release_History( $this );
+		}
+		return $history;
+	}
+
+	/**
 	 * Menu.
 	 */
 	public function menu(): void {
@@ -112,6 +123,7 @@ final class SFLS_Admin {
 		add_submenu_page( 'sfls', __( 'Products', 'subtleforms-license-server' ), __( 'Products', 'subtleforms-license-server' ), self::CAP, 'sfls-products', array( $this, 'page_products' ) );
 		add_submenu_page( 'sfls', __( 'Pro releases', 'subtleforms-license-server' ), __( 'Pro releases', 'subtleforms-license-server' ), self::CAP, 'sfls-release', array( $this, 'page_release' ) );
 		add_submenu_page( 'sfls', __( 'Extensions', 'subtleforms-license-server' ), __( 'Extensions', 'subtleforms-license-server' ), self::CAP, 'sfls-extensions', array( $this->extensions(), 'page' ) );
+		add_submenu_page( 'sfls', __( 'Release history', 'subtleforms-license-server' ), __( 'Release history', 'subtleforms-license-server' ), self::CAP, 'sfls-release-history', array( $this->release_history(), 'page' ) );
 		add_submenu_page( 'sfls', __( 'Settings', 'subtleforms-license-server' ), __( 'Settings', 'subtleforms-license-server' ), self::CAP, 'sfls-settings', array( $this, 'page_settings' ) );
 		// Hidden: reached from the customer email in the list.
 		add_submenu_page( 'options.php', __( 'Customer', 'subtleforms-license-server' ), __( 'Customer', 'subtleforms-license-server' ), self::CAP, 'sfls-customer', array( $this, 'page_customer' ) );

@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class SFLS_DB {
 
-	const SCHEMA_VERSION = '18';
+	const SCHEMA_VERSION = '19';
 
 	/**
 	 * Licence IDs whose Agency seats were already more than the plan's 25
@@ -80,6 +80,14 @@ final class SFLS_DB {
 	public static function github_deliveries(): string {
 		global $wpdb;
 		return $wpdb->prefix . 'sfls_github_deliveries';
+	}
+
+	/**
+	 * Release history: one row per release action (schema 19).
+	 */
+	public static function release_events(): string {
+		global $wpdb;
+		return $wpdb->prefix . 'sfls_release_events';
 	}
 
 	/**
@@ -160,6 +168,7 @@ final class SFLS_DB {
 		$audit    = self::audit_log();
 		$reports  = self::reports();
 		$exts     = self::extensions();
+		$revents  = self::release_events();
 
 		dbDelta(
 			"CREATE TABLE {$licenses} (
@@ -427,6 +436,29 @@ final class SFLS_DB {
   PRIMARY KEY  (id),
   UNIQUE KEY slug (slug),
   KEY status (status)
+) {$charset};"
+		);
+
+		// Schema 19: release history, every release action with its result. Additive only.
+		dbDelta(
+			"CREATE TABLE {$revents} (
+  id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  created_at datetime NOT NULL,
+  product varchar(64) NOT NULL DEFAULT '',
+  version varchar(40) NOT NULL DEFAULT '',
+  action varchar(20) NOT NULL DEFAULT '',
+  result varchar(20) NOT NULL DEFAULT '',
+  error_code varchar(64) NOT NULL DEFAULT '',
+  message varchar(500) NOT NULL DEFAULT '',
+  source varchar(20) NOT NULL DEFAULT '',
+  actor_id bigint(20) unsigned NOT NULL DEFAULT 0,
+  actor varchar(190) NOT NULL DEFAULT '',
+  sha256 varchar(64) NOT NULL DEFAULT '',
+  git_ref varchar(190) NOT NULL DEFAULT '',
+  size bigint(20) unsigned NOT NULL DEFAULT 0,
+  PRIMARY KEY  (id),
+  KEY product (product,id),
+  KEY result (result,id)
 ) {$charset};"
 		);
 

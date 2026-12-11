@@ -121,7 +121,7 @@ class SFLS_Release_Product_Migration_Test extends SFLS_Test_Case {
 		SFLS_DB::install();
 
 		$this->assertSame( SFLS_DB::SCHEMA_VERSION, get_option( 'sfls_schema_version' ) );
-		$this->assertSame( '18', SFLS_DB::SCHEMA_VERSION );
+		$this->assertSame( '19', SFLS_DB::SCHEMA_VERSION );
 		$this->assertSame( SFLS_Releases::PRO, SFLS_Releases::get_by_id( $id )['product'] );
 		$this->assertSame( SFLS_DB::extensions(), $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', SFLS_DB::extensions() ) ) );
 		$this->assertArrayNotHasKey( 'version', $this->indexes() );
