@@ -1451,3 +1451,16 @@ a.sfls-map-link:focus {
 .sfls-ext-icon.dashicons { width: 48px; height: 48px; font-size: 32px; line-height: 48px; color: #646970; }
 .sfls-ext-preview { display: block; width: 96px; height: 96px; border-radius: 12px; object-fit: cover; margin-bottom: 8px; }
 .sfls-ext-preview[hidden] { display: none; }
+
+/* Release history. */
+.sfls-history-table .column-when {
+	width: 11%;
+}
+
+.sfls-history-table .column-details {
+	width: 32%;
+}
+
+.sfls-release-recent {
+	margin-top: 24px;
+}

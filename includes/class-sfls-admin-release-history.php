@@ -170,7 +170,7 @@ final class SFLS_Admin_Release_History {
 		}
 		foreach ( $events as $event ) {
 			$when = (string) wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), (int) strtotime( $event['created_at'] . ' UTC' ) );
-			echo '<tr><td class="column-when column-primary" data-colname="' . esc_attr( $heads['when'] ) . '">' . esc_html( $when ) . '<button type="button" class="toggle-row"><span class="screen-reader-text">' . esc_html__( 'Show more details', 'subtleforms-license-server' ) . '</span></button></td>';
+			echo '<tr><td class="column-when column-primary">' . esc_html( $when ) . '<button type="button" class="toggle-row"><span class="screen-reader-text">' . esc_html__( 'Show more details', 'subtleforms-license-server' ) . '</span></button></td>';
 			if ( $with_product ) {
 				echo '<td data-colname="' . esc_attr( $heads['product'] ) . '">' . esc_html( self::product_label( $event['product'] ) ) . '</td>';
 			}
