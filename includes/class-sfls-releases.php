@@ -508,6 +508,31 @@ final class SFLS_Releases {
 	 * @return array|WP_Error
 	 */
 	public static function publish( int $id ) {
+		$before = self::get_by_id( $id );
+		$result = self::do_publish( $id );
+		$action = $before && 'yanked' === $before['status'] ? 'unyank' : 'publish';
+		if ( is_wp_error( $result ) ) {
+			SFLS_Release_Log::for_error(
+				$result,
+				$action,
+				array(
+					'product' => $before ? $before['product'] : self::PRO,
+					'version' => $before ? $before['version'] : '',
+				)
+			);
+		} else {
+			SFLS_Release_Log::for_release( $result, $action, 'published' );
+		}
+		return $result;
+	}
+
+	/**
+	 * Publish (see publish(), which logs the outcome).
+	 *
+	 * @param int $id ID.
+	 * @return array|WP_Error
+	 */
+	private static function do_publish( int $id ) {
 		$release = self::get_by_id( $id );
 		if ( ! $release ) {
 			return new WP_Error( 'not_found', __( 'That release was not found.', 'subtleforms-license-server' ), array( 'status' => 404 ) );
@@ -549,6 +574,7 @@ final class SFLS_Releases {
 	public static function unpublish( int $id ): void {
 		self::update( $id, array( 'status' => 'draft' ) );
 		self::log_change( self::get_by_id( $id ), 'unpublished' );
+		SFLS_Release_Log::for_release( self::get_by_id( $id ), 'unpublish', 'edited', __( 'Moved back to draft.', 'subtleforms-license-server' ) );
 		self::drop_pin_if( $id );
 	}
 
@@ -569,6 +595,7 @@ final class SFLS_Releases {
 		);
 		self::drop_pin_if( $id );
 		self::log_change( self::get_by_id( $id ), 'yanked: ' . substr( sanitize_text_field( $reason ), 0, 255 ) );
+		SFLS_Release_Log::for_release( self::get_by_id( $id ), 'yank', 'yanked', substr( sanitize_text_field( $reason ), 0, 255 ) );
 		do_action( 'sfls_release_yanked', self::get_by_id( $id ) );
 	}
 
@@ -644,6 +671,7 @@ final class SFLS_Releases {
 		$wpdb->delete( SFLS_DB::releases(), array( 'id' => $id ) );
 		self::flush();
 		SFLS_Signing::forget( $id );
+		SFLS_Release_Log::for_release( $release, 'delete', 'deleted' );
 		do_action( 'sfls_release_deleted', $release );
 		return true;
 	}
@@ -727,6 +755,57 @@ final class SFLS_Releases {
 	 * @return array{release:array,result:string}|WP_Error result is created, replaced or existing.
 	 */
 	public static function ingest( string $path, array $args = array() ) {
+		$source  = isset( $args['source'] ) && in_array( $args['source'], self::SOURCES, true ) ? (string) $args['source'] : 'upload';
+		$product = isset( $args['product'] ) && '' !== (string) $args['product'] ? (string) $args['product'] : self::PRO;
+		SFLS_Release_Log::held();
+		$result = SFLS_Release_Log::quietly( fn() => self::store( $path, $args ) );
+		$held   = SFLS_Release_Log::held();
+		$base   = array(
+			'product' => $product,
+			'action'  => 'upload',
+			'source'  => $source,
+			'git_ref' => substr( sanitize_text_field( (string) ( $args['git_ref'] ?? '' ) ), 0, 190 ),
+		);
+		if ( is_wp_error( $result ) ) {
+			$size = is_file( $path ) ? (int) filesize( $path ) : 0;
+			SFLS_Release_Log::for_error(
+				$result,
+				'upload',
+				array_merge(
+					$base,
+					array(
+						'size'   => $size,
+						'sha256' => $size > 0 && $size <= self::max_size() ? (string) hash_file( 'sha256', $path ) : '',
+					)
+				)
+			);
+			return $result;
+		}
+		$rel = $result['release'];
+		if ( 'existing' === $result['result'] ) {
+			$message = __( 'The same package was already stored.', 'subtleforms-license-server' );
+		} elseif ( 'replaced' === $result['result'] ) {
+			/* translators: %s: draft, published or yanked */
+			$message = sprintf( __( 'The package was replaced (%s).', 'subtleforms-license-server' ), $rel['status'] );
+		} else {
+			/* translators: %s: draft or published */
+			$message = sprintf( __( 'Stored as %s.', 'subtleforms-license-server' ), $rel['status'] );
+		}
+		SFLS_Release_Log::for_release( $rel, 'upload', 'existing' === $result['result'] ? 'unchanged' : 'created', $message, $base );
+		foreach ( $held as $event ) {
+			SFLS_Release_Log::record( array_merge( array( 'source' => $source ), $event ) );
+		}
+		return $result;
+	}
+
+	/**
+	 * The ingest itself (see ingest(), which logs its outcome).
+	 *
+	 * @param string $path Local zip.
+	 * @param array  $args Arguments of ingest().
+	 * @return array{release:array,result:string}|WP_Error
+	 */
+	private static function store( string $path, array $args ) {
 		$args = wp_parse_args(
 			$args,
 			array(
@@ -792,7 +871,10 @@ final class SFLS_Releases {
 					(string) $args['expect_version'],
 					$version
 				),
-				array( 'status' => 422 )
+				array(
+					'status'  => 422,
+					'version' => $version,
+				)
 			);
 		}
 
@@ -842,7 +924,10 @@ final class SFLS_Releases {
 						__( 'Version %s already exists with a different package. Send replace=true to replace it.', 'subtleforms-license-server' ),
 						$version
 					),
-					array( 'status' => 409 )
+					array(
+						'status'  => 409,
+						'version' => $version,
+					)
 				);
 			}
 			$live = 'draft' !== $existing['status'] && self::has_package( $existing );
@@ -854,7 +939,10 @@ final class SFLS_Releases {
 						__( 'Version %s is already released to customers. To replace its package, send confirm_replace=true together with replace=true.', 'subtleforms-license-server' ),
 						$version
 					),
-					array( 'status' => 409 )
+					array(
+						'status'  => 409,
+						'version' => $version,
+					)
 				);
 			}
 			$file = self::store_file( $path, $version, $sha256, $product );

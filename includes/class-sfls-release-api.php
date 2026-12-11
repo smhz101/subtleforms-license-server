@@ -161,6 +161,7 @@ final class SFLS_Release_API {
 	 */
 	public static function guard( WP_REST_Request $req ): ?WP_REST_Response {
 		self::$token = null;
+		SFLS_Release_Log::token( null );
 		if ( ! self::transport_ok() ) {
 			return self::error( 403, 'https_required', __( 'The release API only works over https.', 'subtleforms-license-server' ) );
 		}
@@ -187,6 +188,7 @@ final class SFLS_Release_API {
 				: self::error( 401, 'invalid_token', __( 'That deploy token is not valid or was revoked.', 'subtleforms-license-server' ) );
 		}
 		self::$token = $record;
+		SFLS_Release_Log::token( (string) $record['name'] );
 		return null;
 	}
 
@@ -206,6 +208,32 @@ final class SFLS_Release_API {
 			),
 			$status
 		);
+	}
+
+	/**
+	 * Log a refused or failed upload request and pass the response on.
+	 *
+	 * @param WP_REST_Request  $req Request.
+	 * @param WP_REST_Response $res Error response.
+	 */
+	private static function refuse( WP_REST_Request $req, WP_REST_Response $res ): WP_REST_Response {
+		$data = (array) $res->get_data();
+		if ( in_array( $data['code'] ?? '', array( 'rate_limited', 'https_required' ), true ) ) {
+			return $res; // Answers given before the failed-token limit applies must not let a flood push real events out of the log.
+		}
+		SFLS_Release_Log::record(
+			array(
+				'product'    => self::product( $req ),
+				'action'     => 'upload',
+				'result'     => $res->get_status() >= 500 ? 'failed' : 'refused',
+				'error_code' => (string) ( $data['code'] ?? '' ),
+				'message'    => (string) ( $data['message'] ?? '' ),
+				'source'     => 'api',
+				'actor'      => null === self::$token ? '' : (string) self::$token['name'],
+				'git_ref'    => sanitize_text_field( (string) $req->get_param( 'git_ref' ) ),
+			)
+		);
+		return $res;
 	}
 
 	/**
@@ -330,7 +358,7 @@ final class SFLS_Release_API {
 	public function create( WP_REST_Request $req ): WP_REST_Response {
 		$denied = self::guard( $req );
 		if ( $denied ) {
-			return $denied;
+			return self::refuse( $req, $denied );
 		}
 		$files   = (array) $req->get_file_params();
 		$url     = trim( (string) $req->get_param( 'package_url' ) );
@@ -341,31 +369,28 @@ final class SFLS_Release_API {
 			$file = (array) $files['package'];
 			if ( ! empty( $file['error'] ) || empty( $file['tmp_name'] ) ) {
 				$too_big = in_array( (int) ( $file['error'] ?? 0 ), array( UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE ), true );
-				return self::error(
-					$too_big ? 413 : 400,
-					'upload_failed',
-					$too_big
-						? sprintf(
-							/* translators: %s: PHP upload limit */
-							__( 'The package is larger than this server accepts (upload_max_filesize is %s). Raise upload_max_filesize and post_max_size, or send a package_url instead.', 'subtleforms-license-server' ),
-							(string) ini_get( 'upload_max_filesize' )
-						)
-						: __( 'The package upload failed.', 'subtleforms-license-server' )
-				);
+				$message = $too_big
+					? sprintf(
+						/* translators: %s: PHP upload limit */
+						__( 'The package is larger than this server accepts (upload_max_filesize is %s). Raise upload_max_filesize and post_max_size, or send a package_url instead.', 'subtleforms-license-server' ),
+						(string) ini_get( 'upload_max_filesize' )
+					)
+					: __( 'The package upload failed.', 'subtleforms-license-server' );
+				return self::refuse( $req, self::error( $too_big ? 413 : 400, 'upload_failed', $message ) );
 			}
 			$tmp = (string) $file['tmp_name'];
 			// Real multipart uploads always pass is_uploaded_file(); the filter exists for tests.
 			if ( apply_filters( 'sfls_release_api_check_uploaded', true ) && ! is_uploaded_file( $tmp ) ) {
-				return self::error( 400, 'upload_failed', __( 'The package upload failed.', 'subtleforms-license-server' ) );
+				return self::refuse( $req, self::error( 400, 'upload_failed', __( 'The package upload failed.', 'subtleforms-license-server' ) ) );
 			}
 		} elseif ( '' !== $url ) {
 			$tmp = SFLS_Releases::download_package( esc_url_raw( $url, array( 'https' ) ) );
 			if ( is_wp_error( $tmp ) ) {
-				return self::from_error( $tmp );
+				return self::refuse( $req, self::from_error( $tmp ) );
 			}
 			$cleanup = true;
 		} else {
-			return self::error( 400, 'missing_package', __( 'Send the zip as a multipart field named "package", or a package_url. If you did send a file, it may be larger than post_max_size on this server.', 'subtleforms-license-server' ) );
+			return self::refuse( $req, self::error( 400, 'missing_package', __( 'Send the zip as a multipart field named "package", or a package_url. If you did send a file, it may be larger than post_max_size on this server.', 'subtleforms-license-server' ) ) );
 		}
 
 		$publish = null === $req->get_param( 'publish' ) || '' === $req->get_param( 'publish' )

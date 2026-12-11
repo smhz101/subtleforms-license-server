@@ -395,9 +395,11 @@ final class SFLS_GitHub {
 			// "published" and "released" both arrive for one release.
 			if ( 'stable' === $channel && 'beta' === $known['channel'] ) {
 				SFLS_Releases::update( $known['id'], array( 'channel' => 'stable' ) );
+				SFLS_Release_Log::for_release( $known, 'edit', 'edited', __( 'Channel changed from beta to stable.', 'subtleforms-license-server' ), array( 'source' => 'github' ) );
 				/* translators: %s: version */
 				return self::outcome( 'existing', sprintf( __( '%s is no longer a pre-release and moved to the stable channel.', 'subtleforms-license-server' ), $version ), $version );
 			}
+			SFLS_Release_Log::for_release( $known, 'upload', 'unchanged', __( 'Already imported from this tag.', 'subtleforms-license-server' ), array( 'source' => 'github' ) );
 			/* translators: %s: version */
 			return self::outcome( 'existing', sprintf( __( '%s was already imported from this tag.', 'subtleforms-license-server' ), $version ), $version );
 		}
@@ -411,13 +413,39 @@ final class SFLS_GitHub {
 				break;
 			}
 		}
+		$failed = array(
+			'action'  => 'upload',
+			'result'  => 'failed',
+			'source'  => 'github',
+			'version' => $version,
+			'git_ref' => $tag,
+		);
 		if ( ! $asset ) {
 			/* translators: 1: pattern, 2: tag */
-			return self::outcome( 'failed', sprintf( __( 'No asset matching %1$s was attached to %2$s. Attach the zip to the GitHub release and retry.', 'subtleforms-license-server' ), $pattern, $tag ), $version );
+			$message = sprintf( __( 'No asset matching %1$s was attached to %2$s. Attach the zip to the GitHub release and retry.', 'subtleforms-license-server' ), $pattern, $tag );
+			SFLS_Release_Log::record(
+				array_merge(
+					$failed,
+					array(
+						'error_code' => 'no_asset',
+						'message'    => $message,
+					)
+				)
+			);
+			return self::outcome( 'failed', $message, $version );
 		}
 
 		$tmp = self::download_asset( $asset );
 		if ( is_wp_error( $tmp ) ) {
+			SFLS_Release_Log::record(
+				array_merge(
+					$failed,
+					array(
+						'error_code' => $tmp->get_error_code(),
+						'message'    => $tmp->get_error_message(),
+					)
+				)
+			);
 			return self::outcome( 'failed', $tmp->get_error_message(), $version );
 		}
 		$commit = (string) ( $release['target_commitish'] ?? '' );

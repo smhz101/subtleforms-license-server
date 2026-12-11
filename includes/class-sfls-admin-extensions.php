@@ -376,6 +376,7 @@ final class SFLS_Admin_Extensions {
 		echo '</tbody></table>';
 		submit_button( __( 'Upload release', 'subtleforms-license-server' ) );
 		echo '</form>';
+		SFLS_Admin_Release_History::recent_panel( $slug );
 	}
 
 	/**
@@ -519,6 +520,14 @@ final class SFLS_Admin_Extensions {
 		$file = isset( $_FILES['package'] ) && is_array( $_FILES['package'] ) ? $_FILES['package'] : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Checked by receive_zip().
 		$path = $this->receive_zip( $file );
 		if ( is_wp_error( $path ) ) {
+			SFLS_Release_Log::for_error(
+				$path,
+				'upload',
+				array(
+					'product' => $slug,
+					'source'  => 'upload',
+				)
+			);
 			$this->admin->flash( $path->get_error_message(), 'error' );
 			$this->back( $back );
 		}

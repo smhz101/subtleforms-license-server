@@ -270,6 +270,7 @@ final class SFLS_Admin_Releases {
 		echo '</div><div class="sfls-edit-side">';
 		$this->sites_panel( $sites );
 		echo '</div></div>';
+		SFLS_Admin_Release_History::recent_panel( SFLS_Releases::PRO );
 		echo '</div>';
 	}
 
@@ -527,16 +528,45 @@ final class SFLS_Admin_Releases {
 		$tmp  = isset( $file['tmp_name'] ) ? (string) $file['tmp_name'] : '';
 		if ( '' === $tmp || ! empty( $file['error'] ) || ! is_uploaded_file( $tmp ) ) {
 			$this->admin->flash( __( 'The upload failed. Choose the zip again; check upload_max_filesize if it is large.', 'subtleforms-license-server' ), 'error' );
+			SFLS_Release_Log::record(
+				array(
+					'action'     => 'upload',
+					'result'     => 'refused',
+					'error_code' => 'upload_failed',
+					'message'    => __( 'The upload failed.', 'subtleforms-license-server' ),
+					'source'     => 'upload',
+				)
+			);
 			$this->back();
 		}
 		$headers = SFLS_Releases::inspect_zip( $tmp );
 		if ( is_wp_error( $headers ) ) {
+			SFLS_Release_Log::for_error(
+				$headers,
+				'upload',
+				array(
+					'source' => 'upload',
+					'size'   => (int) filesize( $tmp ),
+				)
+			);
 			$this->admin->flash( $headers->get_error_message(), 'error' );
 			$this->back();
 		}
 		$replace  = ! empty( $_POST['replace'] );
 		$existing = SFLS_Releases::get( $headers['version'], true );
 		if ( $existing && ! $replace && SFLS_Releases::has_package( $existing ) && ! hash_equals( $existing['sha256'], (string) hash_file( 'sha256', $tmp ) ) ) {
+			SFLS_Release_Log::for_release(
+				$existing,
+				'upload',
+				'refused',
+				__( 'The version exists with a different zip and Replace was not ticked.', 'subtleforms-license-server' ),
+				array(
+					'error_code' => 'version_exists',
+					'source'     => 'upload',
+					'sha256'     => (string) hash_file( 'sha256', $tmp ),
+					'size'       => (int) filesize( $tmp ),
+				)
+			);
 			$this->admin->flash(
 				sprintf(
 					/* translators: %s: version */
@@ -650,6 +680,15 @@ final class SFLS_Admin_Releases {
 			'requires_php' => isset( $_POST['requires_php'] ) ? substr( sanitize_text_field( wp_unslash( $_POST['requires_php'] ) ), 0, 20 ) : '',
 		);
 		SFLS_Releases::update( $id, $data );
+		$watched = array(
+			'channel'   => 1,
+			'changelog' => 1,
+		);
+		$changed = array_keys( array_filter( array_intersect_key( $data, $watched ), static fn( $value, $key ) => $value !== $rel[ $key ], ARRAY_FILTER_USE_BOTH ) );
+		if ( $changed ) {
+			/* translators: %s: changed fields, such as channel, changelog */
+			SFLS_Release_Log::for_release( $rel, 'edit', 'edited', sprintf( __( 'Changed: %s.', 'subtleforms-license-server' ), implode( ', ', $changed ) ) );
+		}
 		if ( 'beta' === $data['channel'] && SFLS_Releases::pinned() === $rel['version'] ) {
 			SFLS_Releases::unpin();
 		}

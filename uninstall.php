@@ -26,6 +26,7 @@ $wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}sfls_paddle_events" );
 $wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}sfls_releases" );
 $wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}sfls_extensions" );
 $wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}sfls_github_deliveries" );
+$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}sfls_release_events" );
 $wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}sfls_branding" );
 $wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}sfls_branding_revisions" );
 $wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}sfls_branding_sites" );
