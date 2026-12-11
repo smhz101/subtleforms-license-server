@@ -757,8 +757,10 @@ final class SFLS_Releases {
 	public static function ingest( string $path, array $args = array() ) {
 		$source  = isset( $args['source'] ) && in_array( $args['source'], self::SOURCES, true ) ? (string) $args['source'] : 'upload';
 		$product = isset( $args['product'] ) && '' !== (string) $args['product'] ? (string) $args['product'] : self::PRO;
-		$result  = SFLS_Release_Log::quietly( fn() => self::store( $path, $args ) );
-		$base    = array(
+		SFLS_Release_Log::held();
+		$result = SFLS_Release_Log::quietly( fn() => self::store( $path, $args ) );
+		$held   = SFLS_Release_Log::held();
+		$base   = array(
 			'product' => $product,
 			'action'  => 'upload',
 			'source'  => $source,
@@ -790,6 +792,9 @@ final class SFLS_Releases {
 			$message = sprintf( __( 'Stored as %s.', 'subtleforms-license-server' ), $rel['status'] );
 		}
 		SFLS_Release_Log::for_release( $rel, 'upload', 'existing' === $result['result'] ? 'unchanged' : 'created', $message, $base );
+		foreach ( $held as $event ) {
+			SFLS_Release_Log::record( array_merge( array( 'source' => $source ), $event ) );
+		}
 		return $result;
 	}
 

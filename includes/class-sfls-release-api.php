@@ -218,8 +218,8 @@ final class SFLS_Release_API {
 	 */
 	private static function refuse( WP_REST_Request $req, WP_REST_Response $res ): WP_REST_Response {
 		$data = (array) $res->get_data();
-		if ( 'rate_limited' === ( $data['code'] ?? '' ) ) {
-			return $res; // A flood of attempts must not push real events out of the log.
+		if ( in_array( $data['code'] ?? '', array( 'rate_limited', 'https_required' ), true ) ) {
+			return $res; // Answers given before the failed-token limit applies must not let a flood push real events out of the log.
 		}
 		SFLS_Release_Log::record(
 			array(

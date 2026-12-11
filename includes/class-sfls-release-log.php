@@ -31,6 +31,13 @@ final class SFLS_Release_Log {
 	private static int $quiet = 0;
 
 	/**
+	 * Refusals and failures that happened while quiet, for the caller to log.
+	 *
+	 * @var array[]
+	 */
+	private static array $held = array();
+
+	/**
 	 * Remember the deploy token label of this API request.
 	 *
 	 * @param string|null $label Label, or null to forget it.
@@ -52,6 +59,17 @@ final class SFLS_Release_Log {
 		} finally {
 			--self::$quiet;
 		}
+	}
+
+	/**
+	 * Take the events held back by quietly().
+	 *
+	 * @return array[]
+	 */
+	public static function held(): array {
+		$held       = self::$held;
+		self::$held = array();
+		return $held;
 	}
 
 	/**
@@ -105,6 +123,10 @@ final class SFLS_Release_Log {
 	public static function record( array $event ): int {
 		global $wpdb;
 		if ( self::$quiet > 0 ) {
+			// A failed step inside a quiet call (a publish that could not sign) is still worth a row.
+			if ( in_array( $event['result'] ?? '', array( 'refused', 'failed' ), true ) ) {
+				self::$held[] = $event;
+			}
 			return 0;
 		}
 		$source = isset( $event['source'] ) && '' !== $event['source'] ? (string) $event['source'] : self::default_source();

@@ -218,6 +218,26 @@ class SFLS_Release_History_Test extends SFLS_Test_Case {
 	}
 
 	/**
+	 * An upload that asks to publish but cannot sign keeps the publish failure.
+	 */
+	public function test_publish_failure_inside_an_upload_is_logged(): void {
+		$this->filter( 'sfls_require_signing', '__return_true', 20 );
+		$this->filter( 'sfls_release_api_allow_http', '__return_false', 20 );
+		$this->assertFalse( SFLS_Signing::enabled(), 'Fixture check: the test site has no signing key.' );
+		$res = $this->api( 'POST', '/sfls/v1/releases', array( 'publish' => 'true' ), null, $this->pro_zip( '9.2.0' ) );
+		$this->assertSame( 403, $res->get_status(), 'Plain http is refused here.' );
+		$this->assertCount( 0, $this->events(), 'An https_required answer is not logged.' );
+
+		$this->filter( 'sfls_release_api_allow_http', '__return_true', 30 );
+		$res = $this->api( 'POST', '/sfls/v1/releases', array( 'publish' => 'true' ), null, $this->pro_zip( '9.2.0' ) );
+		$this->assertSame( 201, $res->get_status() );
+		$events = $this->events();
+		$this->assertCount( 2, $events );
+		$this->assertSame( array( 'created', 'upload' ), array( $events[1]['result'], $events[1]['action'] ) );
+		$this->assertSame( array( 'failed', 'publish', 'signing_unavailable', '9.2.0', 'Test CI' ), array( $events[0]['result'], $events[0]['action'], $events[0]['error_code'], $events[0]['version'], $events[0]['actor'] ) );
+	}
+
+	/**
 	 * A manual upload: source upload, actor the user's display name. PHP
 	 * refuses a CLI file as "not uploaded", so the handler is run for the
 	 * refusal and the ingest it calls for the success.
