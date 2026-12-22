@@ -261,6 +261,22 @@ class SFLS_Sealed_Secrets_Test extends SFLS_Test_Case {
 	}
 
 	/**
+	 * A sweep whose write does not land leaves the state unset, so the next
+	 * sweep tries again.
+	 */
+	public function test_failed_write_leaves_the_sweep_to_retry(): void {
+		SFLS_Secrets::use_key_for_tests( self::new_key() );
+		$this->filter( 'pre_update_option_sfls_paddle', static fn( $value, $old ) => $old, 10, 2 );
+		SFLS_Secrets::maybe_seal();
+		$this->assertFalse( SFLS_Secrets::is_sealed( self::raw( 'sfls_paddle', 'api_key' ) ) );
+		$this->assertFalse( get_option( SFLS_Secrets::STATE_OPTION ) );
+
+		remove_all_filters( 'pre_update_option_sfls_paddle' );
+		$this->assertSame( 5, SFLS_Secrets::maybe_seal() );
+		$this->assertTrue( SFLS_Secrets::is_sealed( self::raw( 'sfls_paddle', 'api_key' ) ) );
+	}
+
+	/**
 	 * Saved without a key: stored as it is, then sealed once the key exists.
 	 * Saved with a key: sealed at once.
 	 */

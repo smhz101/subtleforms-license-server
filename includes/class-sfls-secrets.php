@@ -330,8 +330,8 @@ final class SFLS_Secrets {
 				$changed = true;
 				++$count;
 			}
-			if ( $changed ) {
-				update_option( $option, $stored, false );
+			if ( $changed && ! update_option( $option, $stored, false ) ) {
+				return $count; // Not written: leave the state unset so the next sweep tries again.
 			}
 		}
 		update_option( self::STATE_OPTION, $fingerprint, true );
