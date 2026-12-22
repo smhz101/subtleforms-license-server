@@ -21,6 +21,7 @@ define( 'SFLS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SFLS_URL', plugin_dir_url( __FILE__ ) );
 
 require_once SFLS_DIR . 'includes/class-sfls-settings.php';
+require_once SFLS_DIR . 'includes/class-sfls-client-ip.php';
 require_once SFLS_DIR . 'includes/class-sfls-plans.php';
 require_once SFLS_DIR . 'includes/class-sfls-db.php';
 require_once SFLS_DIR . 'includes/class-sfls-licenses.php';
