@@ -76,7 +76,25 @@ final class SFLS_GitHub {
 		if ( '' === trim( (string) $config['asset_pattern'] ) ) {
 			$config['asset_pattern'] = 'subtleforms-pro-*.zip';
 		}
-		return $config;
+		// Secrets are stored sealed (SFLS_Secrets). One that cannot be opened is ''
+		// here and SFLS_Secrets::locked() says so; callers refuse to use it.
+		return SFLS_Secrets::open_fields( self::OPTION, $config );
+	}
+
+	/**
+	 * Whether a stored secret could not be opened (see SFLS_Secrets).
+	 *
+	 * @param string $field token | secret.
+	 */
+	public static function secret_locked( string $field ): bool {
+		return SFLS_Secrets::locked( self::OPTION, $field );
+	}
+
+	/**
+	 * Error for a GitHub call that needs a token that cannot be read.
+	 */
+	private static function token_locked_error(): WP_Error {
+		return new WP_Error( 'github_secret_locked', __( 'The stored GitHub token cannot be read with the current SFLS_SECRETS_KEY, so GitHub was not called. Restore the key that sealed it, or replace the token in the GitHub settings.', 'subtleforms-license-server' ) );
 	}
 
 	/**
@@ -85,6 +103,7 @@ final class SFLS_GitHub {
 	 * @param array $values Values.
 	 */
 	public static function save_config( array $values ): void {
+		$given  = $values;
 		$config = self::config();
 		if ( array_key_exists( 'repo', $values ) ) {
 			$config['repo'] = self::sanitize_repo( (string) $values['repo'] );
@@ -101,7 +120,7 @@ final class SFLS_GitHub {
 		if ( array_key_exists( 'auto_publish', $values ) ) {
 			$config['auto_publish'] = empty( $values['auto_publish'] ) ? 0 : 1;
 		}
-		update_option( self::OPTION, $config, false );
+		update_option( self::OPTION, SFLS_Secrets::prepare_save( self::OPTION, $config, $given ), false );
 	}
 
 	/**
@@ -178,6 +197,9 @@ final class SFLS_GitHub {
 	 * @return array|WP_Error Decoded JSON.
 	 */
 	public static function api_get( string $path ) {
+		if ( self::secret_locked( 'token' ) ) {
+			return self::token_locked_error();
+		}
 		$res = wp_safe_remote_get(
 			self::API . $path,
 			array(
@@ -273,6 +295,9 @@ final class SFLS_GitHub {
 		if ( (int) ( $asset['size'] ?? 0 ) > SFLS_Releases::max_size() ) {
 			return new WP_Error( 'too_large', __( 'The release asset is larger than the size limit.', 'subtleforms-license-server' ) );
 		}
+		if ( self::secret_locked( 'token' ) ) {
+			return self::token_locked_error();
+		}
 		return SFLS_Releases::download_package( $url, self::headers( 'application/octet-stream' ) );
 	}
 
@@ -303,6 +328,9 @@ final class SFLS_GitHub {
 		$event    = sanitize_key( (string) $req->get_header( 'x_github_event' ) );
 		$delivery = substr( preg_replace( '/[^A-Za-z0-9\-]/', '', (string) $req->get_header( 'x_github_delivery' ) ), 0, 64 );
 
+		if ( self::secret_locked( 'secret' ) ) {
+			return self::reply( 503, 'secret_locked', __( 'The GitHub webhook secret cannot be read on the license server. Try again later.', 'subtleforms-license-server' ) );
+		}
 		if ( '' === $config['secret'] ) {
 			return self::reply( 503, 'not_configured', __( 'The GitHub webhook secret is not set on the license server.', 'subtleforms-license-server' ) );
 		}
