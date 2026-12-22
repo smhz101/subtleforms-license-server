@@ -718,6 +718,11 @@ final class SFLS_Woo_Paddle {
 		if ( '' === $txn ) {
 			return;
 		}
+		if ( '' === (string) SFLS_Paddle::config()['client_token'] ) {
+			// Not set, or stored sealed and unreadable (SFLS_Secrets): never start Paddle.js without it.
+			echo '<div class="sfls sfls-paddle-pay"><p>' . esc_html__( 'Payment is not available right now. Please try again later.', 'subtleforms-license-server' ) . '</p></div>';
+			return;
+		}
 
 		self::register_assets();
 		wp_enqueue_script( 'sfls-paddle-inline' );

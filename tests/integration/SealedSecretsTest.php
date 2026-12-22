@@ -283,6 +283,26 @@ class SFLS_Sealed_Secrets_Test extends SFLS_Test_Case {
 	}
 
 	/**
+	 * The order payment page does not start Paddle.js with a token it cannot read.
+	 */
+	public function test_payment_page_waits_for_a_readable_token(): void {
+		SFLS_Secrets::use_key_for_tests( self::new_key() );
+		SFLS_Secrets::upgrade_1171();
+		SFLS_Secrets::use_key_for_tests( self::new_key() );
+
+		$order = $this->make_order( array( $this->make_license_product() ) );
+		$order->set_status( 'pending' );
+		$order->update_meta_data( '_sfls_paddle_txn_id', 'txn_' . 'x1' );
+		$order->save();
+		wp_dequeue_script( 'sfls-paddle-inline' );
+		ob_start();
+		( new SFLS_Woo_Paddle() )->receipt_page( $order->get_id() );
+		$html = (string) ob_get_clean();
+		$this->assertStringContainsString( 'Payment is not available right now', $html );
+		$this->assertFalse( wp_script_is( 'sfls-paddle-inline', 'enqueued' ) );
+	}
+
+	/**
 	 * The settings screens say Saved and never print the value or part of it.
 	 */
 	public function test_settings_field_never_shows_the_value(): void {
