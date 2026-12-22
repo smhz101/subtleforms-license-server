@@ -699,7 +699,7 @@ final class SFLS_Admin {
 				__( 'Amount', 'subtleforms-license-server' )     => '' !== (string) $lic['billing_amount'] && '' !== (string) $lic['billing_currency'] ? SFLS_Paddle::format_amount( (string) $lic['billing_amount'], (string) $lic['billing_currency'] ) : '',
 				__( 'Customer', 'subtleforms-license-server' )   => (string) $lic['paddle_customer_id'],
 			);
-			foreach ( array_filter( $rows, 'strlen' ) as $label => $value ) {
+			foreach ( array_filter( $rows, static fn( $v ) => '' !== (string) $v ) as $label => $value ) {
 				$mono = __( 'Customer', 'subtleforms-license-server' ) === $label ? ' class="sfls-mono"' : '';
 				echo '<li><span>' . esc_html( $label ) . '</span><span' . $mono . '>' . esc_html( $value ) . '</span></li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			}
@@ -1453,7 +1453,7 @@ final class SFLS_Admin {
 			$cycle   = $price['billing_cycle'] ?? null;
 			$parts[] = SFLS_Paddle::format_amount( (string) $price['unit_price']['amount'], (string) $price['unit_price']['currency_code'] ) . ( is_array( $cycle ) ? '/' . ( 1 === (int) $cycle['frequency'] ? $cycle['interval'] : $cycle['frequency'] . ' ' . $cycle['interval'] ) : ' ' . __( 'one-time', 'subtleforms-license-server' ) );
 		}
-		return implode( ' · ', array_filter( $parts, 'strlen' ) ) . ' (' . $price['id'] . ')';
+		return implode( ' · ', array_filter( $parts, static fn( $v ) => '' !== (string) $v ) ) . ' (' . $price['id'] . ')';
 	}
 
 	/**
