@@ -4,7 +4,7 @@ Tags: license, woocommerce, updates
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.17.0
+Stable tag: 1.17.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,11 @@ Private plugin for subtleforms.com. See README.md for setup.
 * Pay with Paddle: a WooCommerce payment gateway for license products. WooCommerce runs the cart and checkout, Paddle Billing takes the payment as merchant of record, with yearly subscriptions that renew automatically, renewal orders, refunds and billing emails.
 
 == Changelog ==
+
+= 1.17.1 - 2026-12-23 =
+* Security: Proxy and CDN addresses are now a list; forwarded visitor addresses are read only from those.
+* Security: The Paddle and GitHub integration settings are stored sealed when SFLS_SECRETS_KEY is defined, and the settings screens no longer show them.
+* Security: Requests with a license key that does not exist share one limit per address.
 
 = 1.17.0 - 2026-12-11 =
 * New: Licenses > Release history lists every release upload and action for Pro and the add-ons, with its source, actor and result, including refused and failed ones.
