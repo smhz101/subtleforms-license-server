@@ -1135,6 +1135,9 @@ final class SFLS_Admin {
 			return;
 		}
 
+		if ( get_option( SFLS_DB::PROXIES_FILLED ) ) {
+			echo '<div class="notice notice-warning inline"><p>' . esc_html__( 'Proxy addresses were filled in from the old switch. Check that the list matches your proxy or CDN.', 'subtleforms-license-server' ) . '</p></div>';
+		}
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="sfls-settings-form">';
 		wp_nonce_field( 'sfls_settings' );
 		echo '<input type="hidden" name="action" value="sfls_settings">';
@@ -1175,7 +1178,7 @@ final class SFLS_Admin {
 		echo '</tbody></table></div><div class="sfls-card sfls-panel"><h2>' . esc_html__( 'Sites and network', 'subtleforms-license-server' ) . '</h2><p class="description">' . esc_html__( 'Free staging hosts and visitor address detection.', 'subtleforms-license-server' ) . '</p><table class="form-table" role="presentation"><tbody>';
 		echo '<tr><th scope="row"><label for="sfls-staging">' . esc_html__( 'Staging hosts', 'subtleforms-license-server' ) . '</label></th><td><textarea id="sfls-staging" name="staging_hosts" rows="6" class="large-text code">' . esc_textarea( (string) $s['staging_hosts'] ) . '</textarea><p class="description">' . esc_html__( 'Sites on these hosts do not use a seat. One per line. *.example.com matches every subdomain of example.com, staging.* matches a staging subdomain of any site, and a * inside a name matches any letters, as in *stg.wpengine.com. Production hosts such as *.wpengine.com and *.kinsta.cloud should not be listed. localhost, *.local, *.test, *.example and *.invalid are always free.', 'subtleforms-license-server' ) . '</p></td></tr>';
 
-		echo '<tr><th scope="row">' . esc_html__( 'Proxy or CDN', 'subtleforms-license-server' ) . '</th><td><input type="hidden" name="rules_present" value="1"><label><input type="checkbox" name="trusted_proxy" value="1"' . checked( (int) $s['trusted_proxy'], 1, false ) . '> ' . esc_html__( 'This site is behind Cloudflare or another proxy: read the visitor address from CF-Connecting-IP or X-Forwarded-For', 'subtleforms-license-server' ) . '</label><p class="description">' . esc_html__( 'Rate limits and the activity log use this address. Turn it on only when all traffic comes through the proxy, because the headers can be forged otherwise.', 'subtleforms-license-server' ) . '</p></td></tr>';
+		echo '<tr><th scope="row"><label for="sfls-proxies">' . esc_html__( 'Trusted proxy addresses', 'subtleforms-license-server' ) . '</label></th><td><input type="hidden" name="rules_present" value="1"><textarea id="sfls-proxies" name="trusted_proxies" rows="6" class="large-text code">' . esc_textarea( (string) $s['trusted_proxies'] ) . '</textarea><p class="description">' . esc_html__( 'One address or range per line, for example 173.245.48.0/20. The visitor address is read from CF-Connecting-IP or X-Forwarded-For only when the request comes from one of these. Leave empty when the site is not behind a proxy or CDN.', 'subtleforms-license-server' ) . '</p></td></tr>';
 
 		echo '</tbody></table></div><div class="sfls-card sfls-panel"><h2>' . esc_html__( 'Storefront', 'subtleforms-license-server' ) . '</h2><p class="description">' . esc_html__( 'How My Account and checkout look for license-only stores.', 'subtleforms-license-server' ) . '</p><table class="form-table" role="presentation"><tbody>';
 		echo '<tr><th scope="row">' . esc_html__( 'My Account', 'subtleforms-license-server' ) . '</th><td><label><input type="checkbox" name="simplify_account" value="1"' . checked( (int) $s['simplify_account'], 1, false ) . '> ' . esc_html__( 'Simplify My Account for license-only stores', 'subtleforms-license-server' ) . '</label><p class="description">' . esc_html__( 'Hides the Addresses and Downloads tabs for customers whose orders only contain license products. Orders, Licenses, Pro downloads, Payment methods and Account details stay.', 'subtleforms-license-server' ) . '</p></td></tr>';
@@ -1952,8 +1955,8 @@ final class SFLS_Admin {
 			$extra['retention_days'] = absint( $_POST['retention_days'] );
 		}
 		if ( ! empty( $_POST['rules_present'] ) ) {
-			$extra['rules_present'] = 1;
-			$extra['trusted_proxy'] = ! empty( $_POST['trusted_proxy'] );
+			$extra['rules_present']   = 1;
+			$extra['trusted_proxies'] = isset( $_POST['trusted_proxies'] ) ? sanitize_textarea_field( wp_unslash( $_POST['trusted_proxies'] ) ) : '';
 		}
 		SFLS_Settings::save(
 			$extra + array(

@@ -195,4 +195,27 @@ class SFLS_Rate_Limit_Test extends SFLS_Test_Case {
 		$_SERVER['REMOTE_ADDR'] = '203.0.113.10';
 		$this->assertNotSame( 429, $this->rest( 'GET', '/sfls/v1/paddle/checkout', array( 'txn' => 'txn_unknown5' ) )->get_status() );
 	}
+
+	/**
+	 * Requests with different keys that do not exist share one limit per
+	 * address; a valid license from another address is not affected.
+	 */
+	public function test_unknown_keys_share_one_limit_per_address(): void {
+		$this->limit( 100, array( 'unknown' => 3 ) );
+		$lic = $this->make_license( array( 'plan' => 'starter' ) );
+		SFLS_Licenses::add_activation( (int) $lic['id'], 'shop.example.com' );
+
+		$_SERVER['REMOTE_ADDR'] = '198.51.100.50';
+		foreach ( range( 1, 3 ) as $n ) {
+			$status = $this->rest( 'POST', '/sfls/v1/license/validate', array( 'license_key' => 'SF-NOPE-' . $n, 'site_url' => 'https://a.example.net' ) )->get_status();
+			$this->assertNotSame( 429, $status, "Request $n" );
+		}
+		$this->assertSame( 429, $this->rest( 'POST', '/sfls/v1/license/validate', array( 'license_key' => 'SF-NOPE-4', 'site_url' => 'https://a.example.net' ) )->get_status() );
+		$this->assertSame( 429, $this->rest( 'GET', '/sfls/v1/update/check', array( 'license_key' => 'SF-NOPE-5', 'site_url' => 'https://a.example.net' ) )->get_status() );
+
+		$_SERVER['REMOTE_ADDR'] = '203.0.113.201';
+		$ok = $this->rest( 'POST', '/sfls/v1/license/validate', $this->params( $lic, 'https://shop.example.com' ) );
+		$this->assertSame( 200, $ok->get_status() );
+		$this->assertTrue( $ok->get_data()['valid'] );
+	}
 }

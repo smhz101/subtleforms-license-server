@@ -666,27 +666,12 @@ final class SFLS_Licenses {
 	/**
 	 * IP address of the current request ('' on the command line).
 	 *
-	 * REMOTE_ADDR, unless Licenses › Settings says the site is behind a trusted
-	 * proxy or CDN: then CF-Connecting-IP, else the first address of
-	 * X-Forwarded-For. Turn that on only when every request really comes
-	 * through the proxy, because the headers can be forged otherwise. The
-	 * `sfls_client_ip` filter has the last word.
+	 * REMOTE_ADDR, unless it is inside the trusted proxy list of Licenses >
+	 * Settings: then CF-Connecting-IP, else X-Forwarded-For (see
+	 * SFLS_Client_IP). The `sfls_client_ip` filter has the last word.
 	 */
 	public static function client_ip(): string {
-		$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
-		if ( SFLS_Settings::trusted_proxy() ) {
-			$forwarded = '';
-			if ( ! empty( $_SERVER['HTTP_CF_CONNECTING_IP'] ) ) {
-				$forwarded = sanitize_text_field( wp_unslash( $_SERVER['HTTP_CF_CONNECTING_IP'] ) );
-			} elseif ( ! empty( $_SERVER['HTTP_X_FORWARDED_FOR'] ) ) {
-				$parts     = explode( ',', sanitize_text_field( wp_unslash( $_SERVER['HTTP_X_FORWARDED_FOR'] ) ) );
-				$forwarded = trim( (string) $parts[0] );
-			}
-			if ( false !== filter_var( $forwarded, FILTER_VALIDATE_IP ) ) {
-				$ip = $forwarded;
-			}
-		}
-		$ip = (string) apply_filters( 'sfls_client_ip', $ip );
+		$ip = (string) apply_filters( 'sfls_client_ip', SFLS_Client_IP::get() );
 		return false !== filter_var( $ip, FILTER_VALIDATE_IP ) ? $ip : '';
 	}
 

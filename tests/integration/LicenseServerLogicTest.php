@@ -237,7 +237,7 @@ class SFLS_License_Server_Logic_Test extends SFLS_Test_Case {
 		$_SERVER['HTTP_X_FORWARDED_FOR']  = '198.51.100.7, 10.0.0.1';
 		$this->assertSame( '10.0.0.1', SFLS_Licenses::client_ip(), 'Off by default: headers can be forged.' );
 
-		$this->settings( array( 'trusted_proxy' => 1 ) );
+		$this->settings( array( 'trusted_proxies' => '10.0.0.0/8' ) );
 		$this->assertSame( '203.0.113.9', SFLS_Licenses::client_ip() );
 		unset( $_SERVER['HTTP_CF_CONNECTING_IP'] );
 		$this->assertSame( '198.51.100.7', SFLS_Licenses::client_ip() );
@@ -246,14 +246,14 @@ class SFLS_License_Server_Logic_Test extends SFLS_Test_Case {
 	}
 
 	/**
-	 * Settings save the proxy switch only when the form has it.
+	 * Settings save the proxy list only when the form has it.
 	 */
 	public function test_settings_save_rules(): void {
 		$this->settings( array() );
 		SFLS_Settings::save(
 			array(
-				'rules_present' => 1,
-				'trusted_proxy' => 1,
+				'rules_present'   => 1,
+				'trusted_proxies' => '10.0.0.0/8',
 			)
 		);
 		$this->assertTrue( SFLS_Settings::trusted_proxy() );

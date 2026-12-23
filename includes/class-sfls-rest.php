@@ -373,10 +373,19 @@ final class SFLS_REST {
 		if ( $limited ) {
 			return $limited;
 		}
-		$pair    = strtoupper( sanitize_text_field( (string) $req->get_param( 'license_key' ) ) ) . '|' . $ip . '|' . SFLS_Licenses::normalize_domain( (string) $req->get_param( 'site_url' ) );
+		$key     = strtoupper( sanitize_text_field( (string) $req->get_param( 'license_key' ) ) );
+		$pair    = $key . '|' . $ip . '|' . SFLS_Licenses::normalize_domain( (string) $req->get_param( 'site_url' ) );
 		$limited = $this->rate_limit( 'pair', $pair, false );
 		if ( $limited ) {
 			return $limited;
+		}
+		$unknown = '' !== $key && ! SFLS_Licenses::find_by_key( $key );
+		if ( $unknown ) {
+			// Keys that do not exist share one limit per address.
+			$limited = $this->rate_limit( 'unknown', $ip, false );
+			if ( $limited ) {
+				return $limited;
+			}
 		}
 
 		$products = self::requested_products( $req );
@@ -384,7 +393,7 @@ final class SFLS_REST {
 			return $this->error( 400, 'invalid_products', __( 'products must be a JSON object of product slug and installed version.', 'subtleforms-license-server' ) );
 		}
 		if ( null !== $products ) {
-			return $this->update_check_products( $req, $products, $pair );
+			return $this->update_check_products( $req, $products, $pair, $unknown );
 		}
 
 		$channel = self::channel( $req );
@@ -406,6 +415,9 @@ final class SFLS_REST {
 
 		[ $lic, $domain, $error ] = $this->resolve( $req );
 		if ( $error && 404 === $error->get_status() ) {
+			if ( $unknown ) {
+				$this->rate_limit( 'unknown', $ip, true );
+			}
 			// A key that does not exist counts as a failure, so the answer cannot be used to test keys in bulk.
 			$this->rate_limit( 'pair', $pair, true );
 		}
@@ -437,11 +449,15 @@ final class SFLS_REST {
 	 * @param WP_REST_Request      $req      Request.
 	 * @param array<string,string> $products Product slug => installed version.
 	 * @param string               $pair     Rate limit key of key, address and site.
+	 * @param bool                 $unknown  Whether the key does not exist.
 	 * @return WP_REST_Response
 	 */
-	private function update_check_products( WP_REST_Request $req, array $products, string $pair ) {
+	private function update_check_products( WP_REST_Request $req, array $products, string $pair, bool $unknown ) {
 		[ $lic, $domain, $error ] = $this->resolve( $req );
 		if ( $error && 404 === $error->get_status() ) {
+			if ( $unknown ) {
+				$this->rate_limit( 'unknown', SFLS_Licenses::client_ip(), true );
+			}
 			$this->rate_limit( 'pair', $pair, true );
 		}
 		$answer = array();
@@ -946,6 +962,12 @@ final class SFLS_REST {
 		if ( $limited ) {
 			return $limited;
 		}
+		if ( ! $lic ) {
+			$limited = $this->rate_limit( 'unknown', $ip, false );
+			if ( $limited ) {
+				return $limited;
+			}
+		}
 		// A site that can still be activated is not counted against the key.
 		$newcomer = $valid && ( SFLS_Licenses::has_seat_for( $lic, $domain ) || SFLS_Licenses::is_local_domain( $domain ) );
 		$scale    = $lic ? self::failure_scale( $lic ) * self::CEILING_FACTOR : self::CEILING_FACTOR;
@@ -958,6 +980,9 @@ final class SFLS_REST {
 		$response = rest_ensure_response( $handler( $req ) );
 		if ( self::failed( $response ) ) {
 			$this->rate_limit( 'pair', $pair, true );
+			if ( ! $lic ) {
+				$this->rate_limit( 'unknown', $ip, true );
+			}
 			if ( ! $newcomer ) {
 				$this->rate_limit( 'ceiling', $key, true, $scale );
 			}

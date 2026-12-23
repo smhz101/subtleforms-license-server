@@ -33,9 +33,9 @@ final class SFLS_Settings {
 			// 1.7.0: hosts whose sites do not use a seat, one pattern per line.
 			'staging_hosts'    => implode( "\n", SFLS_Licenses::default_staging_patterns() ),
 			// 1.7.0: days to keep the activation log (IP addresses) and Paddle events, 0 = forever.
-			'retention_days'   => 365,
-			// Schema 8: behind a CDN or proxy, read the visitor address from its headers.
-			'trusted_proxy'    => 0,
+			'retention_days'           => 365,
+			// 1.17.1: addresses or ranges of the proxy or CDN in front of the site, one per line.
+			'trusted_proxies'          => '',
 			// 1.10.1: days Pro keeps working while Paddle retries a failed renewal payment.
 			'dunning_grace_days' => 30,
 			// 1.11.0: percent of an order that must be refunded before its licenses are suspended.
@@ -74,9 +74,10 @@ final class SFLS_Settings {
 			'simplify_account' => empty( $input['simplify_account'] ) ? 0 : 1,
 			'simple_checkout'  => empty( $input['simple_checkout'] ) ? 0 : 1,
 		);
-		// The checkbox of the proxy rule is saved only when the form says it has them.
+		// The proxy list is saved only when the form says it has the rules.
 		if ( ! empty( $input['rules_present'] ) ) {
-			$values['trusted_proxy'] = empty( $input['trusted_proxy'] ) ? 0 : 1;
+			$values['trusted_proxies'] = implode( "\n", SFLS_Client_IP::clean_list( (string) ( $input['trusted_proxies'] ?? '' ) ) );
+			delete_option( SFLS_DB::PROXIES_FILLED );
 		}
 		if ( array_key_exists( 'dunning_grace_days', $input ) ) {
 			$values['dunning_grace_days'] = min( 60, absint( $input['dunning_grace_days'] ) );
@@ -113,10 +114,19 @@ final class SFLS_Settings {
 
 	/**
 	 * Whether the site sits behind a proxy or CDN whose client address
-	 * headers can be trusted.
+	 * headers can be trusted (the proxy list is not empty).
 	 */
 	public static function trusted_proxy(): bool {
-		return (bool) self::get( 'trusted_proxy' );
+		return array() !== self::trusted_proxies();
+	}
+
+	/**
+	 * Addresses and ranges of the proxy or CDN in front of the site.
+	 *
+	 * @return string[]
+	 */
+	public static function trusted_proxies(): array {
+		return SFLS_Client_IP::clean_list( (string) self::get( 'trusted_proxies' ) );
 	}
 
 	/**
