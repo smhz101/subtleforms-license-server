@@ -55,7 +55,9 @@ final class SFLS_Paddle {
 		);
 		$config['env']   = 'live' === $config['env'] ? 'live' : 'sandbox';
 		$config['plans'] = is_array( $config['plans'] ) ? $config['plans'] : array();
-		return $config;
+		// Secrets are stored sealed (SFLS_Secrets). One that cannot be opened is ''
+		// here and SFLS_Secrets::locked() says so; request() refuses to use it.
+		return SFLS_Secrets::open_fields( self::OPTION, $config );
 	}
 
 	/**
@@ -64,7 +66,17 @@ final class SFLS_Paddle {
 	 * @param array $values Values to change.
 	 */
 	public static function save_config( array $values ): void {
-		update_option( self::OPTION, array_merge( self::config(), $values ), false );
+		$merged = SFLS_Secrets::prepare_save( self::OPTION, array_merge( self::config(), $values ), $values );
+		update_option( self::OPTION, $merged, false );
+	}
+
+	/**
+	 * Whether a stored secret could not be opened (see SFLS_Secrets).
+	 *
+	 * @param string $field api_key | webhook_secret | client_token.
+	 */
+	public static function secret_locked( string $field ): bool {
+		return SFLS_Secrets::locked( self::OPTION, $field );
 	}
 
 	/**
@@ -254,6 +266,9 @@ final class SFLS_Paddle {
 	 * @return array|WP_Error Decoded `data` (and `meta` under `_meta`), or an error.
 	 */
 	public static function request( string $method, string $path, ?array $body = null, array $query = array() ) {
+		if ( self::secret_locked( 'api_key' ) ) {
+			return new WP_Error( 'paddle_secret_locked', __( 'The stored Paddle API key cannot be read with the current SFLS_SECRETS_KEY, so Paddle was not called. Restore the key that sealed it, or replace the API key in Licenses › Settings › Paddle.', 'subtleforms-license-server' ) );
+		}
 		$key = self::config()['api_key'];
 		if ( '' === $key ) {
 			return new WP_Error( 'paddle_not_configured', __( 'Add your Paddle API key in Licenses › Settings › Paddle.', 'subtleforms-license-server' ) );

@@ -336,7 +336,7 @@ final class SFLS_Billing_Emails {
 	 */
 	public static function table( array $rows ): string {
 		$html = '<table cellspacing="0" cellpadding="8" style="border-collapse:collapse;width:100%;margin:16px 0;border:1px solid #e5e5e5;">';
-		foreach ( array_filter( $rows, 'strlen' ) as $label => $value ) {
+		foreach ( array_filter( $rows, static fn( $v ) => '' !== (string) $v ) as $label => $value ) {
 			$html .= '<tr><th style="text-align:left;border-bottom:1px solid #e5e5e5;width:35%;">' . esc_html( $label ) . '</th><td style="border-bottom:1px solid #e5e5e5;">' . esc_html( $value ) . '</td></tr>';
 		}
 		return $html . '</table>';

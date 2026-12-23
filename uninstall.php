@@ -53,6 +53,7 @@ foreach ( array(
 	'sfls_email_failures',
 	'sfls_products',
 	'sfls_paddle',
+	'sfls_secrets_state',
 	'sfls_paddle_rejected',
 	'sfls_migrated_150',
 	'sfls_owners_migrated',

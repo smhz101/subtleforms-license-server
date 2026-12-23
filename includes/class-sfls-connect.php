@@ -69,7 +69,7 @@ final class SFLS_Connect {
 	 */
 	public static function url( array $args = array() ): string {
 		$base = get_option( 'permalink_structure' ) ? home_url( '/connect-site/' ) : add_query_arg( self::QUERY_VAR, 1, home_url( '/' ) );
-		return add_query_arg( array_map( 'rawurlencode', array_filter( $args, 'strlen' ) ), $base );
+		return add_query_arg( array_map( 'rawurlencode', array_filter( $args, static fn( $v ) => '' !== (string) $v ) ), $base );
 	}
 
 	// ── Request ─────────────────────────────────────────────────────────

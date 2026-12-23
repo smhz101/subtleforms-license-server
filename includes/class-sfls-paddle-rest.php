@@ -174,7 +174,17 @@ final class SFLS_Paddle_REST {
 	 * @return WP_REST_Response
 	 */
 	public function webhook( WP_REST_Request $req ) {
-		$raw   = (string) $req->get_body();
+		$raw = (string) $req->get_body();
+		if ( SFLS_Paddle::secret_locked( 'webhook_secret' ) ) {
+			// Paddle retries a 503, so no event is lost while the key is put back.
+			return new WP_REST_Response(
+				array(
+					'received' => false,
+					'error'    => 'secret_locked',
+				),
+				503
+			);
+		}
 		$check = self::verify( (string) $req->get_header( 'paddle_signature' ), $raw, SFLS_Paddle::config()['webhook_secret'] );
 		if ( is_wp_error( $check ) ) {
 			return new WP_REST_Response(

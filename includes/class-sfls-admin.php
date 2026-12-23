@@ -699,7 +699,7 @@ final class SFLS_Admin {
 				__( 'Amount', 'subtleforms-license-server' )     => '' !== (string) $lic['billing_amount'] && '' !== (string) $lic['billing_currency'] ? SFLS_Paddle::format_amount( (string) $lic['billing_amount'], (string) $lic['billing_currency'] ) : '',
 				__( 'Customer', 'subtleforms-license-server' )   => (string) $lic['paddle_customer_id'],
 			);
-			foreach ( array_filter( $rows, 'strlen' ) as $label => $value ) {
+			foreach ( array_filter( $rows, static fn( $v ) => '' !== (string) $v ) as $label => $value ) {
 				$mono = __( 'Customer', 'subtleforms-license-server' ) === $label ? ' class="sfls-mono"' : '';
 				echo '<li><span>' . esc_html( $label ) . '</span><span' . $mono . '>' . esc_html( $value ) . '</span></li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			}
@@ -1249,13 +1249,38 @@ final class SFLS_Admin {
 	}
 
 	/**
-	 * "Saved, ends in 3f9a" for a stored secret.
+	 * A stored secret field: "Saved" and a Replace control, or the input when
+	 * nothing is saved. The stored value is never printed, not even in part.
 	 *
-	 * @param string $value Secret.
+	 * @param string $id          Input id (the row label points at it).
+	 * @param string $name        Input name.
+	 * @param string $context     option.field in SFLS_Secrets.
+	 * @param string $placeholder Placeholder when nothing is saved.
+	 * @param string $help        Help when nothing is saved.
+	 * @param string $remove      Name of a "Remove" checkbox, '' for none.
 	 */
-	private static function secret_hint( string $value ): string {
-		/* translators: %s: last four characters */
-		return '' === $value ? '' : sprintf( __( 'Saved, ends in %s. Leave empty to keep it.', 'subtleforms-license-server' ), substr( $value, -4 ) );
+	public static function secret_field( string $id, string $name, string $context, string $placeholder, string $help, string $remove = '' ): string {
+		$state = SFLS_Secrets::status()[ $context ] ?? 'empty';
+		$input = '<input id="' . esc_attr( $id ) . '" type="password" autocomplete="new-password" class="regular-text sfls-mono" name="' . esc_attr( $name ) . '" value="" placeholder="' . esc_attr( 'empty' === $state ? $placeholder : __( 'New value', 'subtleforms-license-server' ) ) . '">';
+		if ( 'empty' === $state ) {
+			return $input . '<p class="description">' . esc_html( $help ) . '</p>';
+		}
+		$out  = 'locked' === $state
+			? '<span class="sfls-field-warning">' . esc_html__( 'Saved, but it cannot be read with the current SFLS_SECRETS_KEY. It is kept unchanged and not used.', 'subtleforms-license-server' ) . '</span>'
+			: '<strong class="sfls-secret-saved">' . esc_html__( 'Saved', 'subtleforms-license-server' ) . '</strong>';
+		$out .= '<details class="sfls-secret-replace"><summary>' . esc_html__( 'Replace', 'subtleforms-license-server' ) . '</summary>' . $input;
+		if ( '' !== $remove ) {
+			$out .= ' <label class="sfls-inline-check"><input type="checkbox" name="' . esc_attr( $remove ) . '" value="1"> ' . esc_html__( 'Remove', 'subtleforms-license-server' ) . '</label>';
+		}
+		return $out . '<p class="description">' . esc_html__( 'Enter a new value to replace the saved one. Leave it empty to keep it.', 'subtleforms-license-server' ) . '</p></details>';
+	}
+
+	/**
+	 * Inline notice: whether the stored secrets are sealed.
+	 */
+	public static function secrets_summary(): string {
+		[ $type, $text ] = SFLS_Secrets::summary();
+		return '<div class="notice notice-' . esc_attr( $type ) . ' inline"><p>' . esc_html( $text ) . '</p></div>';
 	}
 
 	/**
@@ -1334,11 +1359,11 @@ final class SFLS_Admin {
 		echo '<tr><th scope="row"><label for="sfls-renewal-notice">' . esc_html__( 'Renewal emails', 'subtleforms-license-server' ) . '</label></th><td><input id="sfls-renewal-notice" type="text" class="regular-text" name="renewal_notice" value="' . esc_attr( (string) $s['renewal_notice'] ) . '" placeholder="14,3"><p class="description">' . esc_html__( 'Days before each yearly renewal, separated by commas.', 'subtleforms-license-server' ) . '</p></td></tr>';
 		echo '</tbody></table>';
 
-		echo '<h2>' . esc_html__( 'Connection', 'subtleforms-license-server' ) . '</h2><table class="form-table" role="presentation"><tbody>';
+		echo '<h2>' . esc_html__( 'Connection', 'subtleforms-license-server' ) . '</h2>' . self::secrets_summary() . '<table class="form-table" role="presentation"><tbody>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- secrets_summary() escapes.
 		echo '<tr><th scope="row"><label for="sfls-paddle-env">' . esc_html__( 'Environment', 'subtleforms-license-server' ) . '</label></th><td><select id="sfls-paddle-env" name="env"><option value="sandbox"' . selected( $config['env'], 'sandbox', false ) . '>' . esc_html__( 'Sandbox (test payments)', 'subtleforms-license-server' ) . '</option><option value="live"' . selected( $config['env'], 'live', false ) . '>' . esc_html__( 'Live', 'subtleforms-license-server' ) . '</option></select><p class="description">' . esc_html__( 'Sandbox and live accounts have different keys, tokens, prices and webhook secrets.', 'subtleforms-license-server' ) . '</p></td></tr>';
-		echo '<tr><th scope="row"><label for="sfls-paddle-key">' . esc_html__( 'API key', 'subtleforms-license-server' ) . '</label></th><td><input id="sfls-paddle-key" type="password" autocomplete="new-password" class="regular-text" name="api_key" value="" placeholder="' . esc_attr( '' !== $config['api_key'] ? '••••••••' . substr( $config['api_key'], -4 ) : 'pdl_sdbx_apikey_…' ) . '"><p class="description">' . esc_html( '' !== $config['api_key'] ? self::secret_hint( $config['api_key'] ) : __( 'Paddle › Developer tools › Authentication › API keys. Permissions: subscription read and write, customer read and write, address write, customer portal session write, transaction read and write, adjustment write, product and price read and write.', 'subtleforms-license-server' ) ) . '</p></td></tr>';
-		echo '<tr><th scope="row"><label for="sfls-paddle-token">' . esc_html__( 'Client-side token', 'subtleforms-license-server' ) . '</label></th><td><input id="sfls-paddle-token" type="text" class="regular-text sfls-mono" name="client_token" value="' . esc_attr( $config['client_token'] ) . '" placeholder="test_…"><p class="description">' . esc_html__( 'Paddle › Developer tools › Authentication › Client-side tokens. Used by the checkout in the browser.', 'subtleforms-license-server' ) . '</p></td></tr>';
-		echo '<tr><th scope="row"><label for="sfls-paddle-secret">' . esc_html__( 'Webhook secret', 'subtleforms-license-server' ) . '</label></th><td><input id="sfls-paddle-secret" type="password" autocomplete="new-password" class="regular-text" name="webhook_secret" value="" placeholder="' . esc_attr( '' !== $config['webhook_secret'] ? '••••••••' . substr( $config['webhook_secret'], -4 ) : 'pdl_ntfset_…' ) . '"><p class="description">' . esc_html( '' !== $config['webhook_secret'] ? self::secret_hint( $config['webhook_secret'] ) : __( 'The secret key of the notification destination below.', 'subtleforms-license-server' ) ) . '</p></td></tr>';
+		echo '<tr><th scope="row"><label for="sfls-paddle-key">' . esc_html__( 'API key', 'subtleforms-license-server' ) . '</label></th><td>' . self::secret_field( 'sfls-paddle-key', 'api_key', 'sfls_paddle.api_key', 'pdl_sdbx_apikey_…', __( 'Paddle › Developer tools › Authentication › API keys. Permissions: subscription read and write, customer read and write, address write, customer portal session write, transaction read and write, adjustment write, product and price read and write.', 'subtleforms-license-server' ) ) . '</td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- secret_field() escapes.
+		echo '<tr><th scope="row"><label for="sfls-paddle-token">' . esc_html__( 'Client-side token', 'subtleforms-license-server' ) . '</label></th><td>' . self::secret_field( 'sfls-paddle-token', 'client_token', 'sfls_paddle.client_token', 'test_…', __( 'Paddle › Developer tools › Authentication › Client-side tokens. Used by the checkout in the browser.', 'subtleforms-license-server' ), 'clear_client_token' ) . '</td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- secret_field() escapes.
+		echo '<tr><th scope="row"><label for="sfls-paddle-secret">' . esc_html__( 'Webhook secret', 'subtleforms-license-server' ) . '</label></th><td>' . self::secret_field( 'sfls-paddle-secret', 'webhook_secret', 'sfls_paddle.webhook_secret', 'pdl_ntfset_…', __( 'The secret key of the notification destination below.', 'subtleforms-license-server' ) ) . '</td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- secret_field() escapes.
 		echo '<tr><th scope="row"><label for="sfls-paddle-url">' . esc_html__( 'Webhook URL', 'subtleforms-license-server' ) . '</label></th><td><input id="sfls-paddle-url" type="text" readonly class="large-text sfls-mono" value="' . esc_attr( SFLS_Paddle::webhook_url() ) . '" onfocus="this.select();"><p class="description">' . esc_html__( 'In Paddle › Developer tools › Notifications, add a destination with this URL, type Webhook, and subscribe to: subscription.created, subscription.activated, subscription.updated, subscription.past_due, subscription.paused, subscription.resumed, subscription.canceled, transaction.completed, transaction.payment_failed, adjustment.created, adjustment.updated.', 'subtleforms-license-server' ) . '</p></td></tr>';
 		echo '</tbody></table>';
 		submit_button( __( 'Save Paddle settings', 'subtleforms-license-server' ) );
@@ -1428,7 +1453,7 @@ final class SFLS_Admin {
 			$cycle   = $price['billing_cycle'] ?? null;
 			$parts[] = SFLS_Paddle::format_amount( (string) $price['unit_price']['amount'], (string) $price['unit_price']['currency_code'] ) . ( is_array( $cycle ) ? '/' . ( 1 === (int) $cycle['frequency'] ? $cycle['interval'] : $cycle['frequency'] . ' ' . $cycle['interval'] ) : ' ' . __( 'one-time', 'subtleforms-license-server' ) );
 		}
-		return implode( ' · ', array_filter( $parts, 'strlen' ) ) . ' (' . $price['id'] . ')';
+		return implode( ' · ', array_filter( $parts, static fn( $v ) => '' !== (string) $v ) ) . ' (' . $price['id'] . ')';
 	}
 
 	/**
@@ -1444,14 +1469,19 @@ final class SFLS_Admin {
 			)
 		);
 		$values = array(
-			'env'          => isset( $_POST['env'] ) && 'live' === $_POST['env'] ? 'live' : 'sandbox',
-			'client_token' => isset( $_POST['client_token'] ) ? preg_replace( '/[^A-Za-z0-9_\-]/', '', sanitize_text_field( wp_unslash( $_POST['client_token'] ) ) ) : '',
+			'env' => isset( $_POST['env'] ) && 'live' === $_POST['env'] ? 'live' : 'sandbox',
 		);
-		foreach ( array( 'api_key', 'webhook_secret' ) as $secret ) {
+		foreach ( array( 'api_key', 'webhook_secret', 'client_token' ) as $secret ) {
 			$value = isset( $_POST[ $secret ] ) ? trim( sanitize_text_field( wp_unslash( $_POST[ $secret ] ) ) ) : '';
+			if ( 'client_token' === $secret ) {
+				$value = (string) preg_replace( '/[^A-Za-z0-9_\-]/', '', $value );
+			}
 			if ( '' !== $value ) {
 				$values[ $secret ] = $value; // Empty keeps the saved secret.
 			}
+		}
+		if ( ! isset( $values['client_token'] ) && ! empty( $_POST['clear_client_token'] ) ) {
+			$values['client_token'] = '';
 		}
 		if ( SFLS_Paddle::config()['env'] !== $values['env'] ) {
 			delete_transient( 'sfls_paddle_prices' ); // Prices belong to one environment.
