@@ -207,7 +207,7 @@ final class SFLS_Checkout_Paddle {
 	private static function card( string $plan, array $row, bool $popular, array $atts ): void {
 		$label    = SFLS_Plans::label( $plan );
 		$price    = self::display_price( $plan );
-		$features = array_values( array_unique( array_merge( SFLS_Plans::feature_label_list( $plan, true ), array_filter( SFLS_Plans::common_items(), 'strlen' ) ) ) );
+		$features = array_values( array_unique( array_merge( SFLS_Plans::feature_label_list( $plan, true ), array_filter( SFLS_Plans::common_items(), static fn( $v ) => '' !== (string) $v ) ) ) );
 		$template = trim( (string) ( $atts['button'] ?? '' ) );
 		$buy      = '' !== $template ? str_replace( '{plan}', $label, $template ) : sprintf( /* translators: %s: plan name */ __( 'Buy %s', 'subtleforms-license-server' ), $label );
 

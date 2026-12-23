@@ -139,7 +139,7 @@ final class SFLS_Shortcodes {
 		if ( ! $product ) {
 			return;
 		}
-		$features = array_values( array_unique( array_merge( SFLS_Plans::feature_label_list( $plan, true ), array_filter( SFLS_Plans::common_items(), 'strlen' ) ) ) );
+		$features = array_values( array_unique( array_merge( SFLS_Plans::feature_label_list( $plan, true ), array_filter( SFLS_Plans::common_items(), static fn( $v ) => '' !== (string) $v ) ) ) );
 
 		if ( 0 === $row['months'] ) {
 			$suffix = __( 'one-time', 'subtleforms-license-server' );

@@ -160,7 +160,7 @@ final class SFLS_Plans {
 			$label = $labels[ $slug ] ?? ucwords( str_replace( '_', ' ', (string) $slug ) );
 			$out[] = trim( (string) $label );
 		}
-		return array_values( array_unique( array_filter( $out, 'strlen' ) ) );
+		return array_values( array_unique( array_filter( $out, static fn( $v ) => '' !== (string) $v ) ) );
 	}
 
 	/**

@@ -22,6 +22,8 @@ define( 'SFLS_URL', plugin_dir_url( __FILE__ ) );
 
 require_once SFLS_DIR . 'includes/class-sfls-settings.php';
 require_once SFLS_DIR . 'includes/class-sfls-client-ip.php';
+require_once SFLS_DIR . 'includes/class-sfls-secret-exception.php';
+require_once SFLS_DIR . 'includes/class-sfls-secrets.php';
 require_once SFLS_DIR . 'includes/class-sfls-plans.php';
 require_once SFLS_DIR . 'includes/class-sfls-db.php';
 require_once SFLS_DIR . 'includes/class-sfls-licenses.php';
@@ -113,6 +115,7 @@ add_action(
 		( new SFLS_REST() )->register();
 		( new SFLS_Release_API() )->register();
 		( new SFLS_GitHub() )->register();
+		( new SFLS_Secrets() )->register();
 		( new SFLS_Connect() )->register();
 		( new SFLS_Assets() )->register();
 		( new SFLS_Woo() )->register();

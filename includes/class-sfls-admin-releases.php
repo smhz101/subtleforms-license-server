@@ -800,18 +800,18 @@ final class SFLS_Admin_Releases {
 		$config = SFLS_GitHub::config();
 		echo '<div class="sfls-card sfls-panel" id="sfls-github"><h2>' . esc_html__( 'GitHub connection', 'subtleforms-license-server' ) . '</h2>';
 		echo '<p class="description">' . esc_html__( 'Publish a release on GitHub with the Pro zip attached, and GitHub tells this site through a webhook. The zip is downloaded, checked and stored as a release. Pre-releases go to the beta channel.', 'subtleforms-license-server' ) . '</p>';
+		echo SFLS_Admin::secrets_summary(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- secrets_summary() escapes.
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 		wp_nonce_field( 'sfls_github_settings' );
 		echo '<input type="hidden" name="action" value="sfls_github_settings"><table class="form-table" role="presentation"><tbody>';
 		echo '<tr><th scope="row"><label for="sfls-gh-repo">' . esc_html__( 'Repository', 'subtleforms-license-server' ) . '</label></th><td><input id="sfls-gh-repo" type="text" name="repo" class="regular-text sfls-mono" value="' . esc_attr( $config['repo'] ) . '" placeholder="owner/subtleforms-pro"><p class="description">' . esc_html__( 'owner/repo. Only events from this repository are used, and tags and commits link to it.', 'subtleforms-license-server' ) . '</p></td></tr>';
-		echo '<tr><th scope="row"><label for="sfls-gh-token">' . esc_html__( 'GitHub token', 'subtleforms-license-server' ) . '</label></th><td><input id="sfls-gh-token" type="password" autocomplete="new-password" name="token" class="regular-text sfls-mono" value="" placeholder="' . esc_attr( '' !== $config['token'] ? '••••••••' . substr( $config['token'], -4 ) : 'github_pat_…' ) . '">';
-		if ( '' !== $config['token'] ) {
-			echo ' <label class="sfls-inline-check"><input type="checkbox" name="clear_token" value="1"> ' . esc_html__( 'Remove', 'subtleforms-license-server' ) . '</label>';
-		}
-		echo '<p class="description">' . esc_html( '' !== $config['token'] ? sprintf( /* translators: %s: last four characters */ __( 'Saved, ends in %s. Leave empty to keep it.', 'subtleforms-license-server' ), substr( $config['token'], -4 ) ) : __( 'Needed for a private repository: a fine-grained token with read access to Contents of that repository only. Public repositories work without one.', 'subtleforms-license-server' ) ) . '</p></td></tr>';
+		echo '<tr><th scope="row"><label for="sfls-gh-token">' . esc_html__( 'GitHub token', 'subtleforms-license-server' ) . '</label></th><td>' . SFLS_Admin::secret_field( 'sfls-gh-token', 'token', 'sfls_github.token', 'github_pat_…', __( 'Needed for a private repository: a fine-grained token with read access to Contents of that repository only. Public repositories work without one.', 'subtleforms-license-server' ), 'clear_token' ) . '</td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- secret_field() escapes.
+		$secret_state = SFLS_Secrets::status()['sfls_github.secret'] ?? 'empty';
 		echo '<tr><th scope="row">' . esc_html__( 'Webhook secret', 'subtleforms-license-server' ) . '</th><td>';
-		if ( '' !== $config['secret'] ) {
-			echo '<code class="sfls-mono">••••••••' . esc_html( substr( $config['secret'], -4 ) ) . '</code> <span class="description">' . esc_html__( 'Saved. Generate a new one to see it again; then update it in GitHub too.', 'subtleforms-license-server' ) . '</span>';
+		if ( 'locked' === $secret_state ) {
+			echo '<span class="sfls-field-warning">' . esc_html__( 'Saved, but it cannot be read with the current SFLS_SECRETS_KEY. It is kept unchanged and not used. Generate a new one to replace it, then update it in GitHub too.', 'subtleforms-license-server' ) . '</span>';
+		} elseif ( 'empty' !== $secret_state ) {
+			echo '<strong class="sfls-secret-saved">' . esc_html__( 'Saved', 'subtleforms-license-server' ) . '</strong> <span class="description">' . esc_html__( 'Generate a new one to replace it; then update it in GitHub too.', 'subtleforms-license-server' ) . '</span>';
 		} else {
 			echo '<span class="sfls-field-warning">' . esc_html__( 'Not set. Generate a secret and paste it into the GitHub webhook.', 'subtleforms-license-server' ) . '</span>';
 		}
@@ -825,7 +825,7 @@ final class SFLS_Admin_Releases {
 
 		echo '<div class="sfls-button-row sfls-github-tools">';
 		foreach ( array(
-			'sfls_github_secret' => array( '' !== $config['secret'] ? __( 'Generate new webhook secret', 'subtleforms-license-server' ) : __( 'Generate webhook secret', 'subtleforms-license-server' ), '' !== $config['secret'] ? __( 'Replace the webhook secret? Deliveries fail until you paste the new secret into GitHub.', 'subtleforms-license-server' ) : '' ),
+			'sfls_github_secret' => array( 'empty' !== $secret_state ? __( 'Generate new webhook secret', 'subtleforms-license-server' ) : __( 'Generate webhook secret', 'subtleforms-license-server' ), 'empty' !== $secret_state ? __( 'Replace the webhook secret? Deliveries fail until you paste the new secret into GitHub.', 'subtleforms-license-server' ) : '' ),
 			'sfls_github_test'   => array( __( 'Test connection', 'subtleforms-license-server' ), '' ),
 		) as $action => [ $label, $confirm ] ) {
 			echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';

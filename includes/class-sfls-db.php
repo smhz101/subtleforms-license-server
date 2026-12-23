@@ -840,6 +840,9 @@ final class SFLS_DB {
 			if ( '' !== $previous && version_compare( $previous, '1.5.0', '<' ) ) {
 				SFLS_Settings::migrate_150();
 			}
+			if ( '' !== $previous && version_compare( $previous, '1.17.1', '<' ) ) {
+				SFLS_Secrets::upgrade_1171(); // Seals the stored secrets when SFLS_SECRETS_KEY is set; the init sweep covers a key added later.
+			}
 			update_option( 'sfls_version', SFLS_VERSION );
 			update_option( 'sfls_flush_rewrite', 1 );
 			SFLS_Settings::maybe_default_support_email();
